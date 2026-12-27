@@ -5,6 +5,18 @@
 #   link:   the page it points to, starting with /
 
 - date: 2026-12-26
+  system: dnd
+  title: Statblocks
+  link: /dnd/statblocks/
+  note: "Every monster, animal and NPC in the SRD 5.1. Search by name or trait, narrow by challenge, type and size, and keep as many open at once as the fight needs."
+
+- date: 2026-12-26
+  system: cyberpunk
+  title: Night City
+  link: /cyberpunk/night-city/
+  note: "The map of the city is here too. It shows everything on the players' map by itself, and secrets and hidden places go on top of it."
+
+- date: 2026-12-26
   system: cyberpunk
   title: The Cyberpunk side is open
   link: /cyberpunk/

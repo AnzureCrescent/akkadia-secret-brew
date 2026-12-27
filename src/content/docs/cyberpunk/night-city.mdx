@@ -1,0 +1,12 @@
+---
+title: Night City
+description: The map of Night City, with what only DMs know.
+tableOfContents: false
+---
+
+import CityMap from '~/components/cyberpunk/CityMap.astro';
+import { getSecrets } from '~/lib/city';
+
+Everything on the players' map, plus what they don't know. Right-click anywhere to copy that spot.
+
+<CityMap src="https://anzurecrescent.github.io/akkadia-brew/cyberpunk/night-city/city.json" secrets={await getSecrets()} />

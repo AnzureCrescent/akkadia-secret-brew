@@ -7,6 +7,7 @@
    4. Cards and tags
    5. Tables
    6. Extra touches per game
+   7. Statblocks (the list's filters, its rows, and the blocks)
    Every page gets data-sys="hub", "dnd" or "cyberpunk" on <html>.
    D&D pages also get data-mode="light" or "dark" (the sun/moon button in the header).
    ========================================================================== */
@@ -673,6 +674,322 @@ h1#_top,
 :root[data-sys='cyberpunk'] .ab-card {
 	border-radius: 0;
 	clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+
+/* 7. Statblocks ------------------------------------------------------------- */
+
+/* The finder can use more width than a normal page. */
+:root:has(.ab-finder) {
+	--sl-content-width: 68rem;
+}
+.ab-finder__tools {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.6rem 1rem;
+}
+/* Starlight gives every element that follows another one a top margin, which pushes the
+   second and later controls down. The flex gap already spaces them, so no margins here. */
+.sl-markdown-content .ab-finder__tools > * {
+	margin: 0;
+}
+.ab-input,
+.ab-select select {
+	min-height: 2.75rem;
+	padding: 0.5rem 0.75rem;
+	border: 1px solid var(--ab-line);
+	border-radius: 8px;
+	background: var(--ab-panel);
+	color: var(--ab-ink);
+	font: inherit;
+	font-size: 1rem;
+}
+.ab-input {
+	width: min(22rem, 100%);
+}
+.ab-select {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	color: var(--ab-muted);
+	font-size: 0.875rem;
+}
+.ab-count {
+	color: var(--ab-muted);
+	font-size: 0.875rem;
+}
+
+/* A creature's stat block. */
+.sl-markdown-content .ab-statblock {
+	max-width: 40rem;
+	margin-block: 1.5rem 2rem;
+	padding: 0.75rem 1.25rem 1rem;
+	background: var(--ab-panel);
+	border: 1px solid var(--ab-line);
+	border-top: 4px solid var(--ab-gold, var(--ab-acc));
+	border-bottom: 4px solid var(--ab-gold, var(--ab-acc));
+	border-radius: 4px;
+	font-size: 0.9375rem;
+	line-height: 1.45;
+}
+.sl-markdown-content .ab-statblock > * {
+	margin: 0;
+}
+.sl-markdown-content .ab-statblock > p + p {
+	margin-top: 0.3rem;
+}
+.sl-markdown-content .ab-statblock .ab-statblock__name {
+	color: var(--ab-acc);
+	font-family: var(--ab-display);
+	font-weight: var(--ab-display-weight);
+	font-size: 1.5rem;
+	line-height: 1.2;
+}
+.sl-markdown-content .ab-statblock .ab-statblock__type {
+	margin-top: 0;
+	color: var(--ab-muted);
+	font-style: italic;
+}
+.sl-markdown-content .ab-statblock hr {
+	height: 2px;
+	margin-block: 0.6rem;
+	border: 0;
+	background: linear-gradient(to right, var(--ab-acc), transparent);
+}
+.sl-markdown-content .ab-statblock strong {
+	color: var(--ab-acc);
+}
+.sl-markdown-content .ab-statblock em > strong {
+	color: var(--ab-ink);
+}
+.sl-markdown-content .ab-statblock table {
+	display: table;
+	width: 100%;
+	border: 0;
+	border-radius: 0;
+	font-size: 0.875rem;
+}
+.sl-markdown-content .ab-statblock table :is(th, td) {
+	padding: 0.15rem 0.25rem;
+	background: transparent;
+	border: 0;
+	text-align: center;
+}
+:root[data-sys='dnd'] .sl-markdown-content .ab-statblock table tbody tr:nth-child(even) {
+	background: transparent;
+}
+.sl-markdown-content .ab-statblock .ab-statblock__section {
+	margin-top: 0.9rem;
+	padding-bottom: 0.15rem;
+	border-bottom: 1px solid var(--ab-acc);
+	color: var(--ab-acc);
+	font-family: var(--ab-display);
+	font-weight: var(--ab-display-weight);
+	font-size: 1.15rem;
+}
+.sl-markdown-content .ab-statblock .ab-statblock__section + p {
+	margin-top: 0.5rem;
+}
+.sl-markdown-content .ab-statblock__spells {
+	margin: 0.2rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+.sl-markdown-content .ab-statblock__spells li {
+	margin: 0;
+	padding-inline-start: 1rem;
+	text-indent: -1rem;
+}
+.sl-markdown-content .ab-statblock > ul + p {
+	margin-top: 0.3rem;
+}
+.sl-markdown-content .ab-statblock .ab-statblock__table {
+	width: auto;
+	margin-block: 0.4rem;
+}
+.sl-markdown-content .ab-statblock .ab-statblock__table :is(th, td) {
+	padding-inline: 0 1.5rem;
+	text-align: start;
+}
+.sl-markdown-content .ab-statblock__about {
+	max-width: 40rem;
+	margin-top: 0;
+}
+.sl-markdown-content .ab-statblock--variant .ab-statblock__section {
+	margin-top: 0;
+}
+
+/* The list: a header row, then one <details> per creature whose <summary> is the row. */
+.ab-sbfinder .ab-count {
+	margin-inline-start: auto;
+}
+.ab-sbfinder__close {
+	min-height: 2.75rem;
+	padding: 0 1rem;
+	border: 1px solid var(--ab-acc);
+	border-radius: 8px;
+	background: transparent;
+	color: var(--ab-acc);
+	font: inherit;
+	font-size: 0.9375rem;
+	cursor: pointer;
+}
+.ab-sbfinder__close[hidden],
+.sl-markdown-content .ab-sb[hidden],
+.sl-markdown-content .ab-sbtable__empty[hidden] {
+	display: none;
+}
+.sl-markdown-content .ab-sbtable {
+	margin-top: 1.25rem;
+	border: 1px solid var(--ab-line);
+	border-radius: 10px;
+	overflow: hidden;
+	font-size: 1rem;
+	line-height: 1.45;
+}
+.sl-markdown-content :is(.ab-sbtable, .ab-sbrow) > * {
+	margin: 0;
+}
+.sl-markdown-content .ab-sbrow,
+.sl-markdown-content details.ab-sb > summary.ab-sbrow {
+	display: grid;
+	grid-template-columns: minmax(11rem, 1.3fr) 5.5rem minmax(0, 2fr) 3.5rem 3.5rem;
+	gap: 0 1rem;
+	margin: 0;
+	padding: 0.55rem 0.75rem;
+	color: var(--ab-ink);
+	font-weight: 400;
+}
+.sl-markdown-content .ab-sbrow.ab-sbrow--head {
+	background: var(--ab-panel);
+	color: var(--ab-acc);
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+.sl-markdown-content .ab-sbrow--head span:is(:nth-child(2), :nth-child(4), :nth-child(5)),
+.ab-sbrow__n {
+	text-align: end;
+	font-variant-numeric: tabular-nums;
+}
+.ab-sbrow__type {
+	color: var(--ab-muted);
+}
+/* Starlight styles every <details> as an indented block with its own arrow; these rows aren't. */
+.sl-markdown-content details.ab-sb {
+	padding: 0;
+	border: 0;
+	border-top: 1px solid var(--ab-line);
+}
+.sl-markdown-content details.ab-sb:nth-child(even of :not([hidden])) {
+	background: var(--ab-row);
+}
+.sl-markdown-content details.ab-sb > summary {
+	cursor: pointer;
+	list-style: none;
+}
+.sl-markdown-content details.ab-sb > summary::before,
+.sl-markdown-content details.ab-sb > summary::-webkit-details-marker {
+	content: none;
+	display: none;
+}
+.sl-markdown-content details.ab-sb > summary:hover,
+.sl-markdown-content details.ab-sb[open] > summary {
+	background: color-mix(in srgb, var(--ab-acc) 7%, transparent);
+}
+.sl-markdown-content details.ab-sb > summary:focus-visible {
+	outline: 2px solid var(--ab-acc);
+	outline-offset: -2px;
+}
+.ab-sbrow__name {
+	position: relative;
+	padding-inline-start: 1.1rem;
+	font-weight: 600;
+}
+/* The arrow before each name: points right when closed, down when open. */
+summary .ab-sbrow__name::before {
+	content: '';
+	position: absolute;
+	inset-inline-start: 0.1rem;
+	top: 0.5em;
+	width: 0.4em;
+	height: 0.4em;
+	border: solid var(--ab-muted);
+	border-width: 0 2px 2px 0;
+	transform: rotate(-45deg);
+	transition: transform 0.15s;
+}
+details[open] > summary .ab-sbrow__name::before {
+	transform: rotate(45deg);
+	border-color: var(--ab-acc);
+}
+.sl-markdown-content .ab-sb__body {
+	margin: 0;
+	padding: 0.75rem 0.75rem 1rem 1.85rem;
+}
+.sl-markdown-content .ab-sb__body > a {
+	font-size: 0.9375rem;
+}
+.sl-markdown-content .ab-sb__body .ab-statblock {
+	margin-block: 0 1rem;
+}
+/* The row already says the type. */
+.sl-markdown-content .ab-sb__body .ab-statblock > .ab-statblock__type,
+.sl-markdown-content .ab-sb__body .ab-statblock > .ab-statblock__type + hr {
+	display: none;
+}
+/* Wide screens: an open block runs in two columns, so most of them fit without scrolling. */
+@media (min-width: 72rem) {
+	.sl-markdown-content .ab-sb__body .ab-statblock:not(.ab-statblock--variant) {
+		max-width: none;
+		columns: 2;
+		column-gap: 2rem;
+	}
+	.sl-markdown-content .ab-sb__body .ab-statblock > * {
+		break-inside: avoid;
+	}
+	.sl-markdown-content .ab-sb__body .ab-statblock__section {
+		break-after: avoid;
+	}
+}
+.sl-markdown-content .ab-sbtable__empty {
+	padding: 1.25rem 0.75rem;
+	border-top: 1px solid var(--ab-line);
+	color: var(--ab-muted);
+}
+@media (max-width: 40rem) {
+	/* Name, then "CR 10 · AC 17 · HP 135" and the type under it. */
+	.sl-markdown-content .ab-sbrow.ab-sbrow--head {
+		display: none;
+	}
+	.sl-markdown-content details.ab-sb > summary.ab-sbrow {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 0.75rem;
+	}
+	.ab-sbrow__name,
+	.ab-sbrow__type {
+		flex-basis: 100%;
+	}
+	.ab-sbrow__type {
+		order: 1;
+	}
+	.sl-markdown-content .ab-sbrow > :not(.ab-sbrow__name) {
+		padding-inline-start: 1.1rem;
+		color: var(--ab-muted);
+		font-size: 0.9375rem;
+	}
+	.sl-markdown-content .ab-sbrow > .ab-sbrow__n ~ .ab-sbrow__n {
+		padding-inline-start: 0;
+	}
+	.ab-sbrow__n::before {
+		content: attr(data-l) ' ';
+	}
+	.sl-markdown-content .ab-sb__body {
+		padding-inline: 0.5rem;
+	}
+	.sl-markdown-content .ab-statblock {
+		padding-inline: 0.75rem;
+	}
 }
 
 /* Small screens ------------------------------------------------------------- */

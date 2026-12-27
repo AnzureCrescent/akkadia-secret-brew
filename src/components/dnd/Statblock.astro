@@ -1,0 +1,67 @@
+---
+/** One creature's stat block, without its name: its page's title or its row in the list says it. */
+import { ABILITIES, blocks, inline, type Creature } from '../../lib/statblocks';
+
+interface Props {
+	creature: Creature;
+}
+const { creature: c } = Astro.props;
+const mod = (n: number) => {
+	const m = Math.floor((n - 10) / 2);
+	return `${m < 0 ? '−' : '+'}${Math.abs(m)}`;
+};
+const line = (rows: [string, string | undefined][]) => rows.filter((r): r is [string, string] => !!r[1]);
+const top = line([['Armor Class', c.ac], ['Hit Points', c.hp], ['Speed', c.speed]]);
+const rest = line([
+	['Saving Throws', c.saves],
+	['Skills', c.skills],
+	['Damage Vulnerabilities', c.vulnerable],
+	['Damage Resistances', c.resist],
+	['Damage Immunities', c.immune],
+	['Condition Immunities', c.condition_immune],
+	['Senses', c.senses],
+	['Languages', c.languages],
+	['Challenge', `${c.challenge} (${c.xpText} XP)`],
+]);
+const sections = [
+	{ title: 'Actions', entries: c.actions },
+	{ title: 'Reactions', entries: c.reactions },
+	{ title: 'Legendary Actions', entries: c.legendary, intro: c.legendary_intro },
+];
+---
+
+<div class="ab-statblock">
+	<p class="ab-statblock__type">{c.type}</p>
+	<hr />
+	{top.map(([k, v]) => <p><strong>{k}</strong> <Fragment set:html={inline(v)} /></p>)}
+	<hr />
+	<table class="ab-statblock__scores">
+		<thead><tr>{ABILITIES.map((a) => <th scope="col">{a}</th>)}</tr></thead>
+		<tbody><tr>{c.scores.map((s) => <td>{s} ({mod(s)})</td>)}</tr></tbody>
+	</table>
+	<hr />
+	{rest.map(([k, v]) => <p><strong>{k}</strong> <Fragment set:html={inline(v)} /></p>)}
+	<hr />
+	{c.traits?.map((e) => <Fragment set:html={blocks(e.text, e.name)} />)}
+	{
+		sections.map(
+			(s) =>
+				s.entries && (
+					<>
+						<p class="ab-statblock__section">{s.title}</p>
+						{s.intro && <p>{s.intro}</p>}
+						{s.entries.map((e) => <Fragment set:html={blocks(e.text, e.name)} />)}
+					</>
+				),
+		)
+	}
+</div>
+{c.about && <div class="ab-statblock__about" set:html={blocks(c.about)} />}
+{
+	c.variants?.map((v) => (
+		<div class="ab-statblock ab-statblock--variant">
+			<p class="ab-statblock__section">{v.name}</p>
+			<Fragment set:html={blocks(v.text)} />
+		</div>
+	))
+}

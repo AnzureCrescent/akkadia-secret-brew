@@ -57,7 +57,7 @@ export default defineConfig({
 					label: 'D&D 5e',
 					items: [
 						{ label: 'Overview', slug: 'dnd' },
-						soon('Statblocks', '/dnd/'),
+						{ label: 'Statblocks', slug: 'dnd/statblocks' },
 						soon('Secret Lore', '/dnd/'),
 					],
 				},
@@ -65,6 +65,7 @@ export default defineConfig({
 					label: 'Cyberpunk',
 					items: [
 						{ label: 'Overview', slug: 'cyberpunk' },
+						{ label: 'Night City', items: [{ label: 'Map', slug: 'cyberpunk/night-city' }] },
 						soon('NPCs', '/cyberpunk/'),
 						soon('Statblocks', '/cyberpunk/'),
 					],

@@ -1,0 +1,21 @@
+# Things players don't see on their map at all. They show here with a red ring and "DM only".
+# To find an [x, y], right-click the map: it copies the spot.
+#   type:  gang, place or person
+#   name:  what it's called
+#   short: what the panel says (optional)
+# A place or a person also has:
+#   kind:  what it is ("Safehouse", "Fixer")
+#   at:    [x, y] (a person can have place: instead, the name of a place on the map)
+#   in:    its neighborhood or district (optional)
+#   gang:  its gang (optional)
+# A gang also has:
+#   color: its colour ("#d94f8a")
+#   turf:  one or more areas, each a list of [x, y] corners
+#
+# - type: place
+#   name: Example Safehouse
+#   kind: Safehouse
+#   at: [914, 870]
+#   short: One or two lines.
+
+[]

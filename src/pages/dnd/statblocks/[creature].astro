@@ -1,0 +1,21 @@
+---
+/** A page per creature: /dnd/statblocks/aboleth/. The list on /dnd/statblocks/ also reads its rows' stat blocks from here. */
+import type { GetStaticPaths } from 'astro';
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import Statblock from '../../../components/dnd/Statblock.astro';
+import { getCreatures, type Creature } from '../../../lib/statblocks';
+
+export const getStaticPaths = (async () =>
+	(await getCreatures()).map((creature) => ({ params: { creature: creature.slug }, props: { creature } }))) satisfies GetStaticPaths;
+
+interface Props {
+	creature: Creature;
+}
+const { creature: c } = Astro.props;
+---
+
+<StarlightPage frontmatter={{ title: c.name, description: `${c.name}: ${c.type}, challenge ${c.challenge}.`, tableOfContents: false, srd: c.srd }}>
+	<div data-statblock>
+		<Statblock creature={c} />
+	</div>
+</StarlightPage>

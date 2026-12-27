@@ -1,0 +1,176 @@
+---
+/**
+ * The list of creatures, narrowed by any word, challenge, type, size and (with more than one) source.
+ * A row opens to its stat block, read from the creature's own page the first time, so this page stays light
+ * however many creatures there are. Rows stay open until closed, to keep a whole encounter in view.
+ */
+import { SIZES, crNumber, getCreatures, type Creature } from '../../lib/statblocks';
+
+const creatures = await getCreatures();
+const kinds = [...new Set(creatures.map((c) => c.kind))].sort();
+const sizes = SIZES.filter((s) => creatures.some((c) => c.size === s));
+const sources = [...new Set(creatures.map((c) => c.source))].sort();
+const challenges = [...new Set(creatures.map((c) => c.challenge))].sort((a, b) => crNumber(a) - crNumber(b));
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+/** What the search looks in: the name, group, type, languages and the names of what it can do. */
+const words = (c: Creature) =>
+	[c.name, c.group, /nonplayer/i.test(c.group ?? '') && 'npc', c.type, c.languages, ...[c.traits, c.actions, c.reactions, c.legendary].flatMap((l) => l?.map((e) => e.name) ?? [])]
+		.filter(Boolean)
+		.join(' ')
+		.toLowerCase()
+		.replace(/[’‘]/g, "'");
+/** "17" from "17 (natural armor)". */
+const first = (s: string) => /^\d+/.exec(s)?.[0] ?? s;
+---
+
+<div class="ab-finder ab-sbfinder" data-pagefind-ignore>
+	<div class="ab-finder__tools">
+		<input class="ab-input" type="search" data-q placeholder="Name, group or trait, e.g. devils or pack tactics" aria-label="Filter creatures" />
+		<label class="ab-select">
+			<span>Challenge</span>
+			<select data-min aria-label="Lowest challenge">
+				{challenges.map((c) => <option value={crNumber(c)}>{c}</option>)}
+			</select>
+		</label>
+		<label class="ab-select">
+			<span>to</span>
+			<select data-max aria-label="Highest challenge">
+				{challenges.map((c, i) => <option value={crNumber(c)} selected={i === challenges.length - 1}>{c}</option>)}
+			</select>
+		</label>
+		<label class="ab-select">
+			<span>Type</span>
+			<select data-kind>
+				<option value="">Any</option>
+				{kinds.map((k) => <option value={k}>{cap(k)}</option>)}
+			</select>
+		</label>
+		<label class="ab-select">
+			<span>Size</span>
+			<select data-size>
+				<option value="">Any</option>
+				{sizes.map((s) => <option>{s}</option>)}
+			</select>
+		</label>
+		{
+			sources.length > 1 && (
+				<label class="ab-select">
+					<span>Source</span>
+					<select data-source>
+						<option value="">Any</option>
+						{sources.map((s) => <option>{s}</option>)}
+					</select>
+				</label>
+			)
+		}
+		<label class="ab-select">
+			<span>Sort by</span>
+			<select data-sort>
+				<option value="name">Name</option>
+				<option value="cr">Challenge</option>
+			</select>
+		</label>
+		<button type="button" class="ab-sbfinder__close" data-close hidden></button>
+		<span class="ab-count" data-count aria-live="polite">{creatures.length} of {creatures.length}</span>
+	</div>
+	<div class="ab-sbtable">
+		<div class="ab-sbrow ab-sbrow--head" aria-hidden="true">
+			<span>Creature</span><span>Challenge</span><span>Type</span><span>AC</span><span>HP</span>
+		</div>
+		{
+			creatures.map((c) => (
+				<details class="ab-sb" data-cr={c.cr} data-kind={c.kind} data-size={c.size} data-source={c.source} data-text={words(c)}>
+					<summary class="ab-sbrow">
+						<span class="ab-sbrow__name">{c.name}</span>
+						<span class="ab-sbrow__n" data-l="CR">{c.challenge}</span>
+						<span class="ab-sbrow__type">{c.type}</span>
+						<span class="ab-sbrow__n" data-l="AC">{first(c.ac)}</span>
+						<span class="ab-sbrow__n" data-l="HP">{first(c.hp)}</span>
+					</summary>
+					<div class="ab-sb__body">
+						<div data-slot />
+						<a href={c.href}>Open {c.name} on its own page</a>
+					</div>
+				</details>
+			))
+		}
+		<p class="ab-sbtable__empty" data-empty hidden>No creature fits all of that. Try fewer filters.</p>
+	</div>
+</div>
+
+<script>
+	for (const root of document.querySelectorAll<HTMLElement>('.ab-sbfinder')) {
+		const get = <T extends HTMLElement>(name: string) => root.querySelector<T>(`[data-${name}]:not(details)`);
+		const rows = [...root.querySelectorAll<HTMLDetailsElement>('details.ab-sb')];
+		const table = root.querySelector('.ab-sbtable')!;
+		const q = get<HTMLInputElement>('q')!;
+		const min = get<HTMLSelectElement>('min')!;
+		const max = get<HTMLSelectElement>('max')!;
+		const kind = get<HTMLSelectElement>('kind')!;
+		const size = get<HTMLSelectElement>('size')!;
+		const source = get<HTMLSelectElement>('source');
+		const sort = get<HTMLSelectElement>('sort')!;
+		const close = get<HTMLButtonElement>('close')!;
+		const count = get('count')!;
+		const empty = get('empty')!;
+
+		function draw() {
+			const words = q.value.toLowerCase().replace(/[’‘]/g, "'").split(/\s+/).filter(Boolean);
+			// Picked the wrong way round ("5 to 1"), the two challenges still work.
+			const [low, high] = [Number(min.value), Number(max.value)].sort((a, b) => a - b);
+			let shown = 0;
+			for (const row of rows) {
+				const d = row.dataset;
+				const ok =
+					Number(d.cr) >= low &&
+					Number(d.cr) <= high &&
+					(!kind.value || d.kind === kind.value) &&
+					(!size.value || d.size === size.value) &&
+					(!source?.value || d.source === source.value) &&
+					words.every((w) => d.text!.includes(w));
+				// An open stat block stays in view while you look for the next creature.
+				row.hidden = !ok && !row.open;
+				if (ok) shown++;
+			}
+			empty.hidden = shown > 0;
+			count.textContent = `${shown} of ${rows.length}`;
+			const open = rows.filter((r) => r.open).length;
+			close.hidden = !open;
+			close.textContent = open === 1 ? 'Close the open one' : `Close all ${open}`;
+		}
+
+		async function fill(row: HTMLDetailsElement) {
+			const slot = row.querySelector<HTMLElement>('[data-slot]')!;
+			if (slot.dataset.state) return;
+			slot.dataset.state = 'loading';
+			try {
+				const answer = await fetch(row.querySelector('a')!.href);
+				if (!answer.ok) throw new Error(String(answer.status));
+				const page = new DOMParser().parseFromString(await answer.text(), 'text/html');
+				slot.replaceChildren(...page.querySelector('[data-statblock]')!.childNodes);
+			} catch {
+				// Offline, say. The link to its page is still there, and opening the row again tries again.
+				delete slot.dataset.state;
+				slot.textContent = 'The stat block didn’t load.';
+			}
+		}
+
+		for (const row of rows) {
+			row.addEventListener('toggle', () => {
+				if (row.open) fill(row);
+				draw();
+			});
+		}
+		q.addEventListener('input', draw);
+		for (const s of [min, max, kind, size, source]) s?.addEventListener('change', draw);
+		sort.addEventListener('change', () => {
+			const byCr = sort.value === 'cr';
+			table.append(...[...rows].sort((a, b) => (byCr ? Number(a.dataset.cr) - Number(b.dataset.cr) : 0) || rows.indexOf(a) - rows.indexOf(b)), empty);
+		});
+		close.addEventListener('click', () => {
+			for (const row of rows) row.open = false;
+			draw();
+		});
+		draw();
+	}
+</script>
