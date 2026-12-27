@@ -1,0 +1,17 @@
+# "Latest updates" on the landing page. Add an entry at the top when you publish something new.
+# The six most recent show, newest first.
+#   date:   when it went up (year-month-day)
+#   system: dnd or cyberpunk
+#   link:   the page it points to, starting with /
+
+- date: 2026-12-26
+  system: cyberpunk
+  title: The Cyberpunk side is open
+  link: /cyberpunk/
+  note: "NPCs and statblocks go here. The NPCs come first."
+
+- date: 2026-12-26
+  system: dnd
+  title: The D&D side is open
+  link: /dnd/
+  note: "Statblocks and secret lore go here."

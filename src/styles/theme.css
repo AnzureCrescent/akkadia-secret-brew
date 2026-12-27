@@ -1,0 +1,704 @@
+/* =============================================================================
+   Akkadia Secret Brew theme (the same look as Akkadia Brew)
+   -----------------------------------------------------------------------------
+   1. Colours and fonts for each game
+   2. Shared pieces (headings, header, sidebar)
+   3. Landing page (title, tiles, latest updates)
+   4. Cards and tags
+   5. Tables
+   6. Extra touches per game
+   Every page gets data-sys="hub", "dnd" or "cyberpunk" on <html>.
+   D&D pages also get data-mode="light" or "dark" (the sun/moon button in the header).
+   ========================================================================== */
+
+/* 1. Colours and fonts ------------------------------------------------------ */
+
+/* Landing page ("hub"): graphite, chalk and signal red. */
+:root {
+	--ab-display: 'Archivo Black', Impact, sans-serif;
+	--ab-display-weight: 400;
+	--sl-font: 'Inter Variable', system-ui, sans-serif;
+	--sl-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+	--ab-bg: #15161a;
+	--ab-panel: #1e2026;
+	--ab-line: #30323a;
+	--ab-muted: #a9a69e;
+	--ab-ink: #f3f1ec;
+	--ab-acc: #ff4655;
+	--ab-on-acc: #15161a;
+	--ab-link: #ff8a93;
+
+	--sl-color-white: #f7f5f0;
+	--sl-color-gray-1: #efede8;
+	--sl-color-gray-2: #e2dfd8;
+	--sl-color-gray-3: #a9a69e;
+	--sl-color-gray-4: #4a4c55;
+	--sl-color-gray-5: #30323a;
+	--sl-color-gray-6: #1e2026;
+	--sl-color-gray-7: #1a1b20;
+	--sl-color-black: #15161a;
+	--sl-color-accent-low: #3b1a20;
+	--sl-color-accent: #ff4655;
+	--sl-color-accent-high: #ff8a93;
+}
+
+/* D&D 5e: a light page, crimson and gold, Cinzel headings and Crimson Pro text.
+   D&D also has a dark version, just below. Players get the one their device is set to,
+   and the sun/moon button in the header switches it. */
+:root[data-sys='dnd'] {
+	--ab-display: 'Cinzel Variable', Georgia, serif;
+	--ab-display-weight: 700;
+	--sl-font: 'Crimson Pro Variable', Georgia, serif;
+	--sl-text-body: 1.125rem;
+
+	--ab-bg: #ffffff;
+	--ab-panel: #f7f2ec;
+	--ab-line: #e6dacb;
+	--ab-muted: #6b5a4b;
+	--ab-ink: #22170f;
+	--ab-acc: #8c1c2b;
+	--ab-on-acc: #ffffff;
+	--ab-link: #8c1c2b;
+	--ab-gold: #b8892c;
+	--ab-row: #fbf7f1; /* every other table row */
+	--ab-current: #8c1c2b; /* the current page in the sidebar */
+
+	--sl-color-white: #22170f;
+	--sl-color-gray-1: #2e2117;
+	--sl-color-gray-2: #3a2b1f;
+	--sl-color-gray-3: #6b5a4b;
+	--sl-color-gray-4: #a3907c;
+	--sl-color-gray-5: #e6dacb;
+	--sl-color-gray-6: #f7f2ec;
+	--sl-color-gray-7: #fbf8f4;
+	--sl-color-black: #ffffff;
+	--sl-color-accent-low: #f5e3e5;
+	--sl-color-accent: #8c1c2b;
+	--sl-color-accent-high: #6b1320;
+}
+
+/* D&D 5e, dark ("dungeon stone"): cool charcoal like dungeon walls, off-white text,
+   the same crimson and gold made brighter so they read on a dark page.
+   Screens only: printing a D&D page always uses the light colours. */
+@media screen {
+	:root[data-sys='dnd'][data-mode='dark'] {
+		--ab-bg: #121418;
+		--ab-panel: #1b1e24;
+		--ab-line: #2e333c;
+		--ab-muted: #a2a6ae;
+		--ab-ink: #eceae6;
+		--ab-acc: #e35d6e;
+		--ab-on-acc: #121418;
+		--ab-link: #f08a97;
+		--ab-gold: #c9a14a;
+		--ab-row: #171a1f;
+		--ab-current: #9a2536;
+
+		--sl-color-white: #f4f2ee;
+		--sl-color-gray-1: #eceae6;
+		--sl-color-gray-2: #dcdad5;
+		--sl-color-gray-3: #a2a6ae;
+		--sl-color-gray-4: #555b66;
+		--sl-color-gray-5: #2e333c;
+		--sl-color-gray-6: #1b1e24;
+		--sl-color-gray-7: #171a1f;
+		--sl-color-black: #121418;
+		--sl-color-accent-low: #3d1a21;
+		--sl-color-accent: #e35d6e;
+		--sl-color-accent-high: #f4a3ad;
+	}
+}
+@media print {
+	:root[data-sys='dnd'] {
+		color-scheme: light;
+	}
+}
+
+/* Cyberpunk fonts. The ones we want are paid: Futura PT (text), Industry Inc
+   (headings inside a page) and Darumo's Bisect (page titles, the site name on Cyberpunk
+   pages, and the Cyberpunk tile on the landing page). Until they're licensed, free
+   look-alikes stand in: Jost, Exo (Medium, set by --ab-display-weight below) and Rubik Glitch.
+   To switch to a real font, change its line here (and its @fontsource line in astro.config.mjs).
+   These sit on every page because the landing page tile uses --ab-cp-title too. */
+:root {
+	--ab-cp-text: 'Jost Variable', system-ui, sans-serif;
+	--ab-cp-heading: 'Exo Variable', sans-serif;
+	--ab-cp-title: 'Rubik Glitch', sans-serif;
+}
+
+/* Cyberpunk: near-black, signal red and teal. Industry Inc is all capitals, so headings are too. */
+:root[data-sys='cyberpunk'] {
+	--sl-font: var(--ab-cp-text);
+	--ab-display: var(--ab-cp-heading);
+	--ab-display-weight: 500;
+	--ab-title: var(--ab-cp-title);
+
+	--ab-bg: #0c0f13;
+	--ab-panel: #131920;
+	--ab-line: #222b35;
+	--ab-muted: #8f9ba8;
+	--ab-ink: #e8eef2;
+	--ab-acc: #ff3b4e;
+	--ab-on-acc: #0c0f13;
+	--ab-link: #3fe0d0;
+	--ab-row: #10151b;
+
+	--sl-color-white: #f2f6f9;
+	--sl-color-gray-1: #e8eef2;
+	--sl-color-gray-2: #d5dee5;
+	--sl-color-gray-3: #8f9ba8;
+	--sl-color-gray-4: #3c4855;
+	--sl-color-gray-5: #222b35;
+	--sl-color-gray-6: #131920;
+	--sl-color-gray-7: #10151b;
+	--sl-color-black: #0c0f13;
+	--sl-color-accent-low: #3a1219;
+	--sl-color-accent: #ff3b4e;
+	--sl-color-accent-high: #3fe0d0;
+}
+
+/* Starlight's own colour roles, worked out from the values above. */
+:root,
+:root[data-sys] {
+	--sl-color-text: var(--sl-color-gray-2);
+	--sl-color-text-accent: var(--ab-link);
+	--sl-color-text-invert: var(--ab-on-acc);
+	--sl-color-bg: var(--ab-bg);
+	--sl-color-bg-nav: var(--ab-bg);
+	--sl-color-bg-sidebar: var(--ab-bg);
+	--sl-color-bg-inline-code: var(--ab-panel);
+	--sl-color-bg-accent: var(--ab-acc);
+	--sl-color-hairline-light: var(--ab-line);
+	--sl-color-hairline: var(--ab-line);
+	--sl-color-hairline-shade: var(--ab-line);
+	--sl-color-backdrop-overlay: color-mix(in srgb, var(--ab-bg) 70%, transparent);
+}
+
+/* 2. Shared pieces ---------------------------------------------------------- */
+
+h1#_top,
+.ab-hero h1,
+.sl-markdown-content :is(h2, h3, h4),
+.site-title,
+.ab-updates h2 {
+	font-family: var(--ab-display);
+	font-weight: var(--ab-display-weight);
+	letter-spacing: -0.005em;
+}
+/* A game can give its page titles and the site name a font of their own (Cyberpunk does). */
+h1#_top,
+.site-title {
+	font-family: var(--ab-title, var(--ab-display));
+}
+.sl-markdown-content h3 {
+	font-size: var(--sl-text-h4);
+}
+.site-title {
+	color: var(--sl-color-white);
+	font-size: 1.25rem;
+}
+.sl-markdown-content a {
+	color: var(--ab-link);
+}
+.sl-markdown-content strong {
+	color: inherit;
+}
+
+/* Previous/Next is turned off; drop the empty box Starlight still leaves in the footer. */
+.pagination-links:empty {
+	display: none;
+}
+
+/* "Coming later" entries in the sidebar look disabled. */
+.sidebar-content a.soon {
+	display: flex;
+	align-items: baseline;
+	gap: 0.5rem;
+	pointer-events: none;
+	color: var(--ab-muted);
+	opacity: 0.75;
+}
+.sidebar-content a.soon::after {
+	content: 'soon';
+	margin-inline-start: auto;
+	font-size: 0.6875rem;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+}
+/* The sun/moon button (D&D only). It shows where it will take you:
+   a moon on a light page, a sun on a dark one. On phones it sits in the menu with its name. */
+.ab-mode {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.375rem;
+	border: 1px solid var(--ab-line);
+	border-radius: 0.5rem;
+	background: transparent;
+	color: var(--sl-color-gray-2);
+	font: inherit;
+	font-size: var(--sl-text-sm);
+	cursor: pointer;
+}
+.ab-mode:hover {
+	border-color: var(--ab-acc);
+	color: var(--ab-acc);
+}
+.ab-mode:focus-visible {
+	outline: 2px solid var(--ab-acc);
+	outline-offset: 2px;
+}
+.ab-mode svg {
+	width: 1.25rem;
+	height: 1.25rem;
+}
+:root:not([data-mode='dark']) :is(.ab-mode__sun, .ab-mode__to-light),
+:root[data-mode='dark'] :is(.ab-mode__moon, .ab-mode__to-dark) {
+	display: none;
+}
+/* Wide screens: just the icon (the name is still read out by screen readers). */
+.right-group .ab-mode__label {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+/* Phone menu: icon and name ("Dark mode"). */
+.mobile-preferences .ab-mode {
+	margin-block: 0.75rem;
+	padding: 0.5rem 0.75rem;
+}
+
+.ab-site-footer {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1rem;
+	margin-top: 2.5rem;
+	padding-top: 1.25rem;
+	border-top: 1px solid var(--ab-line);
+	color: var(--ab-muted);
+	font-size: 0.875rem;
+}
+.ab-site-footer strong {
+	color: var(--ab-ink);
+	font-family: var(--ab-display);
+	font-weight: var(--ab-display-weight);
+}
+/* The SRD 5.1 attribution, on pages that use its material. */
+.ab-site-footer .ab-srd {
+	flex-basis: 100%;
+	margin: 0.25rem 0 0;
+	font-size: 0.8125rem;
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+}
+.ab-site-footer .ab-srd a {
+	color: inherit;
+}
+
+/* 3. Landing page ----------------------------------------------------------- */
+
+.ab-hero {
+	padding-block: clamp(1rem, 4vw, 2.5rem) 0.5rem;
+}
+.ab-hero h1 {
+	margin: 0;
+	font-size: clamp(2.5rem, 6vw, 3.75rem);
+	line-height: 1.02;
+	color: var(--sl-color-white);
+}
+.ab-hero__tagline {
+	max-width: 56ch;
+	margin: 0.75rem 0 0;
+	color: var(--ab-muted);
+	font-size: 1.125rem;
+}
+
+.ab-tiles {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1rem;
+	margin: 1.75rem 0 2.75rem;
+}
+.sl-markdown-content .ab-tile,
+.ab-tile {
+	position: relative;
+	display: block;
+	aspect-ratio: 16 / 9;
+	border-radius: 14px;
+	overflow: hidden;
+	isolation: isolate;
+	color: #fff;
+	text-decoration: none;
+	transition:
+		transform 0.25s,
+		box-shadow 0.25s;
+}
+.ab-tile > svg,
+.ab-tile .ab-tile__art {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.ab-tile__cap {
+	position: absolute;
+	inset: auto 0 0 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.15rem;
+	padding: 3rem 1.25rem 1.1rem;
+	background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+}
+.ab-tile__name {
+	font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+	line-height: 1.05;
+	text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+.ab-tile__sub {
+	font-size: 0.95rem;
+	opacity: 0.9;
+}
+.ab-tile:hover,
+.ab-tile:focus-visible {
+	transform: translateY(-4px);
+	box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+}
+.ab-tile--dnd .ab-tile__name {
+	font-family: 'Cinzel Variable', Georgia, serif;
+	font-weight: 700;
+}
+.ab-tile--cyberpunk .ab-tile__name {
+	font-family: var(--ab-cp-title);
+	font-weight: 400;
+}
+.ab-tile--cyberpunk:hover .ab-tile__name {
+	animation: ab-glitch 0.5s steps(2) 2;
+}
+@keyframes ab-glitch {
+	0% { text-shadow: 3px 0 #ff3b4e, -3px 0 #3fe0d0; }
+	50% { text-shadow: -3px 1px #ff3b4e, 3px -1px #3fe0d0; }
+	100% { text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); }
+}
+
+/* The Cyberpunk tile: a clipped panel. Two cut corners of different sizes, a 1px teal-to-red
+   edge, scanlines, the subtitle as a blinking status tag, a tick scale, a corner mark and a
+   name plate (markup in src/components/hub/Tiles.astro). The link draws the edge; the frame,
+   1px inside it, is cut the same way and holds everything else. Its hover is the glitch and a
+   scan band instead of the lift: a clipped tile can't show the lift's shadow. */
+.ab-tile.ab-tile--cyberpunk {
+	--cut: 30px;
+	--cut2: 14px;
+	padding: 1px;
+	border-radius: 0;
+	background: linear-gradient(135deg, rgba(63, 224, 208, 0.95), rgba(63, 224, 208, 0.2) 45%, rgba(255, 59, 78, 0.85));
+	clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut2) 100%, 0 calc(100% - var(--cut2)));
+}
+.ab-tile--cyberpunk .ab-tile__frame {
+	position: relative;
+	display: block;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	isolation: isolate;
+	background: #0c0f13;
+	clip-path: polygon(0 0, calc(100% - var(--cut) + 1px) 0, 100% calc(var(--cut) - 1px), 100% 100%, calc(var(--cut2) - 1px) 100%, 0 calc(100% - var(--cut2) + 1px));
+}
+.ab-tile--cyberpunk .ab-tile__frame::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.34) 0 1px, transparent 1px 3px);
+}
+.ab-tile__signal {
+	position: absolute;
+	top: 12px;
+	left: 12px;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 12px 6px 10px;
+	background: rgba(12, 15, 19, 0.88);
+	color: #3fe0d0;
+	font: 600 15px/1 var(--ab-cp-heading);
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+.ab-tile__dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #ff3b4e;
+	box-shadow: 0 0 8px #ff3b4e;
+	animation: ab-blink 1.4s infinite;
+}
+@keyframes ab-blink {
+	0%, 55% { opacity: 1; }
+	56%, 100% { opacity: 0.2; }
+}
+.ab-tile__scale {
+	position: absolute;
+	top: 46px;
+	bottom: 36px;
+	right: 9px;
+	z-index: 1;
+	width: 7px;
+	background: repeating-linear-gradient(180deg, rgba(63, 224, 208, 0.75) 0 1px, transparent 1px 9px);
+}
+.ab-tile__reg {
+	position: absolute;
+	right: 9px;
+	bottom: 9px;
+	z-index: 1;
+	width: 16px;
+	height: 16px;
+	border: solid #3fe0d0;
+	border-width: 0 2px 2px 0;
+}
+.ab-tile--cyberpunk .ab-tile__cap {
+	inset: auto auto 0 0;
+	z-index: 1;
+	padding: 13px 44px 13px 20px;
+	background: #0c0f13;
+	box-shadow: inset 0 3px 0 #ff3b4e;
+	clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 100%, 0 100%);
+}
+.ab-tile--cyberpunk .ab-tile__name {
+	font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+	line-height: 1;
+	color: #f2f6f9;
+	text-shadow: none;
+}
+.ab-tile--cyberpunk:hover {
+	transform: none;
+	box-shadow: none;
+}
+.ab-tile--cyberpunk:hover .ab-tile__frame::after {
+	background:
+		repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.34) 0 1px, transparent 1px 3px),
+		linear-gradient(180deg, transparent 40%, rgba(63, 224, 208, 0.14) 50%, transparent 60%);
+}
+/* The clip hides an outline, so keyboard focus thickens the edge instead. */
+.ab-tile--cyberpunk:focus-visible {
+	padding: 3px;
+	background: #3fe0d0;
+	outline: none;
+	transform: none;
+	box-shadow: none;
+}
+
+.ab-updates h2 {
+	margin: 0 0 0.75rem;
+	font-size: 1.5rem;
+	color: var(--sl-color-white);
+}
+.ab-updates ol {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: 2rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border-top: 1px solid var(--ab-line);
+}
+.ab-updates li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.25rem 0.75rem;
+	margin: 0;
+	padding: 0.75rem 0;
+	border-bottom: 1px solid var(--ab-line);
+}
+.ab-updates li a {
+	color: var(--ab-ink);
+	font-weight: 600;
+	text-decoration: none;
+}
+.ab-updates li a:hover {
+	color: var(--ab-link);
+}
+.ab-updates time {
+	margin-inline-start: auto;
+	color: var(--ab-muted);
+	font-size: 0.875rem;
+	white-space: nowrap;
+}
+.ab-updates p {
+	flex-basis: 100%;
+	margin: 0;
+	color: var(--ab-muted);
+	font-size: 0.9375rem;
+}
+
+/* 4. Cards and tags --------------------------------------------------------- */
+
+.ab-tag {
+	display: inline-block;
+	padding: 0.05rem 0.5rem;
+	border-radius: 6px;
+	background: color-mix(in srgb, var(--ab-acc) 18%, transparent);
+	color: var(--ab-ink);
+	font-size: 0.8125rem;
+	white-space: nowrap;
+}
+
+.sl-markdown-content .ab-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+	gap: 0.75rem;
+	margin-block: 1.25rem;
+}
+.sl-markdown-content .ab-cards > * {
+	margin: 0;
+}
+.sl-markdown-content .ab-card {
+	display: block;
+	padding: 1rem 1.125rem;
+	background: var(--ab-panel);
+	border: 1px solid var(--ab-line);
+	border-radius: 12px;
+	color: var(--ab-ink);
+	text-decoration: none;
+}
+.ab-card b {
+	display: block;
+	margin-bottom: 0.25rem;
+	font-family: var(--ab-display);
+	font-weight: var(--ab-display-weight);
+	font-size: 1.2rem;
+	line-height: 1.2;
+}
+.ab-card span {
+	display: block;
+	margin: 0;
+	color: var(--ab-muted);
+	font-size: 0.95rem;
+	line-height: 1.45;
+}
+.sl-markdown-content a.ab-card:hover {
+	border-color: var(--ab-acc);
+}
+.sl-markdown-content .ab-card--soon {
+	border-style: dashed;
+	background: transparent;
+	opacity: 0.8;
+}
+/* 5. Tables ----------------------------------------------------------------- */
+
+/* Tables written in Markdown (proficiencies, ammunition, Slow Weapons...). */
+.sl-markdown-content table:not(.ab-table) {
+	width: fit-content;
+	max-width: 100%;
+	border: 1px solid var(--ab-line);
+	border-radius: 10px;
+	border-collapse: separate;
+	border-spacing: 0;
+	overflow: hidden;
+	font-size: 0.9375rem;
+	line-height: 1.45;
+}
+.sl-markdown-content table:not(.ab-table) :is(th, td) {
+	padding: 0.5rem 0.85rem;
+}
+.sl-markdown-content table:not(.ab-table) th {
+	background: var(--ab-panel);
+	color: var(--ab-muted);
+	font-size: 0.8125rem;
+	border: 0;
+}
+.sl-markdown-content table:not(.ab-table) td {
+	border: 0;
+	border-top: 1px solid var(--ab-line);
+}
+:root[data-sys='dnd'] .sl-markdown-content table:not(.ab-table) th {
+	color: var(--ab-acc);
+}
+:root[data-sys='dnd'] .sl-markdown-content table:not(.ab-table) tbody tr:nth-child(even) {
+	background: var(--ab-row);
+}
+
+/* 6. Extra touches per game ------------------------------------------------- */
+
+/* D&D: crimson headings with a gold rule, like a printed rulebook. */
+:root[data-sys='dnd'] h1#_top {
+	color: var(--ab-acc);
+}
+:root[data-sys='dnd'] .sl-markdown-content h2 {
+	padding-bottom: 0.2rem;
+	border-bottom: 2px solid var(--ab-gold);
+	color: var(--ab-acc);
+}
+:root[data-sys='dnd'] .sl-markdown-content h3 {
+	color: var(--ab-acc);
+}
+/* The current page in the sidebar: a solid crimson bar with pale text, in light and dark. */
+:root[data-sys='dnd'] .sidebar-content a[aria-current='page'] {
+	background-color: var(--ab-current);
+	color: var(--sl-color-black);
+}
+:root[data-sys='dnd'][data-mode='dark'] .sidebar-content a[aria-current='page'] {
+	color: var(--sl-color-white);
+}
+
+/* Cyberpunk: hazard stripe under the header, split-colour titles, clipped corners. */
+/* Headings are all capitals, like Industry Inc. */
+:root[data-sys='cyberpunk'] :is(
+	.sl-markdown-content :is(h2, h3, h4),
+	.ab-card b,
+	.ab-site-footer strong
+) {
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+}
+:root[data-sys='cyberpunk'] header.header::after {
+	content: '';
+	position: absolute;
+	inset: auto 0 -6px 0;
+	height: 6px;
+	background: repeating-linear-gradient(-45deg, #ffd23f 0 10px, #0c0f13 10px 20px);
+}
+:root[data-sys='cyberpunk'] h1#_top {
+	text-shadow:
+		2px 0 rgba(255, 59, 78, 0.75),
+		-2px 0 rgba(63, 224, 208, 0.6);
+}
+:root[data-sys='cyberpunk'] .ab-card {
+	border-radius: 0;
+	clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+
+/* Small screens ------------------------------------------------------------- */
+
+@media (max-width: 50rem) {
+	.ab-tiles {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.ab-tile--dnd {
+		grid-row: auto;
+		aspect-ratio: 16 / 10;
+		min-height: 0;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.ab-tile {
+		transition: none;
+	}
+	.ab-tile--cyberpunk:hover .ab-tile__name,
+	.ab-tile__dot {
+		animation: none;
+	}
+}
+
+@media (max-width: 40rem) {
+	.ab-updates ol {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

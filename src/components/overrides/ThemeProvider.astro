@@ -1,0 +1,34 @@
+---
+/**
+ * Replaces Starlight's light/dark switch: every game has its own look.
+ * Sets data-sys="dnd" (or cyberpunk, hub) on <html>, which src/styles/theme.css uses.
+ *
+ * Games marked "switchable" in src/lib/systems.ts (D&D) also get data-mode="light" or "dark":
+ * your saved choice from the sun/moon button (ThemeSelect.astro), or else your device setting.
+ * This runs before the page is drawn, so a dark page never flashes white first.
+ */
+import { sectionFromPath, themeFor } from '../../lib/systems';
+
+const section = sectionFromPath(Astro.url.pathname);
+const theme = themeFor(section);
+---
+
+<script is:inline define:vars={{ section, theme }}>
+	const root = document.documentElement;
+	root.dataset.sys = section;
+	let mode = theme;
+	if (theme === 'switchable') {
+		let saved = null;
+		try {
+			saved = localStorage.getItem('akkadia-mode-' + section);
+		} catch {}
+		mode =
+			saved === 'dark' || saved === 'light'
+				? saved
+				: matchMedia('(prefers-color-scheme: dark)').matches
+					? 'dark'
+					: 'light';
+		root.dataset.mode = mode;
+	}
+	root.dataset.theme = mode;
+</script>
