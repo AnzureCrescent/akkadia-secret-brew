@@ -19,3 +19,8 @@ const { creature: c } = Astro.props;
 		<Statblock creature={c} />
 	</div>
 </StarlightPage>
+
+<script>
+	import { setupPickers } from '../../../lib/npc-picker';
+	setupPickers(document, true);
+</script>

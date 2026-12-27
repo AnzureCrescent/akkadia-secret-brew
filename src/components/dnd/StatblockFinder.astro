@@ -42,6 +42,7 @@ const first = (s: string) => /^\d+/.exec(s)?.[0] ?? s;
 			<span>Type</span>
 			<select data-kind>
 				<option value="">Any</option>
+				{creatures.some((c) => c.npc) && <option value="npc">NPC</option>}
 				{kinds.map((k) => <option value={k}>{cap(k)}</option>)}
 			</select>
 		</label>
@@ -79,7 +80,7 @@ const first = (s: string) => /^\d+/.exec(s)?.[0] ?? s;
 		</div>
 		{
 			creatures.map((c) => (
-				<details class="ab-sb" data-cr={c.cr} data-kind={c.kind} data-size={c.size} data-source={c.source} data-text={words(c)}>
+				<details class="ab-sb" data-cr={c.cr} data-kind={c.kind} data-size={c.size} data-npc-row={c.npc ? '' : undefined} data-source={c.source} data-text={words(c)}>
 					<summary class="ab-sbrow">
 						<span class="ab-sbrow__name">{c.name}</span>
 						<span class="ab-sbrow__n" data-l="CR">{c.challenge}</span>
@@ -89,7 +90,7 @@ const first = (s: string) => /^\d+/.exec(s)?.[0] ?? s;
 					</summary>
 					<div class="ab-sb__body">
 						<div data-slot />
-						<a href={c.href}>Open {c.name} on its own page</a>
+						<a href={c.href} data-own-page>Open {c.name} on its own page</a>
 					</div>
 				</details>
 			))
@@ -99,6 +100,8 @@ const first = (s: string) => /^\d+/.exec(s)?.[0] ?? s;
 </div>
 
 <script>
+	import { setupPickers } from '../../lib/npc-picker';
+
 	for (const root of document.querySelectorAll<HTMLElement>('.ab-sbfinder')) {
 		const get = <T extends HTMLElement>(name: string) => root.querySelector<T>(`[data-${name}]:not(details)`);
 		const rows = [...root.querySelectorAll<HTMLDetailsElement>('details.ab-sb')];
@@ -124,7 +127,7 @@ const first = (s: string) => /^\d+/.exec(s)?.[0] ?? s;
 				const ok =
 					Number(d.cr) >= low &&
 					Number(d.cr) <= high &&
-					(!kind.value || d.kind === kind.value) &&
+					(!kind.value || (kind.value === 'npc' ? d.npcRow !== undefined : d.kind === kind.value)) &&
 					(!size.value || d.size === size.value) &&
 					(!source?.value || d.source === source.value) &&
 					words.every((w) => d.text!.includes(w));
@@ -144,10 +147,11 @@ const first = (s: string) => /^\d+/.exec(s)?.[0] ?? s;
 			if (slot.dataset.state) return;
 			slot.dataset.state = 'loading';
 			try {
-				const answer = await fetch(row.querySelector('a')!.href);
+				const answer = await fetch(row.querySelector<HTMLAnchorElement>('[data-own-page]')!.href);
 				if (!answer.ok) throw new Error(String(answer.status));
 				const page = new DOMParser().parseFromString(await answer.text(), 'text/html');
 				slot.replaceChildren(...page.querySelector('[data-statblock]')!.childNodes);
+				setupPickers(slot);
 			} catch {
 				// Offline, say. The link to its page is still there, and opening the row again tries again.
 				delete slot.dataset.state;

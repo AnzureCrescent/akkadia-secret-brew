@@ -1,11 +1,12 @@
 /** Every creature's stat block, from the YAML files in src/content/dnd/statblocks/ (srd.yaml's header explains the fields). */
 import { getCollection, type CollectionEntry } from 'astro:content';
+import type { Block } from './statblock-html';
+import type { Race } from './npc-races';
 import { withBase } from './url';
 
 type Raw = CollectionEntry<'dndStatblocks'>['data']['statblocks'][number];
 
 export const SIZES = ['Tiny', 'Small', 'Medium', 'Large', 'Huge', 'Gargantuan'];
-export const ABILITIES = ['STR', 'DEX', 'CON', 'INT', 'WIS', 'CHA'];
 
 /** Experience points by challenge rating. */
 const XP: Record<string, number> = { '0': 10, '1/8': 25, '1/4': 50, '1/2': 100 };
@@ -26,39 +27,8 @@ export interface Creature extends Raw {
 	kind: string;
 	cr: number;
 	xpText: string;
-}
-
-const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-/** *italic*, **bold** and ***both***; \* is a plain asterisk. */
-export const inline = (s: string) =>
-	escape(s)
-		.replace(/\\\*/g, '&#42;')
-		.replace(/\*\*\*(.+?)\*\*\*/g, '<em><strong>$1</strong></em>')
-		.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-		.replace(/\*(.+?)\*/g, '<em>$1</em>');
-
-/** A text's lines as paragraphs, spell lists ("- ") and tables ("| a | b |"). A name goes at the start of the first paragraph. */
-export function blocks(text: string, name?: string): string {
-	const lines = text.split('\n').filter((l) => l.trim());
-	const out: string[] = [];
-	const lead = name ? `<em><strong>${escape(name)}.</strong></em> ` : '';
-	for (let i = 0; i < lines.length; ) {
-		const mark = /^(- |\|)/.exec(lines[i])?.[1];
-		if (!mark) {
-			out.push(`<p>${i === 0 ? lead : ''}${inline(lines[i++])}</p>`);
-			continue;
-		}
-		const run: string[] = [];
-		while (i < lines.length && lines[i].startsWith(mark)) run.push(lines[i++]);
-		if (mark === '- ') {
-			out.push(`<ul class="ab-statblock__spells">${run.map((l) => `<li>${inline(l.slice(2))}</li>`).join('')}</ul>`);
-		} else {
-			const cells = (l: string, tag: string) => `<tr>${l.split('|').slice(1, -1).map((c) => `<${tag}>${inline(c.trim())}</${tag}>`).join('')}</tr>`;
-			out.push(`<table class="ab-statblock__table"><thead>${cells(run[0], 'th')}</thead><tbody>${run.slice(1).map((l) => cells(l, 'td')).join('')}</tbody></table>`);
-		}
-	}
-	return out.join('');
+	/** Can take a race and the half-dragon template: every stat block in the group "Nonplayer Characters". */
+	npc: boolean;
 }
 
 export const slugify = (name: string) =>
@@ -76,9 +46,30 @@ async function load(): Promise<Creature[]> {
 			if (!SIZES.includes(size)) throw new Error(`Statblocks: ${s.name}'s type has to start with a size (${SIZES.join(', ')}), as in "Large aberration, lawful evil".`);
 			if (!(s.challenge in XP)) throw new Error(`Statblocks: ${s.name}'s challenge "${s.challenge}" isn't one. Use "0", "1/8", "1/4", "1/2" or "1" to "30".`);
 			const kind = /^swarm\b/i.test(rest) ? 'swarm' : rest.split(/[ ,(]/)[0].toLowerCase();
-			return { ...s, slug, href: withBase(`dnd/statblocks/${slug}/`), source, srd, size, kind, cr: crNumber(s.challenge), xpText: (s.xp ?? XP[s.challenge]).toLocaleString('en-US') };
+			return { ...s, slug, href: withBase(`dnd/statblocks/${slug}/`), source, srd, size, kind, cr: crNumber(s.challenge), xpText: (s.xp ?? XP[s.challenge]).toLocaleString('en-US'), npc: s.group === 'Nonplayer Characters' };
 		}),
 	);
 	return all.sort((a, b) => a.name.localeCompare(b.name, 'en'));
 }
 export const getCreatures = () => (import.meta.env.DEV ? load() : (cache ??= load()));
+
+const COLORS = ['Black', 'Blue', 'Brass', 'Bronze', 'Copper', 'Gold', 'Green', 'Red', 'Silver', 'White'];
+
+/** What the NPC picker needs besides the NPC: the races, and each wyrmling's breath for the half-dragons. */
+export async function getTemplates() {
+	const races = (await getCollection('npcRaces')).sort((a, b) => a.data.name.localeCompare(b.data.name, 'en')).map((r): Race => r.data);
+	const all = await getCreatures();
+	const breaths = Object.fromEntries(
+		COLORS.map((color) => {
+			const breath = all.find((c) => c.name === `${color} Dragon Wyrmling`)?.actions?.find((a) => /Breath/.test(a.name));
+			if (!breath) throw new Error(`Statblocks: the half-dragons need the ${color} Dragon Wyrmling and its breath.`);
+			return [color, breath];
+		}),
+	);
+	return { races, breaths };
+}
+
+/** The part of a creature its stat block shows, for the picker. */
+export const blockOf = ({ name, type, ac, hp, speed, scores, saves, skills, vulnerable, resist, immune, condition_immune, senses, languages, challenge, xpText, traits, actions, reactions, legendary, legendary_intro }: Creature): Block => ({
+	name, type, ac, hp, speed, scores, saves, skills, vulnerable, resist, immune, condition_immune, senses, languages, challenge, xpText, traits, actions, reactions, legendary, legendary_intro,
+});

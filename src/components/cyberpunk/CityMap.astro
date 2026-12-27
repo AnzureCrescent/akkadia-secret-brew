@@ -141,6 +141,10 @@ const { src, secrets } = Astro.props;
 		fill: #2c3844;
 		stroke: #40566a;
 	}
+	/* So a click on the sea doesn't open the land drawn under it. */
+	.ab-city [data-base] path.c-water {
+		pointer-events: auto;
+	}
 	.ab-city .c-street {
 		fill: #908278;
 		stroke: #908278;
@@ -158,15 +162,6 @@ const { src, secrets } = Astro.props;
 	}
 	.ab-city .c-district.is-open {
 		fill: rgb(63 224 208 / 0.13);
-	}
-	.ab-city .c-border {
-		fill: none;
-		stroke: var(--ab-link);
-		stroke-width: 1.5px;
-		stroke-linecap: round;
-		opacity: 0.7;
-		vector-effect: non-scaling-stroke;
-		pointer-events: none;
 	}
 	.ab-city .c-turf {
 		fill: var(--c);
@@ -249,7 +244,7 @@ const { src, secrets } = Astro.props;
 	.ab-city .c-pin:is(:hover, .is-open) {
 		r: calc(10px * var(--u, 1));
 	}
-	.ab-city svg:not([data-show~='districts']) :is(.c-district, .c-border),
+	.ab-city svg:not([data-show~='districts']) :is(.c-district, .t-district, .t-hood),
 	.ab-city svg:not([data-show~='gangs']) .l-gangs,
 	.ab-city svg:not([data-show~='places']) .l-places,
 	.ab-city svg:not([data-show~='people']) .l-people {
@@ -346,6 +341,7 @@ const { src, secrets } = Astro.props;
 		gang?: string;
 		place?: string;
 		shape?: Point[];
+		outside?: boolean;
 		turf?: Point[][];
 		color?: string;
 		dm?: boolean;
@@ -406,10 +402,12 @@ const { src, secrets } = Astro.props;
 		}
 		const byName = (name?: string) => (name ? items.find((i) => i.id === slug(name)) : undefined);
 		const districts = items.filter((i) => i.type === 'district');
+		// The same numbers as PLACE, the other way around.
+		const inCity = ([x, y]: Point) => city.shapes.city.filter((p: Point[]) => inside([(x - 321.14) / 0.16786, (y - 512.47) / 0.16786], p)).length % 2 === 1;
 		for (const i of items) {
 			if (i.place && !i.at) i.at = byName(i.place)?.at;
 			if (i.place && !i.in) i.in = byName(i.place)?.in;
-			if ((i.type === 'places' || i.type === 'people') && !i.in && i.at) i.in = districts.find((d) => d.shape && inside(i.at!, d.shape))?.name ?? 'Badlands';
+			if ((i.type === 'places' || i.type === 'people') && !i.in && i.at) i.in = districts.find((d) => d.shape && !!d.outside !== inCity(i.at!) && inside(i.at!, d.shape))?.name;
 		}
 		const notes: { about: string; secret: string }[] = secrets?.notes ?? [];
 		const lost = notes.filter((n) => !byName(n.about)).map((n) => n.about);
@@ -420,20 +418,16 @@ const { src, secrets } = Astro.props;
 		const of = (t: Item['type']) => items.filter((i) => i.type === t);
 		const pins = (t: 'places' | 'people') =>
 			`<g class="l-${t}">${of(t).filter((i) => i.at).map((i) => `<circle class="c-pin c-pin--${t}${i.dm ? ' is-dm' : ''}" data-item="${i.id}" cx="${i.at![0]}" cy="${i.at![1]}"/>${label(i, 't-pin', -13)}`).join('')}</g>`;
-		// A border is drawn once, where two districts share it, and runs on over the water.
-		const edges = new Map<string, number>();
-		for (const d of districts) (d.shape ?? []).forEach((a, n, s) => {
-			const k = [a, s[(n + 1) % s.length]].map(String).sort().join(' ');
-			edges.set(k, (edges.get(k) ?? 0) + 1);
-		});
-		const borders = [...edges].filter(([, n]) => n > 1).map(([k]) => `M${k.replace(' ', 'L')}`).join('');
+		// Land beyond the city goes under the city's ground, which covers it.
+		const areas = (outside: boolean) => districts.filter((d) => d.shape && !!d.outside === outside).map((d) => `<path class="c-district" data-item="${d.id}" d="${path(d.shape!)}"/>`).join('');
+		const walls = path(city.wall, false) + (city.innerWall ? path(city.innerWall) : '');
 		svg.innerHTML = `<defs><clipPath id="ab-city-land"><path transform="${PLACE}" clip-rule="evenodd" d="${city.shapes.city.map((p: Point[]) => path(p)).join('')}"/></clipPath></defs>
+			<g>${areas(true)}</g>
 			<g data-base transform="${PLACE}">${base('city')}</g>
-			<g clip-path="url(#ab-city-land)">${districts.filter((d) => d.shape).map((d) => `<path class="c-district" data-item="${d.id}" d="${path(d.shape!)}"/>`).join('')}</g>
+			<g clip-path="url(#ab-city-land)">${areas(false)}</g>
 			<g class="l-gangs">${of('gangs').map((g) => (g.turf ?? []).map((t) => `<path class="c-turf" data-item="${g.id}" style="--c:${esc(g.color)}" d="${path(t)}"/>`).join('')).join('')}</g>
 			<g data-base transform="${PLACE}">${base('water')}${base('street')}${base('highway')}</g>
-			<path class="c-border" d="${borders}"/>
-			<path class="c-wall" d="${path(city.wall, false)}"/><path class="c-wall c-wall--top" d="${path(city.wall, false)}"/>
+			<path class="c-wall" d="${walls}"/><path class="c-wall c-wall--top" d="${walls}"/>
 			${WATER.map(([t, x, y]) => `<text class="t-water" x="${x}" y="${y}">${t}</text>`).join('')}
 			${of('hood').map((i) => label(i, 't-hood')).join('')}${districts.map((i) => label(i, 't-district')).join('')}
 			${pins('places')}${pins('people')}`;
@@ -541,7 +535,7 @@ const { src, secrets } = Astro.props;
 			if (move) {
 				const t = i.at ?? i.turf?.[0]?.reduce((a, p, _, l) => [a[0] + p[0] / l.length, a[1] + p[1] / l.length] as Point, [0, 0] as Point);
 				if (!t) return;
-				unit = Math.min(unit, i.type === 'district' ? 0.69 : 0.4);
+				unit = i.outside ? Math.max(unit, 0.9) : Math.min(unit, i.type === 'district' ? 0.69 : 0.4);
 				const r = size();
 				// Leave room for the panel.
 				const wide = r.width > 700;

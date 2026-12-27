@@ -1,0 +1,291 @@
+# The races of the NPC picker on the Statblocks page. Any stat block in the group "Nonplayer Characters" can take one,
+# and everything that depends on a score (AC, hit points, attacks, damage, saves, skills, spells) is worked out again.
+#
+#   name, as (the word in the type line, when it isn't the name), type: undead for one that is no longer a humanoid
+#   scores:     what changes, as in { dex: 2, cha: 1 }
+#   choose:     { add: 2, from: [str, wis] }, the DM picks one
+#   size, speed: replace the NPC’s; languages fill its "any two languages" first; languages_text replaces them all
+#   natural:    natural armor bonus; the NPC uses the better of it and the armor it wears
+#   senses (feet), senses_text, resist, immune, vulnerable, condition_immune: added to the NPC’s
+#   skills:     proficiencies it gains; pick_skills: how many the DM picks
+#   ancestry:   true asks for a dragon color
+#   traits, actions: name and text. In a text:
+#     {npc} is "scout", {dc cha} a save DC, {hit dex} an attack bonus, {roll 1d4 dex} damage with that modifier,
+#     {dice 2d6|6:3d6} dice that grow with challenge, {cr 3} at the start of a line shows it from that challenge on,
+#     {damage}, {area} and {save} come from the dragon color
+
+- name: Aarakocra
+  scores: { dex: 2, wis: 2 }
+  speed: 20 ft., fly 50 ft.
+  languages: [Auran]
+  traits:
+    - name: Dive Attack
+      text: If the {npc} is flying and dives at least 30 feet straight toward a target before hitting it with a melee weapon attack, that attack deals an extra 3 (1d6) damage.
+  actions:
+    - name: Talon
+      text: "*Melee Weapon Attack:* {hit dex} to hit, reach 5 ft., one target. *Hit:* {roll 1d4 dex} slashing damage."
+
+- name: Bullywug
+  scores: { int: -2, cha: -2 }
+  speed: 20 ft., swim 40 ft.
+  languages: [Bullywug]
+  traits:
+    - name: Amphibious
+      text: The {npc} can breathe air and water.
+    - name: Speak with Frogs and Toads
+      text: Frogs and toads understand simple ideas the {npc} speaks to them in Bullywug.
+    - name: Swamp Camouflage
+      text: The {npc} has advantage on Dexterity (Stealth) checks made to hide in swampy terrain.
+    - name: Standing Leap
+      text: The {npc}’s long jump is up to 20 feet and its high jump is up to 10 feet, with or without a running start.
+
+- name: Dragonborn
+  scores: { str: 2, cha: 1 }
+  languages: [Common, Draconic]
+  ancestry: true
+  actions:
+    - name: Breath Weapon (Recharges after a Short or Long Rest)
+      text: The {npc} exhales {damage} in a {area}. Each creature in that area must make a DC {dc con} {save} saving throw, taking {dice 2d6|6:3d6|11:4d6|16:5d6} {damage} damage on a failed save, or half as much damage on a successful one.
+
+- name: Drow
+  as: elf
+  scores: { dex: 2, cha: 1 }
+  senses: { darkvision: 120 }
+  languages: [Elvish, Undercommon]
+  traits:
+    - &fey
+      name: Fey Ancestry
+      text: The {npc} has advantage on saving throws against being charmed, and magic can’t put the {npc} to sleep.
+    - name: Innate Spellcasting
+      text: |-
+        The {npc}’s innate spellcasting ability is Charisma (spell save DC {dc cha}). It can innately cast the following spells, requiring no material components:
+        - At will: *dancing lights*
+        - 1/day each: *darkness*, *faerie fire*
+    - &sun
+      name: Sunlight Sensitivity
+      text: While in sunlight, the {npc} has disadvantage on attack rolls, as well as on Wisdom (Perception) checks that rely on sight.
+
+- name: Dwarf
+  scores: { con: 2 }
+  choose: { add: 2, from: [str, wis] }
+  speed: 25 ft.
+  senses: { darkvision: 60 }
+  languages: [Common, Dwarvish]
+  resist: [poison]
+  traits:
+    - name: Dwarven Resilience
+      text: The {npc} has advantage on saving throws against poison and resistance to poison damage.
+    - name: Stonecunning
+      text: On Intelligence (History) checks about the origin of stonework, the {npc} counts as proficient in History and adds double its proficiency bonus.
+
+- name: Elf
+  scores: { dex: 2 }
+  choose: { add: 1, from: [int, wis] }
+  senses: { darkvision: 60 }
+  languages: [Common, Elvish]
+  skills: [Perception]
+  traits:
+    - *fey
+    - name: Trance
+      text: The {npc} doesn’t need to sleep. It meditates for 4 hours a day instead and gains the same benefit a human does from 8 hours of sleep.
+
+- name: Gnoll
+  scores: { str: 2, int: -2 }
+  senses: { darkvision: 60 }
+  traits:
+    - name: Rampage
+      text: When the {npc} reduces a creature to 0 hit points with a melee attack on its turn, the {npc} can take a bonus action to move up to half its speed and make a bite attack.
+
+- name: Gnome
+  scores: { int: 2 }
+  choose: { add: 2, from: [dex, con] }
+  size: Small
+  speed: 25 ft.
+  senses: { darkvision: 60 }
+  languages: [Common, Gnomish]
+  traits:
+    - &cunning
+      name: Gnome Cunning
+      text: The {npc} has advantage on Intelligence, Wisdom, and Charisma saving throws against magic.
+
+- name: Deep Gnome
+  as: gnome
+  scores: { str: 1, dex: 2 }
+  size: Small
+  speed: 20 ft.
+  senses: { darkvision: 120 }
+  languages: [Gnomish, Terran, Undercommon]
+  traits:
+    - *cunning
+    - name: Innate Spellcasting
+      text: |-
+        The {npc}’s innate spellcasting ability is Intelligence (spell save DC {dc int}). It can innately cast the following spells, requiring no material components:
+        - At will: *nondetection* (self only)
+        - 1/day each: *blindness/deafness*, *blur*, *disguise self*
+    - &stone
+      name: Stone Camouflage
+      text: The {npc} has advantage on Dexterity (Stealth) checks made to hide in rocky terrain.
+
+- name: Goblin
+  as: goblinoid
+  scores: { str: -2, dex: 2 }
+  size: Small
+  senses: { darkvision: 60 }
+  languages: [Common, Goblin]
+  traits:
+    - name: Nimble Escape
+      text: The {npc} can take the Disengage or Hide action as a bonus action on each of its turns.
+
+- name: Grimlock
+  scores: { str: 2, cha: -2 }
+  senses_text: blindsight 30 ft. or 10 ft. while deafened (blind beyond this radius)
+  condition_immune: [blinded]
+  languages: [Undercommon]
+  traits:
+    - name: Blind Senses
+      text: The {npc} can’t use its blindsight while deafened and unable to smell.
+    - name: Keen Hearing and Smell
+      text: The {npc} has advantage on Wisdom (Perception) checks that rely on hearing or smell.
+    - *stone
+
+- name: Half-Elf
+  as: half-elf
+  scores: { dex: 1, int: 1, cha: 2 }
+  senses: { darkvision: 60 }
+  languages: [Common, Elvish]
+  pick_skills: 2
+  traits:
+    - *fey
+
+- name: Half-Orc
+  as: half-orc
+  scores: { str: 2, con: 1 }
+  senses: { darkvision: 60 }
+  languages: [Common, Orc]
+  skills: [Intimidation]
+  traits:
+    - name: Relentless Endurance (Recharges after a Long Rest)
+      text: When the {npc} is reduced to 0 hit points but not killed outright, it can drop to 1 hit point instead.
+
+- name: Halfling
+  scores: { dex: 2 }
+  choose: { add: 1, from: [con, cha] }
+  size: Small
+  speed: 25 ft.
+  languages: [Common, Halfling]
+  traits:
+    - name: Brave
+      text: The {npc} has advantage on saving throws against being frightened.
+    - name: Halfling Nimbleness
+      text: The {npc} can move through the space of any creature that is of a size larger than its own.
+    - name: Lucky
+      text: When the {npc} rolls a 1 on the d20 for an attack roll, ability check, or saving throw, it can reroll the die and must use the new roll.
+
+- name: Hobgoblin
+  as: goblinoid
+  senses: { darkvision: 60 }
+  languages: [Common, Goblin]
+  traits:
+    - name: Martial Advantage
+      text: Once per turn, the {npc} can deal an extra 7 (2d6) damage to a creature it hits with a weapon attack if that creature is within 5 feet of an ally of the {npc} that isn’t incapacitated.
+
+- name: Kenku
+  scores: { dex: 2 }
+  languages_text: understands Auran and Common but speaks only through the use of its Mimicry trait
+  traits:
+    - name: Ambusher
+      text: In the first round of a combat, the {npc} has advantage on attack rolls against any creature it has surprised.
+    - name: Mimicry
+      text: The {npc} can copy any sound it has heard, voices included. A creature that hears the copy can tell it’s fake with a successful DC 14 Wisdom (Insight) check.
+
+- name: Kobold
+  scores: { str: -4, dex: 2 }
+  size: Small
+  senses: { darkvision: 60 }
+  languages: [Common, Draconic]
+  traits:
+    - *sun
+    - name: Pack Tactics
+      text: The {npc} has advantage on an attack roll against a creature if at least one of the {npc}’s allies is within 5 feet of the creature and the ally isn’t incapacitated.
+
+- name: Kuo-toa
+  speed: 30 ft., swim 30 ft.
+  senses: { darkvision: 120 }
+  languages: [Undercommon]
+  traits:
+    - &amph
+      name: Amphibious
+      text: The {npc} can breathe air and water.
+    - name: Otherworldly Perception
+      text: The {npc} senses any creature within 30 feet of it that is invisible or on the Ethereal Plane, and can pinpoint one that is moving.
+    - name: Slippery
+      text: The {npc} has advantage on ability checks and saving throws made to escape a grapple.
+    - *sun
+
+- name: Lizardfolk
+  scores: { str: 2, int: -2 }
+  speed: 30 ft., swim 30 ft.
+  natural: 3
+  languages: [Draconic]
+  traits:
+    - name: Hold Breath
+      text: The {npc} can hold its breath for 15 minutes.
+
+- name: Merfolk
+  speed: 10 ft., swim 40 ft.
+  languages: [Aquan, Common]
+  traits:
+    - *amph
+
+- name: Orc
+  scores: { str: 2, int: -2 }
+  senses: { darkvision: 60 }
+  languages: [Common, Orc]
+  traits:
+    - name: Aggressive
+      text: As a bonus action, the {npc} can move up to its speed toward a hostile creature that it can see.
+
+- name: Skeleton
+  type: undead
+  scores: { dex: 2, int: -4, cha: -4 }
+  senses: { darkvision: 60 }
+  vulnerable: [bludgeoning]
+  immune: [poison]
+  condition_immune: [exhaustion, poisoned]
+  languages_text: understands the languages it knew in life but can’t speak
+
+- name: Tiefling
+  scores: { int: 1, cha: 2 }
+  senses: { darkvision: 60 }
+  resist: [fire]
+  languages: [Common, Infernal]
+  traits:
+    - name: Infernal Legacy
+      text: |-
+        The {npc}’s innate spellcasting ability is Charisma (spell save DC {dc cha}, {hit cha} to hit with spell attacks). It can innately cast the following spells, requiring no material components:
+        - At will: *thaumaturgy*
+        {cr 3}- 1/day: *hellish rebuke* (as a 2nd-level spell)
+        {cr 5}- 1/day: *darkness*
+
+- name: Troglodyte
+  scores: { str: 2, con: 2, int: -4, cha: -4 }
+  natural: 1
+  senses: { darkvision: 60 }
+  languages: [Troglodyte]
+  traits:
+    - name: Chameleon Skin
+      text: The {npc} has advantage on Dexterity (Stealth) checks made to hide.
+    - name: Stench
+      text: Any creature other than a troglodyte that starts its turn within 5 feet of the {npc} must succeed on a DC {dc con} Constitution saving throw or be poisoned until the start of its next turn. On a success, the creature is immune to the stench of all troglodytes for 1 hour.
+    - *sun
+
+- name: Zombie
+  type: undead
+  scores: { str: 1, con: 2, int: -6, wis: -4, cha: -4 }
+  senses: { darkvision: 60 }
+  immune: [poison]
+  condition_immune: [poisoned]
+  languages_text: understands the languages it knew in life but can’t speak
+  traits:
+    - name: Undead Fortitude
+      text: If damage reduces the {npc} to 0 hit points, it must make a Constitution saving throw with a DC of 5 + the damage taken, unless the damage is radiant or from a critical hit. On a success, the {npc} drops to 1 hit point instead.

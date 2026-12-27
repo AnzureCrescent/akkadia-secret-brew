@@ -4,6 +4,12 @@
 #   system: dnd or cyberpunk
 #   link:   the page it points to, starting with /
 
+- date: 2026-12-27
+  system: dnd
+  title: A race for every NPC
+  link: /dnd/statblocks/
+  note: "Open any NPC and pick a race, or make it a half-dragon: its scores, AC, hit points, attacks, saves and spells change by themselves. Pick NPC under Type to see them all."
+
 - date: 2026-12-26
   system: dnd
   title: Statblocks

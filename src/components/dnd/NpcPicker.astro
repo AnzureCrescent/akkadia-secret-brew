@@ -1,0 +1,35 @@
+---
+/** An NPC's stat block with its race and half-dragon controls. src/lib/npc-picker.ts makes them work. */
+import { DRAGONS } from '../../lib/npc-races';
+import { blockHtml } from '../../lib/statblock-html';
+import { blockOf, getTemplates, type Creature } from '../../lib/statblocks';
+
+interface Props {
+	creature: Creature;
+}
+const npc = blockOf(Astro.props.creature);
+const templates = await getTemplates();
+const json = JSON.stringify({ npc, ...templates }).replace(/</g, '\\u003c');
+---
+
+<div data-npc>
+	<div class="ab-npc-tools" data-npc-tools data-pagefind-ignore hidden>
+		<label class="ab-select">
+			<span>Race</span>
+			<select data-npc-race>
+				<option value="">Any race</option>
+				{templates.races.map((r) => <option>{r.name}</option>)}
+			</select>
+		</label>
+		<span class="ab-npc-tools__more" data-npc-more></span>
+		<label class="ab-select">
+			<span>Half-dragon</span>
+			<select data-npc-half>
+				<option value="">No</option>
+				{Object.entries(DRAGONS).map(([color, d]) => <option value={color}>{`${color} (${d.damage})`}</option>)}
+			</select>
+		</label>
+	</div>
+	<div data-npc-block set:html={blockHtml(npc)} />
+	<script type="application/json" data-npc-json is:inline set:html={json} />
+</div>

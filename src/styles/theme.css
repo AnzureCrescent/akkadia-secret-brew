@@ -819,6 +819,29 @@ h1#_top,
 	margin-top: 0;
 }
 
+/* An NPC's race and half-dragon, over its block. */
+.sl-markdown-content .ab-npc-tools {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem 1rem;
+	margin: 0 0 0.85rem;
+}
+.sl-markdown-content .ab-npc-tools[hidden] {
+	display: none;
+}
+.sl-markdown-content .ab-npc-tools * {
+	margin-block: 0;
+}
+.ab-npc-tools__more {
+	display: contents;
+}
+.ab-npc-tools select:disabled {
+	opacity: 0.6;
+}
+.sl-markdown-content [data-npc-block] {
+	margin: 0;
+}
+
 /* The list: a header row, then one <details> per creature whose <summary> is the row. */
 .ab-sbfinder .ab-count {
 	margin-inline-start: auto;
@@ -932,9 +955,9 @@ details[open] > summary .ab-sbrow__name::before {
 .sl-markdown-content .ab-sb__body .ab-statblock {
 	margin-block: 0 1rem;
 }
-/* The row already says the type. */
-.sl-markdown-content .ab-sb__body .ab-statblock > .ab-statblock__type,
-.sl-markdown-content .ab-sb__body .ab-statblock > .ab-statblock__type + hr {
+/* The row already says the type, unless a race changed it. */
+.sl-markdown-content .ab-sb__body .ab-statblock > .ab-statblock__type:not(.ab-statblock__type--named),
+.sl-markdown-content .ab-sb__body .ab-statblock > .ab-statblock__type:not(.ab-statblock__type--named) + hr {
 	display: none;
 }
 /* Wide screens: an open block runs in two columns, so most of them fit without scrolling. */

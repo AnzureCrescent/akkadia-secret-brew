@@ -44,7 +44,39 @@ const statblock = z.strictObject({
 	variants: entries,
 });
 
+/** The races of the NPC picker (see the header of src/content/dnd/npc-races.yaml). */
+const score = z.enum(['str', 'dex', 'con', 'int', 'wis', 'cha']);
+const npcRace = z.strictObject({
+	name: text,
+	as: text.optional(),
+	type: z.enum(['undead']).optional(),
+	scores: z.partialRecord(score, z.number().int()).default({}),
+	choose: z.strictObject({ add: z.number().int(), from: z.array(score).min(2) }).optional(),
+	size: z.enum(['Tiny', 'Small', 'Medium', 'Large']).optional(),
+	speed: text.optional(),
+	natural: z.number().int().min(1).optional(),
+	senses: z.record(z.string(), z.number().int()).default({}),
+	senses_text: text.optional(),
+	languages: z.array(text).default([]),
+	languages_text: text.optional(),
+	resist: z.array(text).default([]),
+	immune: z.array(text).default([]),
+	vulnerable: z.array(text).default([]),
+	condition_immune: z.array(text).default([]),
+	skills: z.array(text).default([]),
+	pick_skills: z.number().int().optional(),
+	ancestry: z.boolean().default(false),
+	traits: z.array(z.strictObject({ name: text, text })).default([]),
+	actions: z.array(z.strictObject({ name: text, text })).default([]),
+});
+
 export const collections = {
+	npcRaces: defineCollection({
+		loader: file('./src/content/dnd/npc-races.yaml', {
+			parser: (raw) => (parse(raw) ?? []).map((race: Record<string, unknown>) => ({ ...race, id: String(race.name) })),
+		}),
+		schema: npcRace.extend({ id: text }).transform(({ id, ...race }) => race),
+	}),
 	dndStatblocks: defineCollection({
 		loader: glob({ pattern: '*.yaml', base: './src/content/dnd/statblocks' }),
 		schema: z.strictObject({ source: text, srd: z.boolean().default(false), statblocks: z.array(statblock) }),
