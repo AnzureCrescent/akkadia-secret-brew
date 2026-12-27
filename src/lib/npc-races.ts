@@ -224,6 +224,7 @@ export function applyChoice(npc: Block, choice: Choice, races: Race[], breaths: 
 				.join('\n')
 				.replace(/\{(\w+)(?: ([^}]+))?\}/g, (whole, what: string, of = '') => {
 					if (what === 'npc') return who;
+					if (what === 'race') return race.name.toLowerCase();
 					if (what === 'dc') return String(8 + prof + now(of));
 					if (what === 'hit') return signed(prof + now(of));
 					if (what === 'roll') return roll(of.split(' ')[0], now(of.split(' ')[1]));
