@@ -5,6 +5,12 @@
 #   link:   the page it points to, starting with /
 
 - date: 2026-12-27
+  system: cyberpunk
+  title: Death From Above
+  link: /cyberpunk/night-city/gangs/death-from-above/
+  note: "The first gang with secrets on the map: who they are, where they hide, what they took from Biotechnica, and sheets for all five of them. Eagle, who is coming for them, has his own page."
+
+- date: 2026-12-27
   system: dnd
   title: A race for every NPC
   link: /dnd/statblocks/

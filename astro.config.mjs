@@ -1,4 +1,5 @@
 // @ts-check
+import { existsSync, readdirSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import { satteri } from '@astrojs/markdown-satteri';
@@ -12,6 +13,14 @@ const base = process.env.SITE_BASE || '/';
 // A greyed-out "soon" sidebar entry for a section that isn't on the site yet.
 /** @param {string} label @param {string} page */
 const soon = (label, page) => ({ label, link: page, attrs: { class: 'soon' } });
+
+// Night City's page groups. Each lists the pages in its folder by itself; an empty folder shows nothing.
+/** @param {string} label @param {string} folder */
+const cityPages = (label, folder) => {
+	const dir = `./src/content/docs/cyberpunk/night-city/${folder}`;
+	const some = existsSync(dir) && readdirSync(dir).some((f) => /\.mdx?$/.test(f));
+	return some ? [{ label, items: [{ autogenerate: { directory: `cyberpunk/night-city/${folder}` } }] }] : [];
+};
 
 export default defineConfig({
 	site,
@@ -65,7 +74,16 @@ export default defineConfig({
 					label: 'Cyberpunk',
 					items: [
 						{ label: 'Overview', slug: 'cyberpunk' },
-						{ label: 'Night City', items: [{ label: 'Map', slug: 'cyberpunk/night-city' }] },
+						{
+							label: 'Night City',
+							items: [
+								{ label: 'Map', slug: 'cyberpunk/night-city' },
+								...cityPages('Districts', 'districts'),
+								...cityPages('Gangs', 'gangs'),
+								...cityPages('Places', 'places'),
+								...cityPages('People', 'people'),
+							],
+						},
 						soon('NPCs', '/cyberpunk/'),
 						soon('Statblocks', '/cyberpunk/'),
 					],

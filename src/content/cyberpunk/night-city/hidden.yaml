@@ -8,6 +8,7 @@
 #   at:    [x, y] (a person can have place: instead, the name of a place on the map)
 #   in:    its neighborhood or district (optional)
 #   gang:  its gang (optional)
+# If it has a page on this site (src/content/docs/cyberpunk/night-city/people/<name>.mdx), the panel links to it.
 # A gang also has:
 #   color: its colour ("#d94f8a")
 #   turf:  one or more areas, each a list of [x, y] corners
@@ -18,4 +19,42 @@
 #   at: [914, 870]
 #   short: One or two lines.
 
-[]
+- type: person
+  name: Angel
+  kind: Leader of Death From Above
+  place: Ladder 14
+  gang: Death From Above
+  short: She has the second floor of Ladder 14 as her personal workshop.
+
+- type: person
+  name: Ave
+  kind: Recruiter and raider
+  place: Ladder 14
+  gang: Death From Above
+  short: Ex-Raffenshiv who once dated Angel.
+
+- type: person
+  name: Jay
+  kind: Tech
+  place: Ladder 14
+  gang: Death From Above
+  short: A gifted techie who escaped from the Raffenshiv.
+
+- type: person
+  name: Pigeon
+  kind: Hang-around
+  place: Ladder 14
+  gang: Death From Above
+  short: A luckless hang-around who scavenges parts.
+
+- type: person
+  name: Raven
+  kind: Streetrat
+  place: Ladder 14
+  gang: Death From Above
+  short: A streetrat who enjoys feeling free.
+
+- type: person
+  name: Eagle
+  kind: Biotechnica's test mule
+  short: A ruthless Merc sent to recover the Avian Adaptation Frame, and the only person who owns a RaptorForm. He has no fixed place on the map.

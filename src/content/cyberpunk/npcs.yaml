@@ -1,0 +1,106 @@
+# Cyberpunk NPC sheets. A page shows one with <NpcSheet name="Eagle" />.
+#   name:      each name can be used once
+#   level:     Mook, Hardened Mook, Lieutenant, Mini-Boss or Boss
+#   role:      its Role and Role Ability ranks (optional)
+#   hp:        Seriously Wounded is half of it, rounded up, and works itself out
+#   stats:     INT, REF, DEX, TECH, COOL, WILL, MOVE, BODY, EMP
+#   death:     the Death Save
+#   attacks:   name, skill, base (with the weapon's own bonus already in), rof and dmg
+#   head, body: the armor and its SP
+#   skills:    the skill bases, "Athletics 12; Brawling 8"
+#   gear, cyberware, notes: text; a [link](/cyberpunk/...) goes to Akkadia Brew
+# Put a text in "quotes" if it has a comma or a colon.
+
+- name: Eagle
+  level: Boss
+  role: "Solo (Combat Awareness 8)"
+  hp: 55
+  stats: [4, 8, 8, 4, 4, 7, 7, 10, 1]
+  death: 10
+  attacks:
+    - { name: "Arasaka WSSA Sniper System", skill: Shoulder Arms, base: 17, rof: 1, dmg: 5d6 }
+    - { name: "Grenade Launcher (EQ), one on each wing", skill: Heavy Weapons, base: 16, rof: 1, dmg: 6d6 }
+    - { name: "Very Heavy Pistol (EQ)", skill: Handgun, base: 15, rof: 1, dmg: 4d6 }
+    - { name: "SMG, in the Popup Ranged Weapon", skill: Handgun, base: 14, rof: 1, dmg: 2d6 }
+    - { name: "Unarmed", skill: Brawling, base: 16, rof: 2, dmg: 3d6 }
+  head: { armor: "Biotechnica plating", sp: 13 }
+  body: { armor: "Biotechnica plating", sp: 13 }
+  skills: "Interrogation 9; Athletics 16; Brawling 16; Evasion 16; Melee Weapon 16; Stealth 10; Conversation 3; Human Perception 7; Bureaucracy 9; Conceal & Reveal 8; Criminology 6; Education 6; Language (Streetslang) 6; Language (English) 8; Lip Reading 7; Local Expert (Corpo Plaza) 6; Perception 10; Tactics 12; Tracking 9; Wilderness Survival 7; Autofire 15; Handgun 14; Heavy Weapons 15; Shoulder Arms 17; Basic Tech 8; Cybertech 8; Electronics & Security Tech 8; First Aid 9; Concentration 15; Endurance 15; Resist Torture & Drugs 17"
+  gear: "Arasaka WSSA Sniper System, 2x Excellent Grenade Launcher (mounted on Pylons), SMG (mounted in Popup Ranged Weapon), Very Heavy Pistol (EQ)"
+  cyberware: "Biosystem, [Avian Adaptation Frame](/cyberpunk/cyberware/linear-frames/#avian-adaptation-frame), 2x [Cyberwing](/cyberpunk/cyberware/cyberwings/#cyberwing) (each with [Pylon Hardpoint](/cyberpunk/cyberware/cyberwings/#pylon-hardpoint), [Flight Thruster](/cyberpunk/cyberware/cyberwings/#flight-thruster) and [Takeoff Assist Rocket](/cyberpunk/cyberware/cyberwings/#takeoff-assist-rocket)), [Grafted Muscle and Bone Lace](/cyberpunk/cyberware/internal/#grafted-muscle-and-bone-lace), [Reflex Co-Processor](/cyberpunk/cyberware/neuralware/#reflex-co-processor), [Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite), [Biomonitor](/cyberpunk/cyberware/fashionware/#biomonitor), [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link), [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs), [Pain Editor](/cyberpunk/cyberware/neuralware/#pain-editor), 2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv) and [Anti-Dazzle](/cyberpunk/cyberware/cyberoptics/#anti-dazzle); the right one also has [TeleOptics](/cyberpunk/cyberware/cyberoptics/#teleoptics)), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant), [Popup Ranged Weapon](/cyberpunk/cyberware/cyberarms/#popup-ranged-weapon)"
+  notes:
+    - "His BODY is 8 without the Grafted Muscle and Bone Lace."
+    - "The plating is built into him. It has no armor penalty, and nobody can take it off him."
+    - "His Pylon Hardpoints are prototypes. They can hold a Grenade Launcher, which normal ones can't."
+
+- name: Angel
+  level: Mini-Boss
+  role: "Tech (Fabrication Specialty 5, Invention Specialty 5, Upgrade Specialty 4)"
+  hp: 40
+  stats: [6, 6, 6, 8, 7, 7, 6, 5, 4]
+  death: 5
+  attacks:
+    - { name: "Heavy SMG (EQ)", skill: Handgun, base: 13, rof: 1, dmg: 3d6 }
+  head: { armor: "Light Armorjack (T.Up)", sp: 12 }
+  body: { armor: "Light Armorjack (T.Up)", sp: 12 }
+  skills: "Persuasion 13; Streetwise 11; Trading 11; Interrogation 9; Athletics 12; Brawling 8; Evasion 12; Melee Weapon 8; Stealth 10; Conversation 8; Human Perception 10; Business 10; Conceal & Reveal 10; Education 10; Tactics 10; Perception 11; Language (Streetslang) 8; Language (Spanish) 10; Handgun 12; Basic Tech 13; Cybertech 16; Electronics & Security Tech 14; Weaponstech 13; Paramedic 12; Concentration 13; Endurance 11; Resist Torture & Drugs 11"
+  gear: "T.Up Light Armorjack, Heavy SMG (EQ), 40x Basic Ammo (Heavy Pistol), 20x Armor-Piercing Ammo (Heavy Pistol), 2x Smoke Grenade, Grapple Gun, Tech Tool"
+  cyberware: "[Avian Adaptation Frame](/cyberpunk/cyberware/linear-frames/#avian-adaptation-frame), 2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv) and [MicroOptics](/cyberpunk/cyberware/cyberoptics/#microoptics)), [Tool Hand](/cyberpunk/cyberware/cyberarms/#tool-hand), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+
+- name: Ave
+  level: Mini-Boss
+  role: "Solo (Combat Awareness 3), Medtech (Surgery 2, Pharmaceuticals 1)"
+  hp: 40
+  stats: [5, 8, 6, 8, 6, 7, 5, 4, 3]
+  death: 4
+  attacks:
+    - { name: "Assault Rifle (T.Up), with Smartgun Link", skill: Shoulder Arms, base: 17, rof: 1, dmg: 5d6 }
+  head: { armor: "Light Armorjack", sp: 11 }
+  body: { armor: "Light Armorjack", sp: 11 }
+  skills: "Interrogation 10; Persuasion 12; Streetwise 10; Trading 12; Wardrobe & Style 10; Athletics 8; Brawling 8; Dance 10; Evasion 8; Melee Weapon 14; Stealth 14; Conversation 5; Human Perception 5; Conceal & Reveal 9; Education 7; Language (Streetslang) 7; Language (Spanish) 9; Local Expert (Santo Domingo) 7; Perception 11; Tactics 7; Tracking 8; Wilderness Survival 7; Drive Land Vehicle 11; Shoulder Arms 16; First Aid 10; Paramedic 16; Concentration 10; Endurance 14; Resist Torture & Drugs 11"
+  gear: "1x Speedheal, 1x Sedative, Light Armorjack, T.Up Assault Rifle with Smartgun Link, 20x Armor-Piercing Ammo (Rifle), 40x Basic Ammo (Rifle), 20x Smart Ammo (Rifle)"
+  cyberware: "[Avian Adaptation Frame](/cyberpunk/cyberware/linear-frames/#avian-adaptation-frame), 2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv)), [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link), [Subdermal Grip](/cyberpunk/cyberware/cyberarms/#subdermal-grip), [Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite) (with [Radio Communicator](/cyberpunk/cyberware/cyberaudio/#radio-communicator)), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+
+- name: Jay
+  level: Lieutenant
+  role: "Tech (Fabrication Specialty 4, Invention Specialty 4)"
+  hp: 35
+  stats: [6, 3, 5, 7, 4, 5, 7, 4, 3]
+  death: 4
+  attacks:
+    - { name: "Everest VentureWare SportMaster", skill: Archery, base: 8, rof: 1, dmg: 4d6 }
+    - { name: "Wing Blades, on the ground", skill: Melee Weapon, base: 7, rof: 2, dmg: 2d6 }
+    - { name: "Wing Blades, flying", skill: Melee Weapon, base: 7, rof: 1, dmg: 4d6 }
+  head: { armor: "Light Armor (T.Up)", sp: 12 }
+  body: { armor: "Light Armor (T.Up)", sp: 12 }
+  skills: "Athletics 7; Brawling 7; Evasion 7; Stealth 6; Conversation 5; Human Perception 5; Accounting 8; Business 9; Education 8; Gamble 8; Language (Streetslang) 8; Language (Spanish) 10; Local Expert (Badlands) 8; Perception 8; Wilderness Survival 11; Melee Weapon 7; Archery 8; Drive Land Vehicle 7; Air Vehicle Tech 9; Basic Tech 11; Cybertech 15; Electronics & Security Tech 13; First Aid 9; Land Vehicle Tech 11; Paramedic 10; Pick Lock 11; Concentration 9; Endurance 11; Resist Torture & Drugs 7"
+  gear: "T.Up Light Armor, Nomad Rocker, Everest VentureWare SportMaster, 1x Smoke Grenade, 1x Armor-Piercing Grenade, 2x Arrow (Explosive), 3x Arrow (Incendiary), 10x Arrow (Basic)"
+  cyberware: "[Avian Adaptation Frame](/cyberpunk/cyberware/linear-frames/#avian-adaptation-frame), 2x [Cyberwing](/cyberpunk/cyberware/cyberwings/#cyberwing) (each with [Wing Blade](/cyberpunk/cyberware/cyberwings/#wing-blade) and [Takeoff Assist Rocket](/cyberpunk/cyberware/cyberwings/#takeoff-assist-rocket)), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+
+- name: Raven
+  level: Hardened Mook
+  role: "Solo (Combat Awareness 2)"
+  hp: 40
+  stats: [3, 3, 4, 3, 4, 6, 7, 6, 3]
+  death: 6
+  attacks:
+    - { name: "Heavy SMG (Poor)", skill: Handgun, base: 6, rof: 1, dmg: 3d6 }
+    - { name: "Light Melee Weapon", skill: Melee Weapon, base: 7, rof: 2, dmg: 1d6 }
+  head: { armor: "Kevlar", sp: 7 }
+  body: { armor: "Kevlar", sp: 7 }
+  skills: "Athletics 6; Brawling 6; Evasion 6; Melee Weapon 7; Stealth 10; Conversation 5; Human Perception 5; Education 5; Language (Streetslang) 5; Language (Russian) 7; Local Expert 5; Perception 7; Handgun 6; Shoulder Arms 6; Basic Tech 6; Cybertech 5; Electronics & Security Tech 6; First Aid 5; Pick Lock 8; Pick Pocket 5; Concentration 8"
+  gear: "Heavy SMG (Poor), Light Melee Weapon, Kevlar Armor, 40x Basic Ammo (Heavy Pistol)"
+  cyberware: "[Avian Adaptation Frame](/cyberpunk/cyberware/linear-frames/#avian-adaptation-frame), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+
+- name: Pigeon
+  level: Mook
+  hp: 30
+  stats: [3, 2, 4, 3, 4, 4, 6, 4, 4]
+  death: 4
+  attacks:
+    - { name: "Assault Rifle (Poor)", skill: Shoulder Arms, base: 6, rof: 1, dmg: 5d6 }
+  head: { armor: "Kevlar", sp: 7 }
+  body: { armor: "Kevlar", sp: 7 }
+  skills: "Streetwise 8; Trading 6; Athletics 8; Brawling 6; Dance 5; Evasion 6; Stealth 9; Conversation 7; Human Perception 7; Conceal & Reveal 8; Education 5; Language (Streetslang) 5; Language (Japanese) 7; Local Expert 7; Perception 6; Wilderness Survival 5; Shoulder Arms 6; Basic Tech 4; First Aid 5; Concentration 6; Endurance 5"
+  gear: "Assault Rifle (Poor), Grapple Gun, Kevlar Armor, 20x Basic Ammo (Rifle)"
+  cyberware: "[Fall Arrest System](/cyberpunk/cyberware/internal/#fall-arrest-system), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"

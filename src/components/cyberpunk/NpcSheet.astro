@@ -1,0 +1,71 @@
+---
+/**
+ * A Cyberpunk NPC's sheet: <NpcSheet name="Eagle" />. Everything on it comes from src/content/cyberpunk/npcs.yaml.
+ * The look is the cyberpets' sheet on Akkadia Brew (theme.css section 8 here).
+ */
+import { getEntry } from 'astro:content';
+
+interface Props {
+	name: string;
+}
+const entry = await getEntry('cpNpcs', Astro.props.name);
+if (!entry) throw new Error(`NpcSheet: there's no "${Astro.props.name}" in src/content/cyberpunk/npcs.yaml.`);
+const npc = entry.data;
+const STATS = ['INT', 'REF', 'DEX', 'TECH', 'COOL', 'WILL', 'MOVE', 'BODY', 'EMP'];
+const PLAYERS = 'https://anzurecrescent.github.io/akkadia-brew';
+/** Escapes the text, then does links. A link that starts with / goes to Akkadia Brew. */
+const inline = (s: string) =>
+	s
+		.replace(/&/g, '&amp;')
+		.replace(/</g, '&lt;')
+		.replace(/\[(.+?)\]\((\/[^)]+)\)/g, `<a href="${PLAYERS}$2">$1</a>`);
+const skills = npc.skills.split(/;\s*/).map((s) => s.match(/^(.*) (\d+)$/)?.slice(1) ?? [s, '']);
+const armor = [
+	['Head', npc.head],
+	['Body', npc.body],
+] as const;
+---
+
+<div class="ab-sheet not-content">
+	<div class="ab-sheet__top">
+		<div class="ab-sheet__who">
+			<p class="ab-sheet__name">{npc.name}</p>
+			<p>{npc.level}{npc.role && ` • ${npc.role}`}</p>
+		</div>
+		<dl class="ab-sheet__saves">
+			<div><dt>Seriously Wounded</dt><dd>{Math.ceil(npc.hp / 2)}</dd></div>
+			<div><dt>Death Save</dt><dd>{npc.death}</dd></div>
+		</dl>
+		<p class="ab-sheet__hp"><span>HP</span> <b>{npc.hp}</b></p>
+	</div>
+
+	<p class="ab-sheet__bar">Stats</p>
+	<dl class="ab-sheet__stats">{npc.stats.map((v, i) => <div><dt>{STATS[i]}</dt><dd>{v}</dd></div>)}</dl>
+
+	{npc.attacks.length > 0 && (
+		<>
+			<p class="ab-sheet__bar">Attacks</p>
+			<table>
+				<thead><tr><th>Weapon</th><th>Base</th><th>ROF</th><th>Damage</th></tr></thead>
+				<tbody>
+					{npc.attacks.map((a) => (
+						<tr><td>{a.name}</td><td>{a.skill} <b>{a.base}</b></td><td><b>{a.rof}</b></td><td><b>{a.dmg}</b></td></tr>
+					))}
+				</tbody>
+			</table>
+		</>
+	)}
+
+	<p class="ab-sheet__bar">Armor</p>
+	<table>
+		<thead><tr><th>Location</th><th>SP</th></tr></thead>
+		<tbody>{armor.map(([where, a]) => <tr><td><b>{where}</b> {a?.armor ?? 'None'}</td><td><b>{a?.sp ?? '—'}</b></td></tr>)}</tbody>
+	</table>
+
+	<p class="ab-sheet__bar">Skill bases</p>
+	<p class="ab-sheet__list">{skills.map(([s, n]) => <><span>{s} <b>{n}</b></span> </>)}</p>
+
+	{npc.gear && <><p class="ab-sheet__bar">Gear</p><p class="ab-sheet__text" set:html={inline(npc.gear)} /></>}
+	{npc.cyberware && <><p class="ab-sheet__bar">Cyberware</p><p class="ab-sheet__text" set:html={inline(npc.cyberware)} /></>}
+	{npc.notes?.map((n) => <p class="ab-sheet__note" set:html={inline(n)} />)}
+</div>

@@ -8,6 +8,11 @@ import { SIZES, crNumber, getCreatures, type Creature } from '../../lib/statbloc
 
 const creatures = await getCreatures();
 const kinds = [...new Set(creatures.map((c) => c.kind))].sort();
+const groups = [...new Set(creatures.flatMap((c) => c.group ? [c.group] : []))].sort();
+const directories = [
+	{ field: 'group', title: 'All groups', names: groups },
+	{ field: 'kind', title: 'Creature types', names: kinds },
+] as const;
 const sizes = SIZES.filter((s) => creatures.some((c) => c.size === s));
 const sources = [...new Set(creatures.map((c) => c.source))].sort();
 const challenges = [...new Set(creatures.map((c) => c.challenge))].sort((a, b) => crNumber(a) - crNumber(b));
@@ -24,8 +29,32 @@ const first = (s: string) => /^\d+/.exec(s)?.[0] ?? s;
 ---
 
 <div class="ab-finder ab-sbfinder" data-pagefind-ignore>
+	<div class="views" role="group" aria-label="Browse statblocks" hidden>
+		<button type="button" data-view="group">Groups</button>
+		<button type="button" data-view="kind">By type</button>
+		<button type="button" data-view="all">All creatures</button>
+	</div>
+	<input class="ab-input" type="search" data-q placeholder="Name, group or trait, e.g. devils or pack tactics" aria-label="Filter creatures" />
+	{
+		directories.map(({ field, title, names }) => (
+			<div data-directory={field} hidden>
+				<p class="directory-title">{title}</p>
+				<div class="directory">
+					{names.map((name) => (
+						<button type="button" data-pick={name}>
+							{cap(name)}
+							<span>{creatures.filter((c) => c[field] === name).length}</span>
+						</button>
+					))}
+				</div>
+			</div>
+		))
+	}
+	<div data-selection hidden>
+		<button type="button" data-back></button>
+		<p class="directory-title" data-heading></p>
+	</div>
 	<div class="ab-finder__tools">
-		<input class="ab-input" type="search" data-q placeholder="Name, group or trait, e.g. devils or pack tactics" aria-label="Filter creatures" />
 		<label class="ab-select">
 			<span>Challenge</span>
 			<select data-min aria-label="Lowest challenge">
@@ -80,7 +109,7 @@ const first = (s: string) => /^\d+/.exec(s)?.[0] ?? s;
 		</div>
 		{
 			creatures.map((c) => (
-				<details class="ab-sb" data-cr={c.cr} data-kind={c.kind} data-size={c.size} data-npc-row={c.npc ? '' : undefined} data-source={c.source} data-text={words(c)}>
+				<details class="ab-sb" data-group={c.group} data-cr={c.cr} data-kind={c.kind} data-size={c.size} data-npc-row={c.npc ? '' : undefined} data-source={c.source} data-text={words(c)}>
 					<summary class="ab-sbrow">
 						<span class="ab-sbrow__name">{c.name}</span>
 						<span class="ab-sbrow__n" data-l="CR">{c.challenge}</span>
@@ -105,7 +134,7 @@ const first = (s: string) => /^\d+/.exec(s)?.[0] ?? s;
 	for (const root of document.querySelectorAll<HTMLElement>('.ab-sbfinder')) {
 		const get = <T extends HTMLElement>(name: string) => root.querySelector<T>(`[data-${name}]:not(details)`);
 		const rows = [...root.querySelectorAll<HTMLDetailsElement>('details.ab-sb')];
-		const table = root.querySelector('.ab-sbtable')!;
+		const table = root.querySelector<HTMLElement>('.ab-sbtable')!;
 		const q = get<HTMLInputElement>('q')!;
 		const min = get<HTMLSelectElement>('min')!;
 		const max = get<HTMLSelectElement>('max')!;
@@ -117,13 +146,54 @@ const first = (s: string) => /^\d+/.exec(s)?.[0] ?? s;
 		const count = get('count')!;
 		const empty = get('empty')!;
 
+		const views = root.querySelector<HTMLElement>('.views')!;
+		const tools = root.querySelector<HTMLElement>('.ab-finder__tools')!;
+		const directories = root.querySelectorAll<HTMLElement>('[data-directory]');
+		const back = get<HTMLButtonElement>('back')!;
+		const placeholder = q.placeholder;
+		let view = 'group';
+		let selected = '';
+
+		function browse(next: string, name = '') {
+			view = next;
+			selected = name;
+			q.value = '';
+			q.placeholder = name ? `Search within ${name}…` : placeholder;
+			for (const select of [min, max, kind, size, source]) {
+				if (select) select.selectedIndex = select === max ? max.options.length - 1 : 0;
+			}
+			for (const button of views.querySelectorAll('button')) {
+				button.setAttribute('aria-pressed', String(button.dataset.view === view));
+			}
+			get('selection')!.hidden = !name;
+			back.textContent = view === 'group' ? '← Groups' : '← Creature types';
+			get('heading')!.textContent = name.charAt(0).toUpperCase() + name.slice(1);
+			draw();
+			if (name) back.focus();
+			else views.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus();
+		}
+
 		function draw() {
 			const words = q.value.toLowerCase().replace(/[’‘]/g, "'").split(/\s+/).filter(Boolean);
+			const browsing = view !== 'all' && !selected && !words.length;
+			for (const directory of directories) directory.hidden = !browsing || directory.dataset.directory !== view;
+			tools.hidden = table.hidden = browsing;
+			if (browsing) return;
+
 			// Picked the wrong way round ("5 to 1"), the two challenges still work.
 			const [low, high] = [Number(min.value), Number(max.value)].sort((a, b) => a - b);
 			let shown = 0;
+			let total = 0;
+			let open = 0;
 			for (const row of rows) {
 				const d = row.dataset;
+				// Keep other groups' open rows and NPC choices intact for the return trip.
+				if (selected && d[view] !== selected) {
+					row.hidden = true;
+					continue;
+				}
+				total++;
+				if (row.open) open++;
 				const ok =
 					Number(d.cr) >= low &&
 					Number(d.cr) <= high &&
@@ -135,9 +205,8 @@ const first = (s: string) => /^\d+/.exec(s)?.[0] ?? s;
 				row.hidden = !ok && !row.open;
 				if (ok) shown++;
 			}
-			empty.hidden = shown > 0;
-			count.textContent = `${shown} of ${rows.length}`;
-			const open = rows.filter((r) => r.open).length;
+			empty.hidden = shown > 0 || open > 0;
+			count.textContent = `${shown} of ${total}`;
 			close.hidden = !open;
 			close.textContent = open === 1 ? 'Close the open one' : `Close all ${open}`;
 		}
@@ -165,6 +234,15 @@ const first = (s: string) => /^\d+/.exec(s)?.[0] ?? s;
 				draw();
 			});
 		}
+		views.hidden = false;
+		for (const button of views.querySelectorAll('button')) {
+			button.setAttribute('aria-pressed', String(button.dataset.view === view));
+			button.addEventListener('click', () => browse(button.dataset.view!));
+		}
+		for (const button of root.querySelectorAll<HTMLButtonElement>('[data-pick]')) {
+			button.addEventListener('click', () => browse(view, button.dataset.pick));
+		}
+		back.addEventListener('click', () => browse(view));
 		q.addEventListener('input', draw);
 		for (const s of [min, max, kind, size, source]) s?.addEventListener('change', draw);
 		sort.addEventListener('change', () => {
@@ -172,9 +250,77 @@ const first = (s: string) => /^\d+/.exec(s)?.[0] ?? s;
 			table.append(...[...rows].sort((a, b) => (byCr ? Number(a.dataset.cr) - Number(b.dataset.cr) : 0) || rows.indexOf(a) - rows.indexOf(b)), empty);
 		});
 		close.addEventListener('click', () => {
-			for (const row of rows) row.open = false;
+			for (const row of rows) if (!row.hidden) row.open = false;
 			draw();
 		});
 		draw();
 	}
 </script>
+
+<style>
+	.ab-sbfinder > [hidden] { display: none; }
+	.ab-sbfinder > .ab-input { width: 100%; margin-top: 1rem; }
+	.views {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.6rem;
+		border-bottom: 1px solid var(--ab-line);
+	}
+	.views button, .directory button, [data-back] {
+		margin: 0;
+		padding: 0;
+		border: none;
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		cursor: pointer;
+	}
+	.views button {
+		padding-bottom: 0.5rem;
+		border-bottom: 3px solid transparent;
+		font-weight: 600;
+	}
+	.views button[aria-pressed="true"], .views button:hover, .directory button:hover, button[data-back] {
+		color: var(--ab-acc);
+		border-color: var(--ab-acc);
+	}
+	.ab-sbfinder .directory-title {
+		display: flex;
+		align-items: center;
+		gap: 0.9rem;
+		margin: 1.35rem 0 0.8rem;
+		color: var(--ab-acc);
+		font: 700 1.19rem var(--ab-display);
+	}
+	.directory-title::after {
+		content: '';
+		flex: 1;
+		height: 1px;
+		background: var(--ab-gold);
+		opacity: 0.55;
+	}
+	.ab-sbfinder .directory {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		column-gap: 1.55rem;
+		margin: 0;
+	}
+	.directory button {
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		text-align: left;
+		line-height: 1.2;
+		padding: 0.43rem 0;
+		border-bottom: 1px solid var(--ab-line);
+	}
+	.directory button span { margin: 0 0 0 auto; color: var(--ab-muted); font-size: 0.9em; }
+	.directory button::after { content: '›'; color: var(--ab-gold); font-size: 1.4rem; }
+	@media (max-width: 73rem) {
+		.ab-sbfinder .directory { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
+	@media (max-width: 38rem) {
+		.ab-sbfinder .directory { grid-template-columns: 1fr; }
+		.views { gap: 0.5rem 1rem; font-size: 1rem; }
+	}
+</style>

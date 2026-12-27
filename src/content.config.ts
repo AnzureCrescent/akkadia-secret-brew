@@ -81,6 +81,28 @@ export const collections = {
 		loader: glob({ pattern: '*.yaml', base: './src/content/dnd/statblocks' }),
 		schema: z.strictObject({ source: text, srd: z.boolean().default(false), statblocks: z.array(statblock) }),
 	}),
+	/** src/content/cyberpunk/npcs.yaml (see its header): the sheets NpcSheet.astro shows. */
+	cpNpcs: defineCollection({
+		loader: file('./src/content/cyberpunk/npcs.yaml', {
+			parser: (raw) => (parse(raw) ?? []).map((npc: Record<string, unknown>) => ({ ...npc, id: String(npc.name) })),
+		}),
+		schema: z.strictObject({
+			id: text,
+			name: text,
+			level: text,
+			role: text.optional(),
+			hp: z.number().int().positive(),
+			stats: z.array(z.union([z.number().int(), text])).length(9),
+			death: z.number().int().positive(),
+			attacks: z.array(z.strictObject({ name: text, skill: text, base: z.number().int(), rof: z.number().int(), dmg: text })).default([]),
+			head: z.strictObject({ armor: text, sp: z.number().int() }).optional(),
+			body: z.strictObject({ armor: text, sp: z.number().int() }).optional(),
+			skills: text,
+			gear: text.optional(),
+			cyberware: text.optional(),
+			notes: z.array(text).optional(),
+		}),
+	}),
 	citySecrets: defineCollection({ loader: cityList('secrets'), schema: z.object({ about: text, secret: text }) }),
 	cityHidden: defineCollection({
 		loader: cityList('hidden'),
