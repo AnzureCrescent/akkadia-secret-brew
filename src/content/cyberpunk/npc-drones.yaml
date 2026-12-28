@@ -1,0 +1,67 @@
+# The drones NPCs use. A page shows one with <DroneSheet name="Cog drone" />.
+# Drones players can buy are on Akkadia Brew, in its drone catalogue.
+#   name:      each name can be used once
+#   worth:     what its parts add up to, in eurobucks, with no weapon (leave it out if it can't be priced)
+#   note:      a line over the numbers (optional)
+#   rows:      the numbers, in lines of label: value
+#   upgrades:  each with a name and a text; a [link](/cyberpunk/...) goes to Akkadia Brew
+#   weapons:   name, skill, damage, rof, ammo, quality
+
+- name: Cog drone
+  worth: 2000
+  rows:
+    - { Drone Core: Agent Drone, MOVE: 4, Movement: Ground, Size: Small, Battery: 8 hours, Counter DV: DV9 }
+    - { SDP: 30, SP: 7, Combat Number: None, Range: 25 m/yds, Free slots: 1 }
+  upgrades:
+    - { name: "[Basic Plating](/cyberpunk/drones/upgrades/#basic-plating)", text: 7 SP. Takes no Upgrade Slot. }
+    - { name: "[Weapon Mount](/cyberpunk/drones/upgrades/#weapon-mount)", text: Carries its pistol. }
+  weapons:
+    - { name: Heavy Pistol, skill: Handgun, damage: 3d6, rof: 2, ammo: 8, quality: Poor }
+
+- name: Clockwork drone
+  worth: 6000
+  rows:
+    - { Drone Core: NET Drone II, MOVE: 6, Movement: Air, Size: Small, Battery: 8 hours, Counter DV: DV17 }
+    - { SDP: 15, SP: 7, Combat Number: None, Range: 50 m/yds, Free slots: 1 }
+  upgrades:
+    - { name: "[Basic Plating](/cyberpunk/drones/upgrades/#basic-plating)", text: 7 SP. Takes no Upgrade Slot. }
+    - { name: "[Weapon Mount](/cyberpunk/drones/upgrades/#weapon-mount)", text: Carries its SMG. }
+    - { name: "[Popup Mount](/cyberpunk/drones/upgrades/#popup-mount)", text: Hides the SMG without a Check. It comes out without an Action. }
+    - { name: "[Smart Programming](/cyberpunk/drones/upgrades/#smart-programming)", text: Ignores its controller’s critical failures. }
+  weapons:
+    - { name: SMG, skill: Handgun, damage: 2d6, rof: 1, ammo: 30, quality: Standard }
+
+- name: Bax’s Shroud
+  worth: 23500
+  note: Hardwire wears it as a cape.
+  rows:
+    - { Drone Core: NET Drone III, MOVE: 6, Movement: Air, Size: Medium, Battery: 8 hours, Counter DV: DV21 }
+    - { SDP: 35, SP: 11, Combat Number: None, Range: 100 m/yds, Free slots: 0 }
+  upgrades:
+    - { name: "[Advanced Plating](/cyberpunk/drones/upgrades/#advanced-plating)", text: 11 SP. Takes no Upgrade Slot. }
+    - { name: "[Extremely Durable](/cyberpunk/drones/upgrades/#extremely-durable)", text: +20 SDP. Takes no Upgrade Slot. }
+    - { name: "[Swarm Form](/cyberpunk/drones/upgrades/#swarm-form)", text: "One attack can’t do more than 5 SDP to it, unless it’s an area of effect." }
+    - { name: "[Weapon Mount](/cyberpunk/drones/upgrades/#weapon-mount)", text: Carries its blade. }
+    - { name: "[Signal Booster](/cyberpunk/drones/upgrades/#signal-booster)", text: Doubles its range. }
+    - { name: "[Stealthy](/cyberpunk/drones/upgrades/#stealthy)", text: +2 to its Stealth rolls. }
+    - { name: "[Smart Programming](/cyberpunk/drones/upgrades/#smart-programming)", text: Ignores its controller’s critical failures. }
+  weapons:
+    - { name: Very Heavy Melee Weapon, skill: Melee Weapon, damage: 4d6, rof: 1, ammo: None, quality: Standard }
+
+- name: Chrome Millenium
+  note: One of a kind, the size of a small car.
+  rows:
+    - { MOVE: 2, Movement: "Ground, Air", Size: Heavy Duty, DV to start it: DV29 }
+    - { SDP: 60, SP: 13, Combat Number: None }
+  upgrades:
+    - { name: "[Manipulators](/cyberpunk/drones/upgrades/#manipulators)", text: Two arms. Bax works with them. }
+    - { name: "[Holographic Projector](/cyberpunk/drones/upgrades/#holographic-projector)", text: Bax shows himself with it. }
+    - { name: Drone Speaker, text: Bax talks through it. }
+    - { name: "[Full EMP Shielding](/cyberpunk/drones/upgrades/#full-emp-shielding)", text: An EMP does nothing to it. }
+    - { name: "[Smart Programming](/cyberpunk/drones/upgrades/#smart-programming)", text: Ignores its controller’s critical failures. }
+    - { name: Skill training, text: "Basic Tech, Cybertech and Electronics & Security Tech." }
+    - { name: Improved engine, text: "Without it, it couldn’t move at all." }
+    - { name: "[Weapon Mount](/cyberpunk/drones/upgrades/#weapon-mount), twice", text: One for its grenade launcher and one for the heavy laser in its body. }
+  weapons:
+    - { name: Militech U-56 Cowboy, skill: Heavy Weapons, damage: 6d6, rof: 2, ammo: 4, quality: Standard }
+    - { name: Militech “Death Ray” Heavy Laser, skill: Heavy Weapons, damage: 1d6 to 5d6, rof: 1, ammo: 50, quality: Excellent }

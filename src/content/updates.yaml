@@ -4,6 +4,12 @@
 #   system: dnd or cyberpunk
 #   link:   the page it points to, starting with /
 
+- date: 2026-12-28
+  system: cyberpunk
+  title: The Gears
+  link: /cyberpunk/night-city/gangs/the-gears/
+  note: "What Hardwire is wearing, who is still talking to her, and what he's building. Sheets for her, the Cogs and the Clockworks, and for all four of their drones."
+
 - date: 2026-12-27
   system: cyberpunk
   title: Six techies and a price guide

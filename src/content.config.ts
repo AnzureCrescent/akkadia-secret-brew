@@ -103,6 +103,21 @@ export const collections = {
 			notes: z.array(text).optional(),
 		}),
 	}),
+	/** src/content/cyberpunk/npc-drones.yaml (see its header): the sheets DroneSheet.astro shows. */
+	cpNpcDrones: defineCollection({
+		loader: file('./src/content/cyberpunk/npc-drones.yaml', {
+			parser: (raw) => (parse(raw) ?? []).map((drone: Record<string, unknown>) => ({ ...drone, id: String(drone.name) })),
+		}),
+		schema: z.strictObject({
+			id: text,
+			name: text,
+			worth: z.number().int().positive().optional(),
+			note: text.optional(),
+			rows: z.array(z.record(z.string(), z.union([z.number(), text]))).min(1),
+			upgrades: z.array(z.strictObject({ name: text, text })).min(1),
+			weapons: z.array(z.strictObject({ name: text, skill: text, damage: text, rof: z.number().int(), ammo: z.union([z.number(), text]), quality: text })).min(1),
+		}),
+	}),
 	citySecrets: defineCollection({ loader: cityList('secrets'), schema: z.object({ about: text, secret: text }) }),
 	cityHidden: defineCollection({
 		loader: cityList('hidden'),

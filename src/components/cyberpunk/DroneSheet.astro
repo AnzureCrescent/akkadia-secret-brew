@@ -1,0 +1,41 @@
+---
+/**
+ * An NPC's drone: <DroneSheet name="Cog drone" />. Everything on it comes from src/content/cyberpunk/npc-drones.yaml.
+ * The look is the drone sheet on Akkadia Brew (theme.css section 9 here).
+ */
+import { getEntry } from 'astro:content';
+
+interface Props {
+	name: string;
+}
+const entry = await getEntry('cpNpcDrones', Astro.props.name);
+if (!entry) throw new Error(`DroneSheet: there's no "${Astro.props.name}" in src/content/cyberpunk/npc-drones.yaml.`);
+const d = entry.data;
+const PLAYERS = 'https://anzurecrescent.github.io/akkadia-brew';
+/** Escapes the text, then does links. A link that starts with / goes to Akkadia Brew. */
+const inline = (s: string) =>
+	s
+		.replace(/&/g, '&amp;')
+		.replace(/</g, '&lt;')
+		.replace(/\[(.+?)\]\((\/[^)]+)\)/g, `<a href="${PLAYERS}$2">$1</a>`);
+---
+
+<div class="ab-dsheet not-content">
+	<p class="ab-dsheet__name"><b>{d.name}</b>{d.worth && <span>Worth {d.worth.toLocaleString('en-US')}eb without its weapon</span>}</p>
+	{d.note && <p class="ab-dsheet__note">{d.note}</p>}
+	{d.rows.map((row) => (
+		<dl class="ab-dsheet__row" style={`--n: ${Object.keys(row).length}`}>
+			{Object.entries(row).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+		</dl>
+	))}
+	<p class="ab-dsheet__bar">Upgrades Installed</p>
+	<table class="ab-dsheet__upgrades">
+		<thead><tr><th>Name</th><th>Description</th></tr></thead>
+		<tbody>{d.upgrades.map((u) => <tr><td set:html={inline(u.name)} /><td set:html={inline(u.text)} /></tr>)}</tbody>
+	</table>
+	<p class="ab-dsheet__bar">Weapons Installed</p>
+	<table>
+		<thead><tr><th>Name / Type</th><th>Skill</th><th>Damage</th><th>Rate of Fire</th><th>Ammo</th><th>Quality</th></tr></thead>
+		<tbody>{d.weapons.map((w) => <tr><td>{w.name}</td><td>{w.skill}</td><td>{w.damage}</td><td>{w.rof}</td><td>{w.ammo}</td><td>{w.quality}</td></tr>)}</tbody>
+	</table>
+</div>

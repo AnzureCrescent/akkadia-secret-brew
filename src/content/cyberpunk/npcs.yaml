@@ -260,3 +260,49 @@
     - "When she activates the Sandevistan, with an Action, she goes to the top of the Initiative Queue for 1 minute and her REF is 9. Then she has to wait an hour."
     - "Her katana ignores armor lower than SP7 entirely. The biometric key is hers, so it doesn't work for anyone else."
     - "Her BODY is 6 without the Grafted Muscle and Bone Lace."
+
+- name: Cog
+  level: Mook
+  hp: 25
+  stats: [5, 6, 4, 5, 3, 3, 4, 3, 4]
+  death: 3
+  attacks:
+    - { name: "Very Heavy Pistol (PQ)", skill: Handgun, base: 8, rof: 1, dmg: 4d6 }
+    - { name: "Heavy Melee Weapon (PQ)", skill: Melee Weapon, base: 8, rof: 2, dmg: 3d6 }
+    - { name: "Heavy Pistol (PQ), on the drone", skill: Handgun, base: 8, rof: 2, dmg: 3d6 }
+  head: { armor: "Leather", sp: 4 }
+  body: { armor: "Leather", sp: 4 }
+  skills: "Athletics 8; Brawling 8; Evasion 8; Melee Weapon 8; Stealth 10; Conversation 4; Education 9; Language (Native) 6; Local Expert 6; Perception 6; Handgun 8; Basic Tech 10; Electronics & Security Tech 10; First Aid 6; Concentration 7; Endurance 6"
+  gear: "Very Heavy Pistol (PQ), 30x Basic Ammo (Very Heavy Pistol), Heavy Melee Weapon (PQ), Leather, Agent, Cog drone"
+
+- name: Clockwork
+  level: Hardened Mook
+  role: "Tech 2"
+  hp: 35
+  stats: [6, 7, 6, 5, 4, 4, 5, 6, 2]
+  death: 6
+  attacks:
+    - { name: "Shotgun", skill: Shoulder Arms, base: 12, rof: 1, dmg: 5d6 }
+    - { name: "Microwaver", skill: Handgun, base: 10, rof: 1, dmg: EMP }
+    - { name: "SMG, on the drone", skill: Handgun, base: 10, rof: 1, dmg: 2d6 }
+  head: { armor: "Kevlar®", sp: 7 }
+  body: { armor: "Kevlar®", sp: 7 }
+  skills: "Persuasion 5; Athletics 8; Brawling 8; Evasion 11; Stealth 8; Conversation 6; Human Perception 5; Education 11; Language (Native) 10; Language (Streetslang) 8; Local Expert (Your Home) 8; Perception 10; Handgun 10; Shoulder Arms 12; Basic Tech 11; Electronics & Security Tech 12; First Aid 6; Concentration 5; Endurance 5"
+  gear: "Shotgun, 30x Shotgun Ammo, Microwaver, Kevlar®, Agent, Clockwork drone"
+  cyberware: "2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [Chyron](/cyberpunk/cyberware/cyberoptics/#chyron) and [TeleOptics](/cyberpunk/cyberware/cyberoptics/#teleoptics)), [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link) (with [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) and [Drone Link](/cyberpunk/cyberware/neuralware/#drone-link)), [Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite) (with [Bug Detector](/cyberpunk/cyberware/cyberaudio/#bug-detector) and [Voice Stress Analyzer](/cyberpunk/cyberware/cyberaudio/#voice-stress-analyzer))"
+
+- name: Hardwire
+  level: Boss
+  role: "Tech 5"
+  hp: 55
+  stats: [8, 8, 6, 8, 6, 6, 5, 12, 0]
+  death: 12
+  attacks:
+    - { name: "Assault Rifle (EQ), with Drum Magazine and Smartgun Link", skill: Shoulder Arms, base: 16, rof: 1, dmg: 5d6 }
+    - { name: "Martial Arts strike", skill: Martial Arts, base: 14, rof: 2, dmg: 4d6 }
+    - { name: "Very Heavy Melee Weapon, on Bax’s Shroud", skill: Melee Weapon, base: 14, rof: 1, dmg: 4d6 }
+  head: { armor: "Light Armorjack (T.Up)", sp: 12 }
+  body: { armor: "Light Armorjack (T.Up)", sp: 12 }
+  skills: "Persuasion 10; Athletics 8; Brawling 14; Evasion 14; Martial Arts 14; Melee Weapon 14; Stealth 12; Conversation 6; Human Perception 5; Education 11; Language (Native) 10; Language (Streetslang) 9; Local Expert (Your Home) 9; Perception 10; Autofire 14; Handgun 9; Heavy Weapons 14; Shoulder Arms 14; Basic Tech 13; Electronics & Security Tech 14; First Aid 8; Concentration 10; Endurance 6"
+  gear: "Assault Rifle (EQ) with Drum Magazine and Smartgun Link, 30x Assault Rifle Ammo, 10x Grenade, T.Up Light Armorjack, Agent, Bax’s Shroud"
+  cyberware: "2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [Chyron](/cyberpunk/cyberware/cyberoptics/#chyron) and [TeleOptics](/cyberpunk/cyberware/cyberoptics/#teleoptics)), [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link) (with [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) and [Drone Link](/cyberpunk/cyberware/neuralware/#drone-link)), [Grafted Muscle and Bone Lace](/cyberpunk/cyberware/internal/#grafted-muscle-and-bone-lace), Implanted [Linear Frame Σ (Sigma)](/cyberpunk/cyberware/linear-frames/#linear-frame-sigma)"
