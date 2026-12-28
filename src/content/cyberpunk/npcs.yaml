@@ -568,3 +568,63 @@
     - "His BODY is 8 without the Grafted Muscle and Bone Lace. The Beast breaks your arm if you fire it with less than BODY 10."
     - "Everything he wears is for sale at the casino. Ask him about it off duty."
     - "The Kerenzikov isn’t counted in anything here."
+
+- name: Da Boss
+  level: Boss
+  role: "Solo (Combat Awareness 5), Tech (Field Specialty 3, Upgrade Specialty 4, Fabrication Specialty 3)"
+  hp: 65
+  stats: [5, 7, 7, 7, 7, 8, 5, 14, 1]
+  death: 14
+  attacks:
+    - { name: "Rostović Typhoon Heavy Shotgun", skill: "Heavy Weapons", base: 15, rof: 2, dmg: "4d6, or 6d6 against Cover" }
+    - { name: "The same one, on Autofire (5)", skill: "Autofire", base: 14, rof: 1, dmg: "2d6" }
+    - { name: "Combat Jaw", skill: "Melee Weapon", base: 16, rof: 1, dmg: "4d6" }
+    - { name: "Wolvers, in the claw arm", skill: "Melee Weapon", base: 16, rof: 2, dmg: "3d6" }
+    - { name: "Unarmed", skill: "Brawling", base: 15, rof: 2, dmg: "4d6" }
+  head: { armor: "Medium Subdermal Armor (T.Up)", sp: 13 }
+  body: { armor: "Medium Subdermal Armor (T.Up)", sp: 13 }
+  skills: "Interrogation 14; Persuasion 11; Streetwise 13; Trading 11; Athletics 12; Brawling 15; Evasion 13; Melee Weapon 16; Stealth 9; Conversation 5; Human Perception 7; Business 9; Conceal & Reveal 9; Education 7; Language (Streetslang) 9; Language (English) 9; Local Expert (Watson) 11; Perception 11; Tactics 10; Drive Land Vehicle 11; Autofire 14; Heavy Weapons 15; Shoulder Arms 13; Basic Tech 14; Cybertech 16; Electronics & Security Tech 12; First Aid 9; Land Vehicle Tech 15; Weaponstech 15; Concentration 11; Endurance 14; Resist Torture & Drugs 15"
+  gear: "[Rostović Typhoon Heavy Shotgun](/cyberpunk/weapons/shoulder-arms/#rostovic-typhoon-heavy-shotgun), 60x of its own rounds, 2x Speedheal, Agent, Tech Bag"
+  cyberware: "Implanted [Linear Frame ß (Beta)](/cyberpunk/cyberware/linear-frames/#linear-frame-beta), 2x [Grafted Muscle and Bone Lace](/cyberpunk/cyberware/internal/#grafted-muscle-and-bone-lace), T.Up [Medium Subdermal Armor](/cyberpunk/cyberware/external/#medium-subdermal-armor), [Combat Jaw](/cyberpunk/cyberware/external/#combat-jaw), [Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) (with [Wolvers](/cyberpunk/cyberware/cyberarms/#wolvers), [Techscanner](/cyberpunk/cyberware/cyberarms/#techscanner) and [Hardened Shielding](/cyberpunk/cyberware/cyberarms/#hardened-shielding)), [Neuroport](/cyberpunk/cyberware/neuralware/#neuroport) (with [Berserk Implant](/cyberpunk/cyberware/neuralware/#berserk-implant) and 2x [Self-ICE Class II](/cyberpunk/cyberware/neuralware/#self-ice-class-ii)), 2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv))"
+  notes:
+    - "His BODY is 14 with the linear frame, so the armor gives him no penalty and he can fire the Typhoon. While he holds it, his MOVE is 4."
+    - "The Typhoon’s Autofire hits everyone in a 6 m/yd by 6 m/yd area in front of him, against DV17."
+    - "When he drops to Seriously Wounded he uses the Berserk Implant, and for a minute the wound doesn’t slow him down."
+    - "The Techscanner’s +2 is already in the skill bases. Each Self-ICE is a DV10 Passwall."
+    - "To use him as another Maelstrom boss, change his name and swap the Combat Jaw for other chrome."
+
+- name: Mateo Isaac
+  level: Mini-Boss
+  role: "Medtech (Surgery 5, Pharmaceuticals 2, Cryosystem Operation 1)"
+  hp: 45
+  stats: [7, 7, 6, 8, 7, 7, 5, 6, 7]
+  death: 6
+  attacks:
+    - { name: "Airhypo with Sedative", skill: "Melee Weapon", base: 11, rof: 1, dmg: "Asleep, DV15 resists" }
+    - { name: "Heavy SMG (EQ), kept on the first floor", skill: "Handgun", base: 13, rof: 1, dmg: "3d6" }
+  head: { armor: "Light Armorjack", sp: 11 }
+  body: { armor: "Light Armorjack", sp: 11 }
+  skills: "Bribery 9; Interrogation 11; Persuasion 14; Streetwise 13; Trading 10; Athletics 10; Brawling 9; Evasion 11; Melee Weapon 11; Stealth 9; Conversation 12; Human Perception 13; Bureaucracy 13; Deduction 13; Education 12; Language (Streetslang) 10; Language (English) 11; Language (Spanish) 11; Local Expert (Westbrook) 12; Perception 13; Science (Biology) 13; Science (Chemistry) 12; Tactics 11; Handgun 12; Pilot Air Vehicle 12; Basic Tech 10; Cybertech 14; First Aid 16; Medical Tech 11; Paramedic 18; Surgery 19; Concentration 14; Endurance 13; Resist Torture & Drugs 12"
+  gear: "Light Armorjack, Heavy SMG (EQ), 40x Basic Ammo (Heavy Pistol), [Airhypo](/cyberpunk/gear/#airhypo), 3x [Sedative](/cyberpunk/roles/core-roles/#sedative), 2x Speedheal, [Cryopump](/cyberpunk/gear/#cryopump), [Medtech Bag](/cyberpunk/gear/#medtech-bag), Agent"
+  cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport) (with [MicroWaldo](/cyberpunk/cyberware/neuralware/#raven-microcybernetics-microwaldo)), [Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) (with [Medscanner](/cyberpunk/cyberware/cyberarms/#medscanner)), 2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [MicroOptics](/cyberpunk/cyberware/cyberoptics/#microoptics))"
+  notes:
+    - "His First Aid and Paramedic already have the Medscanner’s +2, and his Surgery the MicroWaldo’s +1."
+    - "In the Rocklin Operating Theatres on the fourth floor he gets +2 more to Surgery, and +1 for each Medtech who assists him, up to +3."
+
+- name: Stephanie Myers
+  level: Mini-Boss
+  role: "Tech (Field Specialty 4, Upgrade Specialty 5, Fabrication Specialty 5)"
+  hp: 40
+  stats: [8, 6, 6, 8, 7, 6, 6, 5, 6]
+  death: 5
+  attacks:
+    - { name: "Very Heavy Pistol (EQ)", skill: "Handgun", base: 13, rof: 1, dmg: "4d6" }
+    - { name: "Unarmed, with the Cyberarm", skill: "Brawling", base: 8, rof: 2, dmg: "2d6" }
+  head: { armor: "Light Armorjack (T.Up)", sp: 12 }
+  body: { armor: "Light Armorjack (T.Up)", sp: 12 }
+  skills: "Bribery 10; Persuasion 14; Streetwise 13; Trading 12; Athletics 8; Brawling 8; Evasion 11; Stealth 12; Conversation 12; Human Perception 12; Bureaucracy 12; Business 14; Conceal & Reveal 13; Cryptography 12; Education 14; Language (Streetslang) 11; Language (English) 12; Library Search 12; Local Expert (Santo Domingo) 13; Perception 14; Tactics 11; Drive Land Vehicle 9; Handgun 12; Basic Tech 17; Cybertech 16; Electronics & Security Tech 18; First Aid 10; Land Vehicle Tech 17; Pick Lock 12; Weaponstech 16; Concentration 11; Endurance 10; Resist Torture & Drugs 12"
+  gear: "T.Up Light Armorjack, Very Heavy Pistol (EQ), 20x Basic Ammo (Very Heavy Pistol), Agent, Tech Bag, [Zetatech Porta-Printer](/cyberpunk/gear/#zetatech-porta-printer)"
+  cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport), [Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) (with [Techscanner](/cyberpunk/cyberware/cyberarms/#techscanner) and [Tool Hand](/cyberpunk/cyberware/cyberarms/#tool-hand)), [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [MicroOptics](/cyberpunk/cyberware/cyberoptics/#microoptics))"
+  notes:
+    - "The Techscanner’s +2 is already in the skill bases."
+    - "If somebody attacks her in one of The Complex’s workrooms, the two hidden turrets there are on her side."
