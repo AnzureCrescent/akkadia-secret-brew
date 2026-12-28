@@ -221,3 +221,42 @@
     - "The Techscanner’s +2 is already in the skill bases."
     - "With the Superscanner she takes -4 to hit and she chooses which cyberware stops working, never foundational."
     - "She’s a Quality Technician on Rent-A-Crew!, for 500eb a job."
+
+- name: Hornet
+  level: Mini-Boss
+  role: "Fixer (Operator 7)"
+  hp: 35
+  stats: [7, 6, 5, 6, 8, 6, 5, 4, 6]
+  death: 4
+  attacks:
+    - { name: "Heavy Pistol (EQ)", skill: Handgun, base: 13, rof: 2, dmg: 3d6 }
+    - { name: "Light Melee Weapon with Biotoxin and Distilling Compound", skill: Melee Weapon, base: 10, rof: 2, dmg: "3d6 straight to HP, DV17 resists" }
+    - { name: "Unarmed, with the Cyberarm", skill: Brawling, base: 7, rof: 2, dmg: 2d6 }
+  head: { armor: "Light Armorjack (T.Up)", sp: 12 }
+  body: { armor: "Light Armorjack (T.Up)", sp: 12 }
+  skills: "Bribery 14; Interrogation 11; Persuasion 14; Streetwise 15; Trading 15; Wardrobe & Style 12; Athletics 7; Brawling 7; Evasion 11; Melee Weapon 10; Stealth 10; Conversation 12; Human Perception 14; Business 13; Conceal & Reveal 12; Deduction 10; Education 9; Language (Streetslang) 11; Language (English) 11; Local Expert (Heywood) 13; Perception 12; Science (Chemistry) 13; Drive Land Vehicle 8; Handgun 12; Basic Tech 8; First Aid 9; Forgery 10; Concentration 9; Endurance 8; Resist Torture & Drugs 14"
+  gear: "T.Up Light Armorjack, Heavy Pistol (EQ), 30x Basic Ammo (Heavy Pistol), Light Melee Weapon, 2x [Vial of Biotoxin](/cyberpunk/gear/#vial-of-biotoxin), 2x [Distilling Compound](/cyberpunk/gear/#distilling-compound), Agent, 2x [Synthcoke](/cyberpunk/drugs/#synthcoke), 1x [Boost](/cyberpunk/drugs/#boost)"
+  cyberware: "Right [Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm), its hand plated in gold and black (with [Popup Melee Weapon](/cyberpunk/cyberware/cyberarms/#popup-melee-weapon)), [Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite) (with [Voice Stress Analyzer](/cyberpunk/cyberware/cyberaudio/#voice-stress-analyzer)), [Nasal Filters](/cyberpunk/cyberware/internal/#nasal-filters), [Toxin Binders](/cyberpunk/cyberware/internal/#toxin-binders)"
+  notes:
+    - "The Light Melee Weapon is the one in his Cyberarm. He only coats it when he knows a fight is coming, because the Biotoxin lasts 30 minutes."
+    - "His Human Perception and Interrogation already have the +2 from the Voice Stress Analyzer, and his Resist Torture & Drugs the +2 from the Toxin Binders."
+
+- name: Fox
+  level: Boss
+  role: "Solo (Combat Awareness 7)"
+  hp: 45
+  stats: [5, 8, 8, 4, 6, 6, 7, 8, 3]
+  death: 8
+  attacks:
+    - { name: "Kendachi Mono-Katana", skill: Melee Weapon, base: 16, rof: 1, dmg: 4d6 }
+    - { name: "Heavy Pistol", skill: Handgun, base: 13, rof: 2, dmg: 3d6 }
+    - { name: "Unarmed", skill: Brawling, base: 13, rof: 2, dmg: 3d6 }
+  head: { armor: "Bodyweight Combat Suit (T.Up)", sp: 13 }
+  body: { armor: "Bodyweight Combat Suit (T.Up)", sp: 13 }
+  skills: "Interrogation 10; Persuasion 8; Streetwise 9; Wardrobe & Style 8; Athletics 14; Brawling 13; Evasion 16; Melee Weapon 16; Stealth 14; Conversation 5; Human Perception 8; Conceal & Reveal 9; Education 7; Language (Streetslang) 7; Language (English) 9; Local Expert (Heywood) 9; Perception 12; Tactics 10; Tracking 9; Drive Land Vehicle 11; Handgun 13; First Aid 6; Concentration 12; Endurance 12; Resist Torture & Drugs 11"
+  gear: "T.Up [Bodyweight Combat Suit](/cyberpunk/armor/#bodyweight-combat-suit) in black, [Kendachi Mono-Katana](/cyberpunk/weapons/melee/#kendachi-mono-katana), Heavy Pistol, 20x Armor-Piercing Ammo (Heavy Pistol), Agent"
+  cyberware: "[Neural Link](/cyberpunk/cyberware/neuralware/#neural-link) (with [Sandevistan](/cyberpunk/cyberware/neuralware/#sandevistan), its [Reflex Tuner](/cyberpunk/cyberware/neuralware/#sandevistan) and [Advanced Sandevistan](/cyberpunk/tech-upgrades/#advanced-sandevistan)), [Grafted Muscle and Bone Lace](/cyberpunk/cyberware/internal/#grafted-muscle-and-bone-lace), 2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv) and [Anti-Dazzle](/cyberpunk/cyberware/cyberoptics/#anti-dazzle))"
+  notes:
+    - "When she activates the Sandevistan, with an Action, she goes to the top of the Initiative Queue for 1 minute and her REF is 9. Then she has to wait an hour."
+    - "Her katana ignores armor lower than SP7 entirely. The biometric key is hers, so it doesn't work for anyone else."
+    - "Her BODY is 6 without the Grafted Muscle and Bone Lace."
