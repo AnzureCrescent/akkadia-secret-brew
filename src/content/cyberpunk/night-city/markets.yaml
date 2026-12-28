@@ -1,0 +1,23 @@
+# The Night Markets that move, and the spots they go to. The DM map shows the spots when you open the market, and
+# /cyberpunk/night-markets/ lists them. Players don't see any of this. The other markets never move, so they aren't here.
+#   market: written as it is on the map
+#   spots:  where it can be, in order. at: is the spot on the map (right-click the map to copy one), in: its neighborhood
+#           or district, where: what's there.
+# To move one, open it on the map and click the spot. That copies its at: and in:, and you paste them over the ones in
+# src/content/cyberpunk/night-city/places.yaml on Akkadia Brew.
+
+- market: Molly’s Night Market
+  spots:
+    - { at: [964, 919], in: Japantown, where: Garage under a fallen high-rise }
+    - { at: [1074, 1108], in: Charter Hill, where: Garage of a hotel that never opened }
+    - { at: [851, 846], in: Little China, where: Garage under a burned clinic }
+    - { at: [898, 1157], in: Vista del Rey, where: "Garage under an empty megabuilding" }
+
+- market: Rex Royale’s Casino
+  spots:
+    - { at: [827, 889], in: Little China, where: Basement of a closed theater }
+    - { at: [802, 903], in: Little China, where: Basement of an old bank }
+    - { at: [897, 859], in: Kabuki, where: Basement of a closed restaurant }
+    - { at: [924, 813], in: Kabuki, where: Basement of a laundry }
+    - { at: [905, 741], in: Northside, where: Basement of a canning plant }
+    - { at: [783, 791], in: Arasaka Waterfront, where: Basement of a customs office }

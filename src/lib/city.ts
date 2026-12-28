@@ -6,6 +6,9 @@ import { withBase } from './url';
 const slug = (name: string) =>
 	name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+/** The Night Markets that move, and their spots (src/content/cyberpunk/night-city/markets.yaml). */
+export const getMarkets = async () => (await getCollection('cityMarkets')).sort((a, b) => +a.id - +b.id).map((m) => m.data);
+
 export async function getSecrets() {
 	const docs = new Set((await getCollection('docs')).map((d) => d.id));
 	/** Its page on this site, if it has one: src/content/docs/cyberpunk/night-city/<kind>/<name>.mdx */
@@ -16,5 +19,5 @@ export async function getSecrets() {
 	const hidden = (await getCollection('cityHidden')).map((e) => e.data);
 	const of = (type: string) => hidden.filter((h) => h.type === type).map(({ type, ...rest }) => ({ ...rest, page: page(rest.name) }));
 	const notes = (await getCollection('citySecrets')).map((e) => ({ ...e.data, page: page(e.data.about) }));
-	return { notes, gangs: of('gang'), places: of('place'), people: of('person') };
+	return { notes, markets: await getMarkets(), gangs: of('gang'), places: of('place'), people: of('person') };
 }

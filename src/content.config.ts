@@ -119,11 +119,15 @@ export const collections = {
 		}),
 	}),
 	citySecrets: defineCollection({ loader: cityList('secrets'), schema: z.object({ about: text, secret: text }) }),
+	cityMarkets: defineCollection({
+		loader: cityList('markets'),
+		schema: z.object({ market: text, spots: z.array(z.strictObject({ at: spot, in: text, where: text })).min(1) }),
+	}),
 	cityHidden: defineCollection({
 		loader: cityList('hidden'),
 		schema: z.discriminatedUnion('type', [
 			z.object({ type: z.literal('gang'), name: text, color: z.string().regex(/^#[0-9a-f]{6}$/i), turf: z.array(z.array(spot).min(3)).min(1), short: text.optional() }),
-			z.object({ type: z.literal('place'), ...cityPin, at: spot }),
+			z.object({ type: z.literal('place'), ...cityPin, at: spot, group: text.optional(), sub: text.optional() }),
 			z.object({ type: z.literal('person'), ...cityPin, at: spot.optional(), place: text.optional() }),
 		]),
 	}),

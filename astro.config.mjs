@@ -84,6 +84,7 @@ export default defineConfig({
 								...cityPages('People', 'people'),
 							],
 						},
+						{ label: 'Night Markets', slug: 'cyberpunk/night-markets' },
 						{ label: 'Apps', slug: 'cyberpunk/apps' },
 						{ label: 'Tech Upgrades', slug: 'cyberpunk/tech-upgrades' },
 						soon('NPCs', '/cyberpunk/'),

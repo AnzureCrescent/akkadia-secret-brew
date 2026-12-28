@@ -1,0 +1,26 @@
+---
+/** The Night Markets that move, on /cyberpunk/night-markets/, with their spots, from night-city/markets.yaml. */
+import { getMarkets } from '~/lib/city';
+import { withBase } from '~/lib/url';
+
+const slug = (name: string) => name.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const markets = await getMarkets();
+---
+
+<table>
+	<thead>
+		<tr><th>Market</th><th>Where it can be</th></tr>
+	</thead>
+	<tbody>
+		{
+			markets.map((m) => (
+				<tr>
+					<td><a href={withBase(`cyberpunk/night-city/#${slug(m.market)}`)}>{m.market}</a></td>
+					<td>
+						<ol>{m.spots.map((s) => <li>{s.where} ({s.in})</li>)}</ol>
+					</td>
+				</tr>
+			))
+		}
+	</tbody>
+</table>

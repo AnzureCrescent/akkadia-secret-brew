@@ -1,0 +1,17 @@
+---
+title: Night Markets
+description: Where the Night Markets that move can be.
+---
+
+import MarketSpots from '~/components/cyberpunk/MarketSpots.astro';
+
+Only Molly’s and Rex’s move. They stay where they are until you decide to move them. The other four are tied to a place: 3-Piece’s is on top of his bar, Woodchipper’s is next to her garage, Mister K’s is above the Atlantis, and Ms. Mynah’s is in the mall.
+
+<MarketSpots />
+
+## Moving one
+
+1. Pick a spot from its list, or roll for it: a d4 for Molly’s and a d6 for Rex’s. If you roll where it already is, roll again.
+2. Open the market on [the map](/cyberpunk/night-city/#mollys-night-market). Its other spots show up with their numbers.
+3. Click the one you want. That copies two lines, its `at:` and its `in:`.
+4. On Akkadia Brew, paste them over the ones that market has in `src/content/cyberpunk/night-city/places.yaml`, and push. Both maps move with it.

@@ -6,6 +6,8 @@
 # A place or a person also has:
 #   kind:  what it is ("Safehouse", "Fixer")
 #   at:    [x, y] (a person can have place: instead, the name of a place on the map)
+#   group: a place's group in the map's Places menu, as on Akkadia Brew (Night Markets, Homes…), and sub: a smaller one
+#          inside it (both optional; without a group it's under Other)
 #   in:    its neighborhood or district (optional)
 #   gang:  its gang (optional)
 # If it has a page on this site (src/content/docs/cyberpunk/night-city/people/<name>.mdx), the panel links to it.
