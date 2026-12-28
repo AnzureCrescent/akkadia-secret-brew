@@ -104,3 +104,120 @@
   skills: "Streetwise 8; Trading 6; Athletics 8; Brawling 6; Dance 5; Evasion 6; Stealth 9; Conversation 7; Human Perception 7; Conceal & Reveal 8; Education 5; Language (Streetslang) 5; Language (Japanese) 7; Local Expert 7; Perception 6; Wilderness Survival 5; Shoulder Arms 6; Basic Tech 4; First Aid 5; Concentration 6; Endurance 5"
   gear: "Assault Rifle (Poor), Grapple Gun, Kevlar Armor, 20x Basic Ammo (Rifle)"
   cyberware: "[Fall Arrest System](/cyberpunk/cyberware/internal/#fall-arrest-system), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+
+- name: Android Ace
+  level: Mini-Boss
+  role: "Tech (Field Specialty 2, Upgrade Specialty 6, Invention Specialty 6)"
+  hp: 35
+  stats: [7, 6, 5, 8, 6, 5, 6, 5, 3]
+  death: 5
+  attacks:
+    - { name: "Heavy Pistol (EQ)", skill: Handgun, base: 11, rof: 2, dmg: 3d6 }
+    - { name: "Unarmed", skill: Brawling, base: 7, rof: 2, dmg: 2d6 }
+  head: { armor: "Light Armorjack (T.Up)", sp: 12 }
+  body: { armor: "Light Armorjack (T.Up)", sp: 12 }
+  skills: "Persuasion 10; Streetwise 10; Trading 12; Athletics 7; Brawling 7; Evasion 9; Stealth 7; Conversation 5; Human Perception 7; Business 13; Conceal & Reveal 10; Education 11; Language (Streetslang) 9; Language (English) 11; Local Expert (Kabuki) 11; Perception 11; Drive Land Vehicle 9; Handgun 10; Basic Tech 14; Cybertech 18; Electronics & Security Tech 16; First Aid 12; Pick Lock 11; Weaponstech 12; Concentration 9; Endurance 9; Resist Torture & Drugs 9"
+  gear: "T.Up Light Armorjack, Heavy Pistol (EQ), 40x Basic Ammo (Heavy Pistol), Agent, Tech Bag"
+  cyberware: "[Neural Link](/cyberpunk/cyberware/neuralware/#neural-link) (with [Chipware Socket](/cyberpunk/cyberware/neuralware/#chipware-socket) and a [Double Chip](/cyberpunk/tech-upgrades/#double-chip) of Drive Land Vehicle and Pick Lock), 2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [MicroOptics](/cyberpunk/cyberware/cyberoptics/#microoptics)), [Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) (with [Techscanner](/cyberpunk/cyberware/cyberarms/#techscanner), [Tool Hand](/cyberpunk/cyberware/cyberarms/#tool-hand) and [Foundational Tuning](/cyberpunk/tech-upgrades/#foundational-tuning)), 2x [Cyberleg](/cyberpunk/cyberware/cyberlegs/#cyberleg) (each with a [Skate Foot](/cyberpunk/cyberware/cyberlegs/#skate-foot) and a [Rocket Runner](/cyberpunk/tech-upgrades/#rocket-runner)), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+  notes:
+    - "The Rocket Runners give +1 MOVE for Move Actions, and the Skate Feet 6 m/yds more with the Run Action."
+    - "The Techscanner’s +2 is already in the skill bases."
+
+- name: Jack Sawyer
+  level: Lieutenant
+  role: "Tech (Field Specialty 2, Upgrade Specialty 4, Invention Specialty 4)"
+  hp: 40
+  stats: [5, 7, 7, 7, 6, 5, 6, 6, 5]
+  death: 6
+  attacks:
+    - { name: "Diamondback Magnum, Aimed Shots", skill: Handgun, base: 14, rof: 1, dmg: 6d6 }
+    - { name: "Diamondback Magnum, any other shot", skill: Handgun, base: 12, rof: 1, dmg: 5d6 }
+    - { name: "Assault Rifle (EQ)", skill: Shoulder Arms, base: 14, rof: 1, dmg: 5d6 }
+    - { name: "Grenade Launcher, in the Combined Underbarrel", skill: Heavy Weapons, base: 11, rof: 1, dmg: 6d6 }
+    - { name: "Pool cue, as a Medium Melee Weapon", skill: Melee Weapon, base: 11, rof: 2, dmg: 2d6 }
+  head: { armor: "Light Armorjack", sp: 11 }
+  body: { armor: "Light Armorjack", sp: 11 }
+  skills: "Persuasion 10; Streetwise 10; Trading 8; Athletics 12; Brawling 10; Evasion 12; Melee Weapon 11; Stealth 9; Conversation 7; Human Perception 8; Education 7; Gamble 10; Language (Streetslang) 7; Language (English) 9; Local Expert 9; Perception 10; Tactics 8; Drive Land Vehicle 10; Handgun 14; Shoulder Arms 13; Heavy Weapons 11; Basic Tech 12; Cybertech 11; Electronics & Security Tech 9; First Aid 9; Weaponstech 15; Concentration 10; Endurance 8; Resist Torture & Drugs 7"
+  gear: "Light Armorjack, [Diamondback Magnum](/cyberpunk/weapons/handguns/#diamondback-magnum) with a [Counterweight System](/cyberpunk/tech-upgrades/#counterweight-system), 10x Diamondback rounds, Assault Rifle (EQ) with a [Combined Underbarrel](/cyberpunk/tech-upgrades/#combined-underbarrel) (Grenade Launcher and Shotgun), 50x Basic Ammo (Rifle), 2x Basic Slug, 1x Armor-Piercing Grenade, Pool cue, Tech Bag"
+  cyberware: "2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [Targeting Scope](/cyberpunk/cyberware/cyberoptics/#targeting-scope) in one of them), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+  notes:
+    - "The Diamondback needs BODY 9. With the Counterweight System it needs 6, which is what she has."
+    - "The Targeting Scope adds +1 to her Aimed Shots, not included in the bases. Aimed Shots have their usual -8."
+    - "She’s a Quality Gunman on Rent-A-Crew!, for 500eb a job."
+
+- name: Lotos
+  level: Mini-Boss
+  role: "Netrunner (Interface 8), Tech (Upgrade Specialty 3, Invention Specialty 3)"
+  hp: 35
+  stats: [8, "7 (5)", "7 (5)", 8, 8, 6, "7 (5)", 4, 4]
+  death: 4
+  attacks:
+    - { name: "Very Heavy Pistol (EQ)", skill: Handgun, base: 12, rof: 1, dmg: 4d6 }
+  head: { armor: "Lotos Netsuit", sp: 13 }
+  body: { armor: "Lotos Netsuit", sp: 13 }
+  skills: "Persuasion 13; Streetwise 12; Trading 13; Wardrobe & Style 15; Personal Grooming 14; Acting 12; Athletics 8; Brawling 7; Dance 9; Evasion 11; Stealth 11; Conversation 8; Human Perception 9; Business 12; Conceal & Reveal 12; Cryptography 14; Education 13; Language (Streetslang) 10; Language (English) 12; Library Search 14; Local Expert 12; Perception 13; Handgun 11; Basic Tech 12; Cybertech 12; Electronics & Security Tech 14; First Aid 10; Paint, Draw & Sculpt 14; Pick Lock 11; Concentration 12; Endurance 9; Resist Torture & Drugs 10"
+  gear: "[Lotos Netsuit](/cyberpunk/armor/#lotos-netsuit) with [Netsuit Insulation](/cyberpunk/tech-upgrades/#netsuit-insulation) and a Range Upgrade in its Hardware slot, Excellent Quality Cyberdeck with a [Function Driver](/cyberpunk/tech-upgrades/#function-driver) (Raven, Sword, Killer, Armor, Eraser, See Ya, Worm, Banhammer in the Function Driver, and Speedy Gonzalvez with [Super Slide](/cyberpunk/tech-upgrades/#super-slide)), Very Heavy Pistol (EQ), 20x Basic Ammo (Very Heavy Pistol)"
+  cyberware: "[Neural Link](/cyberpunk/cyberware/neuralware/#neural-link) (with [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs)), 2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [Virtuality](/cyberpunk/cyberware/cyberoptics/#virtuality) and [Shift Tacts](/cyberpunk/cyberware/fashionware/#shift-tacts)), [Techhair](/cyberpunk/cyberware/fashionware/#techhair), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+  notes:
+    - "The Netsuit takes 2 off REF, DEX and MOVE. The STATs in brackets, the skill bases and the attack already count it."
+    - "Netsuit Insulation gives the benefits of Insulated Wiring, so a Hellhound can’t set Lotos or the deck on fire."
+    - "Super Slide lets Lotos Slide twice per Turn while Speedy Gonzalvez is activated."
+    - "A Seasoned Hacker on Rent-A-Crew!, for 1,000eb a job."
+
+- name: Never Naughty Nedd
+  level: Lieutenant
+  role: "Tech (Field Specialty 2, Upgrade Specialty 5, Invention Specialty 5)"
+  hp: 35
+  stats: [6, 6, 5, 8, 5, 5, 5, 5, 7]
+  death: 5
+  attacks:
+    - { name: "Very Heavy Pistol, with Stun Bunny", skill: Handgun, base: 11, rof: 1, dmg: 4d6 }
+    - { name: "The same one, as a Stun Gun", skill: Handgun, base: 11, rof: 2, dmg: 3d6 }
+    - { name: "The same one, as a Microwaver", skill: Handgun, base: 11, rof: 1, dmg: EMP }
+    - { name: "Movie sword, with Vorpal Coating", skill: Melee Weapon, base: 10, rof: 1, dmg: 4d6 }
+  head: { armor: "Light Armorjack", sp: 11 }
+  body: { armor: "Light Armorjack", sp: 11 }
+  skills: "Persuasion 9; Streetwise 7; Trading 9; Wardrobe & Style 7; Acting 10; Athletics 8; Brawling 7; Evasion 8; Melee Weapon 10; Stealth 7; Conversation 13; Human Perception 10; Business 10; Composition 10; Education 12; Language (Streetslang) 8; Language (English) 10; Library Search 11; Local Expert (Pacifica) 10; Perception 9; Handgun 11; Basic Tech 12; Cybertech 10; Demolitions 13; Electronics & Security Tech 12; First Aid 10; Photography & Film 14; Weaponstech 16; Concentration 8; Endurance 7; Resist Torture & Drugs 7"
+  gear: "Light Armorjack, Very Heavy Pistol with [Stun Bunny](/cyberpunk/tech-upgrades/#stun-bunny), Very Heavy Melee Weapon with [Vorpal Coating](/cyberpunk/tech-upgrades/#vorpal-coating), 20x Basic Ammo (Very Heavy Pistol), 10x [Experimental Load](/cyberpunk/tech-upgrades/#experimental-load) (Armor-Piercing and Incendiary), Tech Bag"
+  cyberware: "[Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite) (with [Internal Agent](/cyberpunk/cyberware/cyberaudio/#internal-agent)), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+  notes:
+    - "The Experimental Load has -4 to hit, not included in the bases. It ablates armor by 2 and sets the target on fire."
+    - "When his sword causes a random Critical Injury, roll twice and choose."
+
+- name: Troy Gordon
+  level: Lieutenant
+  role: "Tech (Field Specialty 3, Upgrade Specialty 5, Invention Specialty 4)"
+  hp: 45
+  stats: [6, 7, 6, 8, 6, 6, 5, 7, 5]
+  death: 7
+  attacks:
+    - { name: "Shotgun", skill: Shoulder Arms, base: 12, rof: 1, dmg: 5d6 }
+    - { name: "Unarmed", skill: Brawling, base: 10, rof: 2, dmg: 3d6 }
+  head: { armor: "Light Armorjack", sp: 11 }
+  body: { armor: "Light Armorjack", sp: 11 }
+  skills: "Persuasion 10; Streetwise 9; Trading 10; Athletics 9; Brawling 10; Evasion 10; Stealth 8; Conversation 9; Human Perception 8; Business 9; Education 8; Language (Streetslang) 8; Language (English) 10; Local Expert 11; Perception 11; Drive Land Vehicle 15; Shoulder Arms 12; Basic Tech 14; Cybertech 10; Electronics & Security Tech 13; First Aid 11; Land Vehicle Tech 16; Weaponstech 12; Concentration 12; Endurance 10; Resist Torture & Drugs 9"
+  gear: "Light Armorjack, Shotgun, 20x Basic Slug, Agent, Tech Bag"
+  cyberware: "[Neural Link](/cyberpunk/cyberware/neuralware/#neural-link) (with [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs)), 2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [Anti-Dazzle](/cyberpunk/cyberware/cyberoptics/#anti-dazzle)), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+  notes:
+    - "The car is a Compact Groundcar with 70 SDP, SP16 and MOVE 15: Heavy Chassis with a [Flashbulb Beacon](/cyberpunk/tech-upgrades/#flashbulb-beacon), Armored Chassis with [Metalgear® Coating](/cyberpunk/tech-upgrades/#metalgear-coating), and a Communications Center with [Self-Driving Vehicle](/cyberpunk/tech-upgrades/#self-driving-vehicle), so it can drive itself with a base of 10."
+    - "A Seasoned Driver on Rent-A-Crew!, for 1,000eb a job."
+
+- name: Tweak
+  level: Lieutenant
+  role: "Tech (Field Specialty 5, Upgrade Specialty 4, Invention Specialty 3)"
+  hp: 40
+  stats: [7, 6, 6, 8, 7, 6, 6, 5, 3]
+  death: 5
+  attacks:
+    - { name: "Microwaver", skill: Handgun, base: 12, rof: 1, dmg: EMP }
+    - { name: "Microwaver, guided by the Superscanner", skill: Handgun, base: 8, rof: 1, dmg: EMP }
+    - { name: "Heavy SMG", skill: Handgun, base: 12, rof: 1, dmg: 3d6 }
+  head: { armor: "Kevlar", sp: 7 }
+  body: { armor: "Kevlar", sp: 7 }
+  skills: "Persuasion 9; Streetwise 13; Trading 12; Interrogation 10; Athletics 9; Brawling 9; Evasion 11; Stealth 10; Conversation 4; Human Perception 7; Conceal & Reveal 12; Education 10; Language (Streetslang) 11; Language (English) 11; Local Expert (Wellsprings) 13; Perception 11; Drive Land Vehicle 9; Handgun 12; Basic Tech 17; Cybertech 15; Electronics & Security Tech 17; First Aid 12; Land Vehicle Tech 14; Pick Lock 13; Weaponstech 15; Concentration 10; Endurance 9; Resist Torture & Drugs 11"
+  gear: "Kevlar, [Microwaver](/cyberpunk/weapons/handguns/#microwaver), Heavy SMG, 40x Basic Ammo (Heavy Pistol), Medscanner with [Calibrated Medscanner](/cyberpunk/tech-upgrades/#calibrated-medscanner), 1x Speedheal, Tech Bag"
+  cyberware: "2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv) and [MicroOptics](/cyberpunk/cyberware/cyberoptics/#microoptics)), [Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) (with [Techscanner](/cyberpunk/cyberware/cyberarms/#techscanner), [Superscanner](/cyberpunk/tech-upgrades/#superscanner) in it, and [Tool Hand](/cyberpunk/cyberware/cyberarms/#tool-hand)), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+  notes:
+    - "The Techscanner’s +2 is already in the skill bases."
+    - "With the Superscanner she takes -4 to hit and she chooses which cyberware stops working, never foundational."
+    - "She’s a Quality Technician on Rent-A-Crew!, for 500eb a job."

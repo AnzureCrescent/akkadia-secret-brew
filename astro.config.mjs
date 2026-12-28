@@ -84,6 +84,8 @@ export default defineConfig({
 								...cityPages('People', 'people'),
 							],
 						},
+						{ label: 'Apps', slug: 'cyberpunk/apps' },
+						{ label: 'Tech Upgrades', slug: 'cyberpunk/tech-upgrades' },
 						soon('NPCs', '/cyberpunk/'),
 						soon('Statblocks', '/cyberpunk/'),
 					],
