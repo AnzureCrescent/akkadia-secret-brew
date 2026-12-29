@@ -1,9 +1,31 @@
 import { defineCollection } from 'astro:content';
-import { file, glob } from 'astro/loaders';
+import { file as astroFile, glob } from 'astro/loaders';
+import type { Loader } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { docsLoader } from '@astrojs/starlight/loaders';
 import { docsSchema } from '@astrojs/starlight/schema';
 import { parse } from 'yaml';
+import { readFile } from 'node:fs/promises';
+
+/**
+ * Astro's file() loader, for a YAML list. Astro's own only logs a file it can't read, and the site gets
+ * published with that list empty. This one reads it first and stops the build, saying which file and line.
+ */
+function file(path: string, options?: { parser: (raw: string) => Record<string, unknown>[] }): Loader {
+	const inner = options ? astroFile(path, options) : astroFile(path);
+	return {
+		...inner,
+		load: async (context) => {
+			try {
+				const list = (options?.parser ?? parse)(await readFile(new URL(path, context.config.root), 'utf-8'));
+				if (!Array.isArray(list)) throw new Error('it should be a list, with a - before each entry.');
+			} catch (error) {
+				throw new Error(`${path} can't be read: ${error instanceof Error ? error.message : error}`);
+			}
+			await inner.load(context);
+		},
+	};
+}
 
 const text = z.string().trim().min(1);
 

@@ -10,7 +10,8 @@ const slug = (name: string) =>
 export const getMarkets = async () => (await getCollection('cityMarkets')).sort((a, b) => +a.id - +b.id).map((m) => m.data);
 
 export async function getSecrets() {
-	const docs = new Set((await getCollection('docs')).map((d) => d.id));
+	// A draft has no page on the site.
+	const docs = new Set((await getCollection('docs')).filter((d) => !d.data.draft).map((d) => d.id));
 	/** Its page on this site, if it has one: src/content/docs/cyberpunk/night-city/<kind>/<name>.mdx */
 	const page = (name: string) => {
 		const id = ['districts', 'gangs', 'places', 'people'].map((kind) => `cyberpunk/night-city/${kind}/${slug(name)}`).find((d) => docs.has(d));
