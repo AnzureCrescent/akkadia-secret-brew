@@ -1,4 +1,5 @@
-# Cyberpunk NPC sheets. A page shows one with <NpcSheet name="Eagle" />.
+# Cyberpunk NPC sheets, for /cyberpunk/statblocks/. A page links to one with [Eagle’s sheet](/cyberpunk/statblocks/#eagle).
+# What they do and where they are come from the Night City map. The generic people of the city are in everyday-people.yaml.
 #   name:      each name can be used once
 #   level:     Mook, Hardened Mook, Lieutenant, Mini-Boss or Boss
 #   role:      its Role and Role Ability ranks (optional)
@@ -9,6 +10,8 @@
 #   head, body: the armor and its SP
 #   skills:    the skill bases, "Athletics 12; Brawling 8"
 #   gear, cyberware, notes: text; a [link](/cyberpunk/...) goes to Akkadia Brew
+#   named:     false for a kind of ganger instead of a person, like Cog (optional)
+#   where:     a place or gang, for somebody who isn't on the map (optional)
 # Put a text in "quotes" if it has a comma or a colon.
 
 - name: Eagle
@@ -27,7 +30,7 @@
   body: { armor: "Biotechnica plating", sp: 13 }
   skills: "Interrogation 9; Athletics 16; Brawling 16; Evasion 16; Melee Weapon 16; Stealth 10; Conversation 3; Human Perception 7; Bureaucracy 9; Conceal & Reveal 8; Criminology 6; Education 6; Language (Streetslang) 6; Language (English) 8; Lip Reading 7; Local Expert (Corpo Plaza) 6; Perception 10; Tactics 12; Tracking 9; Wilderness Survival 7; Autofire 15; Handgun 14; Heavy Weapons 15; Shoulder Arms 17; Basic Tech 8; Cybertech 8; Electronics & Security Tech 8; First Aid 9; Concentration 15; Endurance 15; Resist Torture & Drugs 17"
   gear: "Arasaka WSSA Sniper System, 2x Excellent Grenade Launcher (mounted on Pylons), SMG (mounted in Popup Ranged Weapon), Very Heavy Pistol (EQ)"
-  cyberware: "Biosystem, [Avian Adaptation Frame](/cyberpunk/cyberware/linear-frames/#avian-adaptation-frame), 2x [Cyberwing](/cyberpunk/cyberware/cyberwings/#cyberwing) (each with [Pylon Hardpoint](/cyberpunk/cyberware/cyberwings/#pylon-hardpoint), [Flight Thruster](/cyberpunk/cyberware/cyberwings/#flight-thruster) and [Takeoff Assist Rocket](/cyberpunk/cyberware/cyberwings/#takeoff-assist-rocket)), [Grafted Muscle and Bone Lace](/cyberpunk/cyberware/internal/#grafted-muscle-and-bone-lace), [Reflex Co-Processor](/cyberpunk/cyberware/neuralware/#reflex-co-processor), [Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite), [Biomonitor](/cyberpunk/cyberware/fashionware/#biomonitor), [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link), [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs), [Pain Editor](/cyberpunk/cyberware/neuralware/#pain-editor), 2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv) and [Anti-Dazzle](/cyberpunk/cyberware/cyberoptics/#anti-dazzle); the right one also has [TeleOptics](/cyberpunk/cyberware/cyberoptics/#teleoptics)), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant), [Popup Ranged Weapon](/cyberpunk/cyberware/cyberarms/#popup-ranged-weapon)"
+  cyberware: "Biosystem, [Avian Adaptation Frame](/cyberpunk/cyberware/linear-frames/#avian-adaptation-frame), 2x [Cyberwing](/cyberpunk/cyberware/cyberwings/#cyberwing) (each with [Pylon Hardpoint](/cyberpunk/cyberware/cyberwings/#pylon-hardpoint), [Flight Thruster](/cyberpunk/cyberware/cyberwings/#flight-thruster) and [Takeoff Assist Rocket](/cyberpunk/cyberware/cyberwings/#takeoff-assist-rocket)), [Grafted Muscle and Bone Lace](/cyberpunk/cyberware/internal/#grafted-muscle-and-bone-lace), [Reflex Co-Processor](/cyberpunk/cyberware/neuralware/#reflex-co-processor), [Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite), [Biomonitor](/cyberpunk/cyberware/fashionware/#biomonitor), [Neuroport](/cyberpunk/cyberware/neuralware/#neuroport), [Pain Editor](/cyberpunk/cyberware/neuralware/#pain-editor), 2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv) and [Anti-Dazzle](/cyberpunk/cyberware/cyberoptics/#anti-dazzle); the right one also has [TeleOptics](/cyberpunk/cyberware/cyberoptics/#teleoptics)), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant), [Popup Ranged Weapon](/cyberpunk/cyberware/cyberarms/#popup-ranged-weapon)"
   notes:
     - "His BODY is 8 without the Grafted Muscle and Bone Lace."
     - "The plating is built into him. It has no armor penalty, and nobody can take it off him."
@@ -59,7 +62,7 @@
   body: { armor: "Light Armorjack", sp: 11 }
   skills: "Interrogation 10; Persuasion 12; Streetwise 10; Trading 12; Wardrobe & Style 10; Athletics 8; Brawling 8; Dance 10; Evasion 8; Melee Weapon 14; Stealth 14; Conversation 5; Human Perception 5; Conceal & Reveal 9; Education 7; Language (Streetslang) 7; Language (Spanish) 9; Local Expert (Santo Domingo) 7; Perception 11; Tactics 7; Tracking 8; Wilderness Survival 7; Drive Land Vehicle 11; Shoulder Arms 16; First Aid 10; Paramedic 16; Concentration 10; Endurance 14; Resist Torture & Drugs 11"
   gear: "1x Speedheal, 1x Sedative, Light Armorjack, T.Up Assault Rifle with Smartgun Link, 20x Armor-Piercing Ammo (Rifle), 40x Basic Ammo (Rifle), 20x Smart Ammo (Rifle)"
-  cyberware: "[Avian Adaptation Frame](/cyberpunk/cyberware/linear-frames/#avian-adaptation-frame), 2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv)), [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link), [Subdermal Grip](/cyberpunk/cyberware/cyberarms/#subdermal-grip), [Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite) (with [Radio Communicator](/cyberpunk/cyberware/cyberaudio/#radio-communicator)), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+  cyberware: "[Avian Adaptation Frame](/cyberpunk/cyberware/linear-frames/#avian-adaptation-frame), 2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv)), [Neuroport](/cyberpunk/cyberware/neuralware/#neuroport), [Subdermal Grip](/cyberpunk/cyberware/cyberarms/#subdermal-grip), [Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite) (with [Radio Communicator](/cyberpunk/cyberware/cyberaudio/#radio-communicator)), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
 
 - name: Jay
   level: Lieutenant
@@ -118,7 +121,7 @@
   body: { armor: "Light Armorjack (T.Up)", sp: 12 }
   skills: "Persuasion 10; Streetwise 10; Trading 12; Athletics 7; Brawling 7; Evasion 9; Stealth 7; Conversation 5; Human Perception 7; Business 13; Conceal & Reveal 10; Education 11; Language (Streetslang) 9; Language (English) 11; Local Expert (Kabuki) 11; Perception 11; Drive Land Vehicle 9; Handgun 10; Basic Tech 14; Cybertech 18; Electronics & Security Tech 16; First Aid 12; Pick Lock 11; Weaponstech 12; Concentration 9; Endurance 9; Resist Torture & Drugs 9"
   gear: "T.Up Light Armorjack, Heavy Pistol (EQ), 40x Basic Ammo (Heavy Pistol), Agent, Tech Bag"
-  cyberware: "[Neural Link](/cyberpunk/cyberware/neuralware/#neural-link) (with [Chipware Socket](/cyberpunk/cyberware/neuralware/#chipware-socket) and a [Double Chip](/cyberpunk/tech-upgrades/#double-chip) of Drive Land Vehicle and Pick Lock), 2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [MicroOptics](/cyberpunk/cyberware/cyberoptics/#microoptics)), [Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) (with [Techscanner](/cyberpunk/cyberware/cyberarms/#techscanner), [Tool Hand](/cyberpunk/cyberware/cyberarms/#tool-hand) and [Foundational Tuning](/cyberpunk/tech-upgrades/#foundational-tuning)), 2x [Cyberleg](/cyberpunk/cyberware/cyberlegs/#cyberleg) (each with a [Skate Foot](/cyberpunk/cyberware/cyberlegs/#skate-foot) and a [Rocket Runner](/cyberpunk/tech-upgrades/#rocket-runner)), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+  cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport) (with a [Double Chip](/cyberpunk/tech-upgrades/#double-chip) of Drive Land Vehicle and Pick Lock), 2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [MicroOptics](/cyberpunk/cyberware/cyberoptics/#microoptics)), [Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) (with [Techscanner](/cyberpunk/cyberware/cyberarms/#techscanner), [Tool Hand](/cyberpunk/cyberware/cyberarms/#tool-hand) and [Foundational Tuning](/cyberpunk/tech-upgrades/#foundational-tuning)), 2x [Cyberleg](/cyberpunk/cyberware/cyberlegs/#cyberleg) (each with a [Skate Foot](/cyberpunk/cyberware/cyberlegs/#skate-foot) and a [Rocket Runner](/cyberpunk/tech-upgrades/#rocket-runner)), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
   notes:
     - "The Rocket Runners give +1 MOVE for Move Actions, and the Skate Feet 6 m/yds more with the Run Action."
     - "The Techscanner’s +2 is already in the skill bases."
@@ -157,7 +160,7 @@
   body: { armor: "Lotos Netsuit", sp: 13 }
   skills: "Persuasion 13; Streetwise 12; Trading 13; Wardrobe & Style 15; Personal Grooming 14; Acting 12; Athletics 8; Brawling 7; Dance 9; Evasion 11; Stealth 11; Conversation 8; Human Perception 9; Business 12; Conceal & Reveal 12; Cryptography 14; Education 13; Language (Streetslang) 10; Language (English) 12; Library Search 14; Local Expert 12; Perception 13; Handgun 11; Basic Tech 12; Cybertech 12; Electronics & Security Tech 14; First Aid 10; Paint, Draw & Sculpt 14; Pick Lock 11; Concentration 12; Endurance 9; Resist Torture & Drugs 10"
   gear: "[Lotos Netsuit](/cyberpunk/armor/#lotos-netsuit) with [Netsuit Insulation](/cyberpunk/tech-upgrades/#netsuit-insulation) and a Range Upgrade in its Hardware slot, Excellent Quality Cyberdeck with a [Function Driver](/cyberpunk/tech-upgrades/#function-driver) (Raven, Sword, Killer, Armor, Eraser, See Ya, Worm, Banhammer in the Function Driver, and Speedy Gonzalvez with [Super Slide](/cyberpunk/tech-upgrades/#super-slide)), Very Heavy Pistol (EQ), 20x Basic Ammo (Very Heavy Pistol)"
-  cyberware: "[Neural Link](/cyberpunk/cyberware/neuralware/#neural-link) (with [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs)), 2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [Virtuality](/cyberpunk/cyberware/cyberoptics/#virtuality) and [Shift Tacts](/cyberpunk/cyberware/fashionware/#shift-tacts)), [Techhair](/cyberpunk/cyberware/fashionware/#techhair), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+  cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport), 2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [Virtuality](/cyberpunk/cyberware/cyberoptics/#virtuality) and [Shift Tacts](/cyberpunk/cyberware/fashionware/#shift-tacts)), [Techhair](/cyberpunk/cyberware/fashionware/#techhair), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
   notes:
     - "The Netsuit takes 2 off REF, DEX and MOVE. The STATs in brackets, the skill bases and the attack already count it."
     - "Netsuit Insulation gives the benefits of Insulated Wiring, so a Hellhound can’t set Lotos or the deck on fire."
@@ -197,7 +200,7 @@
   body: { armor: "Light Armorjack", sp: 11 }
   skills: "Persuasion 10; Streetwise 9; Trading 10; Athletics 9; Brawling 10; Evasion 10; Stealth 8; Conversation 9; Human Perception 8; Business 9; Education 8; Language (Streetslang) 8; Language (English) 10; Local Expert 11; Perception 11; Drive Land Vehicle 15; Shoulder Arms 12; Basic Tech 14; Cybertech 10; Electronics & Security Tech 13; First Aid 11; Land Vehicle Tech 16; Weaponstech 12; Concentration 12; Endurance 10; Resist Torture & Drugs 9"
   gear: "Light Armorjack, Shotgun, 20x Basic Slug, Agent, Tech Bag"
-  cyberware: "[Neural Link](/cyberpunk/cyberware/neuralware/#neural-link) (with [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs)), 2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [Anti-Dazzle](/cyberpunk/cyberware/cyberoptics/#anti-dazzle)), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+  cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport), 2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [Anti-Dazzle](/cyberpunk/cyberware/cyberoptics/#anti-dazzle)), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
   notes:
     - "The car is a Compact Groundcar with 70 SDP, SP16 and MOVE 15: Heavy Chassis with a [Flashbulb Beacon](/cyberpunk/tech-upgrades/#flashbulb-beacon), Armored Chassis with [Metalgear® Coating](/cyberpunk/tech-upgrades/#metalgear-coating), and a Communications Center with [Self-Driving Vehicle](/cyberpunk/tech-upgrades/#self-driving-vehicle), so it can drive itself with a base of 10."
     - "A Seasoned Driver on Rent-A-Crew!, for 1,000eb a job."
@@ -255,13 +258,15 @@
   body: { armor: "Bodyweight Combat Suit (T.Up)", sp: 13 }
   skills: "Interrogation 10; Persuasion 8; Streetwise 9; Wardrobe & Style 8; Athletics 14; Brawling 13; Evasion 16; Melee Weapon 16; Stealth 14; Conversation 5; Human Perception 8; Conceal & Reveal 9; Education 7; Language (Streetslang) 7; Language (English) 9; Local Expert (Heywood) 9; Perception 12; Tactics 10; Tracking 9; Drive Land Vehicle 11; Handgun 13; First Aid 6; Concentration 12; Endurance 12; Resist Torture & Drugs 11"
   gear: "T.Up [Bodyweight Combat Suit](/cyberpunk/armor/#bodyweight-combat-suit) in black, [Kendachi Mono-Katana](/cyberpunk/weapons/melee/#kendachi-mono-katana), Heavy Pistol, 20x Armor-Piercing Ammo (Heavy Pistol), Agent"
-  cyberware: "[Neural Link](/cyberpunk/cyberware/neuralware/#neural-link) (with [Sandevistan](/cyberpunk/cyberware/neuralware/#sandevistan), its [Reflex Tuner](/cyberpunk/cyberware/neuralware/#sandevistan) and [Advanced Sandevistan](/cyberpunk/tech-upgrades/#advanced-sandevistan)), [Grafted Muscle and Bone Lace](/cyberpunk/cyberware/internal/#grafted-muscle-and-bone-lace), 2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv) and [Anti-Dazzle](/cyberpunk/cyberware/cyberoptics/#anti-dazzle))"
+  cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport) (with [Sandevistan](/cyberpunk/cyberware/neuralware/#sandevistan), its [Reflex Tuner](/cyberpunk/cyberware/neuralware/#sandevistan) and [Advanced Sandevistan](/cyberpunk/tech-upgrades/#advanced-sandevistan)), [Grafted Muscle and Bone Lace](/cyberpunk/cyberware/internal/#grafted-muscle-and-bone-lace), 2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv) and [Anti-Dazzle](/cyberpunk/cyberware/cyberoptics/#anti-dazzle))"
   notes:
     - "When she activates the Sandevistan, with an Action, she goes to the top of the Initiative Queue for 1 minute and her REF is 9. Then she has to wait an hour."
     - "Her katana ignores armor lower than SP7 entirely. The biometric key is hers, so it doesn't work for anyone else."
     - "Her BODY is 6 without the Grafted Muscle and Bone Lace."
 
 - name: Cog
+  named: false
+  where: The Gears
   level: Mook
   hp: 25
   stats: [5, 6, 4, 5, 3, 3, 4, 3, 4]
@@ -276,6 +281,8 @@
   gear: "Very Heavy Pistol (PQ), 30x Basic Ammo (Very Heavy Pistol), Heavy Melee Weapon (PQ), Leather, Agent, Cog drone"
 
 - name: Clockwork
+  named: false
+  where: The Gears
   level: Hardened Mook
   role: "Tech 2"
   hp: 35
@@ -289,7 +296,7 @@
   body: { armor: "Kevlar®", sp: 7 }
   skills: "Persuasion 5; Athletics 8; Brawling 8; Evasion 11; Stealth 8; Conversation 6; Human Perception 5; Education 11; Language (Native) 10; Language (Streetslang) 8; Local Expert (Your Home) 8; Perception 10; Handgun 10; Shoulder Arms 12; Basic Tech 11; Electronics & Security Tech 12; First Aid 6; Concentration 5; Endurance 5"
   gear: "Shotgun, 30x Shotgun Ammo, Microwaver, Kevlar®, Agent, Clockwork drone"
-  cyberware: "2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [Chyron](/cyberpunk/cyberware/cyberoptics/#chyron) and [TeleOptics](/cyberpunk/cyberware/cyberoptics/#teleoptics)), [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link) (with [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) and [Drone Link](/cyberpunk/cyberware/neuralware/#drone-link)), [Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite) (with [Bug Detector](/cyberpunk/cyberware/cyberaudio/#bug-detector) and [Voice Stress Analyzer](/cyberpunk/cyberware/cyberaudio/#voice-stress-analyzer))"
+  cyberware: "2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [Chyron](/cyberpunk/cyberware/cyberoptics/#chyron) and [TeleOptics](/cyberpunk/cyberware/cyberoptics/#teleoptics)), [Neuroport](/cyberpunk/cyberware/neuralware/#neuroport) (with [Drone Link](/cyberpunk/cyberware/neuralware/#drone-link)), [Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite) (with [Bug Detector](/cyberpunk/cyberware/cyberaudio/#bug-detector) and [Voice Stress Analyzer](/cyberpunk/cyberware/cyberaudio/#voice-stress-analyzer))"
 
 - name: Hardwire
   level: Boss
@@ -305,7 +312,7 @@
   body: { armor: "Light Armorjack (T.Up)", sp: 12 }
   skills: "Persuasion 10; Athletics 8; Brawling 14; Evasion 14; Martial Arts 14; Melee Weapon 14; Stealth 12; Conversation 6; Human Perception 5; Education 11; Language (Native) 10; Language (Streetslang) 9; Local Expert (Your Home) 9; Perception 10; Autofire 14; Handgun 9; Heavy Weapons 14; Shoulder Arms 14; Basic Tech 13; Electronics & Security Tech 14; First Aid 8; Concentration 10; Endurance 6"
   gear: "Assault Rifle (EQ) with Drum Magazine and Smartgun Link, 30x Assault Rifle Ammo, 10x Grenade, T.Up Light Armorjack, Agent, Bax’s Shroud"
-  cyberware: "2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [Chyron](/cyberpunk/cyberware/cyberoptics/#chyron) and [TeleOptics](/cyberpunk/cyberware/cyberoptics/#teleoptics)), [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link) (with [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs) and [Drone Link](/cyberpunk/cyberware/neuralware/#drone-link)), [Grafted Muscle and Bone Lace](/cyberpunk/cyberware/internal/#grafted-muscle-and-bone-lace), Implanted [Linear Frame Σ (Sigma)](/cyberpunk/cyberware/linear-frames/#linear-frame-sigma)"
+  cyberware: "2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [Chyron](/cyberpunk/cyberware/cyberoptics/#chyron) and [TeleOptics](/cyberpunk/cyberware/cyberoptics/#teleoptics)), [Neuroport](/cyberpunk/cyberware/neuralware/#neuroport) (with [Drone Link](/cyberpunk/cyberware/neuralware/#drone-link)), [Grafted Muscle and Bone Lace](/cyberpunk/cyberware/internal/#grafted-muscle-and-bone-lace), Implanted [Linear Frame Σ (Sigma)](/cyberpunk/cyberware/linear-frames/#linear-frame-sigma)"
 
 - name: Molly Anderson
   level: Mini-Boss
@@ -319,7 +326,7 @@
   body: { armor: "Laser Light Street Jacket (T.Up)", sp: 12 }
   skills: "Athletics 14; Basic Tech 12; Brawling 14; Concentration 9; Contortionist 14; Conversation 6; Dance 12; Demolitions 10; Endurance 13; Education 9; Electronics & Security Tech 10; Evasion 14; First Aid 11; Human Perception 8; Language (English) 11; Language (German) 11; Language (Japanese) 11; Language (Spanish) 11; Language (Streetslang) 13; Lip Reading 13; Local Expert (Japantown) 15; Perception 9; Persuasion 10; Pick Lock 11; Resist Torture & Drugs 13; Stealth 13; Streetwise 14; Trading 13; Wardrobe & Style 13"
   gear: "T.Up [Laser Light Street Jacket](/cyberpunk/armor/#laser-light-street-jacket), [Arachnid Grenade](/cyberpunk/weapons/ammunition/#arachnid-grenade), 3x [Shuriken Tornado Grenade](/cyberpunk/weapons/ammunition/#shuriken-tornado-grenade), 2x Smoke Grenade, [TR-4 Detonator Fluid](/cyberpunk/gear/#tr-4-detonator-fluid), Gang Colors, [Disposable Cell Phone](/cyberpunk/gear/#disposable-cell-phone), 2x [Glow Paint](/cyberpunk/gear/#glow-paint), [Lock Picking Set](/cyberpunk/gear/#lock-picking-set), [Scrambler/Descrambler](/cyberpunk/gear/#scrambler-descrambler), [Piranha Smash](/cyberpunk/drugs/#piranha-smash)"
-  cyberware: "[Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) (with [Extra-Jointed Cyberlimb Upgrade](/cyberpunk/cyberware/cyberarms/#extra-jointed-cyberlimb-upgrade) and [Realskinn™ Covering](/cyberpunk/cyberware/cyberarms/#realskinntm-covering)), 2x [Cyberleg](/cyberpunk/cyberware/cyberlegs/#cyberleg) (each with Hardened Shielding and [Realskinn™ Covering](/cyberpunk/cyberware/cyberarms/#realskinntm-covering)), 2x [Light Tattoo](/cyberpunk/cyberware/fashionware/#light-tattoo), [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link) (with [Reflex Co-Processor](/cyberpunk/cyberware/neuralware/#reflex-co-processor)), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+  cyberware: "[Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) (with [Extra-Jointed Cyberlimb Upgrade](/cyberpunk/cyberware/cyberarms/#extra-jointed-cyberlimb-upgrade) and [Realskinn™ Covering](/cyberpunk/cyberware/cyberarms/#realskinntm-covering)), 2x [Cyberleg](/cyberpunk/cyberware/cyberlegs/#cyberleg) (each with Hardened Shielding and [Realskinn™ Covering](/cyberpunk/cyberware/cyberarms/#realskinntm-covering)), 2x [Light Tattoo](/cyberpunk/cyberware/fashionware/#light-tattoo), [Neuroport](/cyberpunk/cyberware/neuralware/#neuroport) (with [Reflex Co-Processor](/cyberpunk/cyberware/neuralware/#reflex-co-processor)), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
   notes:
     - "Nobody but the Andersons carries a weapon in her market, and she fights with her hands and with grenades, so she’s never really disarmed."
 
@@ -335,7 +342,7 @@
   body: { armor: "Executive Armor", sp: 11 }
   skills: "Accounting 10; Acting 10; Athletics 8; Basic Tech 10; Brawling 8; Bribery 12; Bureaucracy 10; Business 12; Composition 10; Concentration 8; Conversation 10; Education 10; Electronics & Security Tech 8; Evasion 8; First Aid 8; Handgun 7; Human Perception 10; Language (English) 12; Language (Portuguese) 12; Language (Spanish) 12; Language (Streetslang) 12; Language (Swahili) 12; Library Search 10; Lip Reading 10; Local Expert (Downtown) 10; Melee Weapon 10; Personal Grooming 12; Perception 10; Persuasion 12; Photography & Film 10; Stealth 8; Streetwise 12; Trading 14; Wardrobe & Style 12"
   gear: "[Executive Armor](/cyberpunk/armor/#executive-armor), Heavy Pistol (EQ), Light Melee Weapon, 20x Basic Ammo (Heavy Pistol), Agent, Computer, 2x [Disposable Cell Phone](/cyberpunk/gear/#disposable-cell-phone), 2x Skill Chip (a language of your choice, not slotted), [Techtool](/cyberpunk/gear/#techtool), T.Up vial of Biotoxin (DV17 Resist Torture/Drugs), [Video Camera](/cyberpunk/gear/#video-camera)"
-  cyberware: "[AudioVox](/cyberpunk/cyberware/internal/#audiovox), [Biomonitor](/cyberpunk/cyberware/fashionware/#biomonitor), [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link) (with [Chipware Socket](/cyberpunk/cyberware/neuralware/#chipware-socket)), [Techhair](/cyberpunk/cyberware/fashionware/#techhair)"
+  cyberware: "[AudioVox](/cyberpunk/cyberware/internal/#audiovox), [Biomonitor](/cyberpunk/cyberware/fashionware/#biomonitor), [Neuroport](/cyberpunk/cyberware/neuralware/#neuroport), [Techhair](/cyberpunk/cyberware/fashionware/#techhair)"
 
 - name: Woodchipper
   level: Boss
@@ -349,7 +356,7 @@
   body: { armor: "Subdermal Armor (T.Up)", sp: 12 }
   skills: "Air Vehicle Tech 10; Athletics 12; Brawling 16; Bribery 12; Concentration 10; Conversation 11; Deduction 10; Drive Land Vehicle 11; Endurance 12; Education 10; Evasion 14; First Aid 10; Handgun 10; Heavy Weapons 10; Human Perception 13; Land Vehicle Tech 10; Language (English) 11; Language (Japanese) 9; Language (Mandarin) 9; Language (Spanish) 11; Language (Streetslang) 10; Local Expert (Badlands) 12; Local Expert (Santo Domingo) 12; Martial Arts (Aikido) 16; Perception 11; Persuasion 13; Pilot Air Vehicle 10; Pilot Sea Vehicle 10; Resist Torture & Drugs 12; Sea Vehicle Tech 10; Stealth 10; Streetwise 11; Tracking 10; Trading 12; Wilderness Survival 10"
   gear: "16x Basic Ammo (Heavy Pistol), Agent, [Anti-Smog Breathing Mask](/cyberpunk/gear/#anti-smog-breathing-mask), [Disposable Cell Phone](/cyberpunk/gear/#disposable-cell-phone), Compact Groundcar with Heavy Chassis and Housing Capacity, Diego Motors Range Trike, Urban Flash shoes"
-  cyberware: "T.Up implanted [Linear Frame ß (Beta)](/cyberpunk/cyberware/linear-frames/#linear-frame-beta) (with Borgware Hardened Shielding), 2x [Grafted Muscle and Bone Lace](/cyberpunk/cyberware/internal/#grafted-muscle-and-bone-lace), T.Up [Subdermal Armor](/cyberpunk/cyberware/external/#subdermal-armor), [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link) (with [Reflex Co-Processor](/cyberpunk/cyberware/neuralware/#reflex-co-processor)), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+  cyberware: "T.Up implanted [Linear Frame ß (Beta)](/cyberpunk/cyberware/linear-frames/#linear-frame-beta) (with Borgware Hardened Shielding), 2x [Grafted Muscle and Bone Lace](/cyberpunk/cyberware/internal/#grafted-muscle-and-bone-lace), T.Up [Subdermal Armor](/cyberpunk/cyberware/external/#subdermal-armor), [Neuroport](/cyberpunk/cyberware/neuralware/#neuroport) (with [Reflex Co-Processor](/cyberpunk/cyberware/neuralware/#reflex-co-processor)), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
   notes:
     - "Her BODY is 15 with the linear frame."
     - "Her skill bases already count her Moto."
@@ -366,7 +373,7 @@
   body: { armor: "Executive Armor", sp: 11 }
   skills: "Accounting 14; Athletics 8; Basic Tech 10; Brawling 8; Bribery 14; Bureaucracy 16; Business 14; Concentration 10; Conversation 12; Deduction 10; Drive Land Vehicle 10; Education 14; Evasion 14; First Aid 9; Handgun 10; Human Perception 12; Interrogation 12; Language (English) 12; Language (Japanese) 12; Language (Polish) 12; Language (Russian) 12; Language (Spanish) 12; Language (Streetslang) 10; Language (Swahili) 12; Language (Yurok) 12; Local Expert (Night City) 16; Personal Grooming 12; Perception 14; Persuasion 16; Resist Torture & Drugs 12; Stealth 8; Streetwise 14; Wardrobe & Style 12"
   gear: "[Executive Armor](/cyberpunk/armor/#executive-armor), [Militech Fox Dual Ammo Pistol](/cyberpunk/weapons/handguns/#militech-fox-dual-ammo-pistol) (EQ), 20x Armor-Piercing Ammo (Heavy Pistol), 20x Incendiary Ammo (Heavy Pistol), [Bug Detector](/cyberpunk/gear/#bug-detector), 2x [Disposable Cell Phone](/cyberpunk/gear/#disposable-cell-phone), [Grapple Gun](/cyberpunk/gear/#grapple-gun), [Smart Glasses](/cyberpunk/armor/#smart-glasses) (with Anti-Dazzle and Chyron), Street King Combat Vehicle, Trauma Team (Executive)"
-  cyberware: "[Biomonitor](/cyberpunk/cyberware/fashionware/#biomonitor), [Enhanced Antibodies](/cyberpunk/cyberware/internal/#enhanced-antibodies), [Nasal Filters](/cyberpunk/cyberware/internal/#nasal-filters), [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link) (with [Sandevistan](/cyberpunk/cyberware/neuralware/#sandevistan)), [Toxin Binders](/cyberpunk/cyberware/internal/#toxin-binders), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+  cyberware: "[Biomonitor](/cyberpunk/cyberware/fashionware/#biomonitor), [Enhanced Antibodies](/cyberpunk/cyberware/internal/#enhanced-antibodies), [Nasal Filters](/cyberpunk/cyberware/internal/#nasal-filters), [Neuroport](/cyberpunk/cyberware/neuralware/#neuroport) (with [Sandevistan](/cyberpunk/cyberware/neuralware/#sandevistan)), [Toxin Binders](/cyberpunk/cyberware/internal/#toxin-binders), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
   notes:
     - "The Sandevistan isn’t counted in anything here."
 
@@ -414,7 +421,7 @@
   body: { armor: "Light Armorjack", sp: 11 }
   skills: "Athletics 10; Concentration 8; Conversation 6; Education 6; Evasion 11; First Aid 6; Human Perception 6; Language (Streetslang) 6; Language (English) 8; Local Expert (Japantown) 8; Perception 8; Persuasion 7; Stealth 8; Brawling 10; Autofire 13; Handgun 12; Shoulder Arms 14; Heavy Weapons 12; Tactics 9; Electronics & Security Tech 7; Endurance 10; Resist Torture & Drugs 9"
   gear: "Light Armorjack, Assault Rifle, Heavy Pistol, 40x Basic Ammo (Rifle), 20x Basic Ammo (Heavy Pistol), [Radio Communicator](/cyberpunk/gear/#radio-communicator)"
-  cyberware: "[Neural Link](/cyberpunk/cyberware/neuralware/#neural-link) (with [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs)), [Subdermal Grip](/cyberpunk/cyberware/cyberarms/#subdermal-grip)"
+  cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport), [Subdermal Grip](/cyberpunk/cyberware/cyberarms/#subdermal-grip)"
   notes:
     - "He’s on the turret at the entrance, and Andy is usually standing next to whoever it’s pointed at. If something goes wrong, Andy moves first."
 
@@ -530,7 +537,7 @@
   body: { armor: "Light Armorjack", sp: 11 }
   skills: "Athletics 7; Concentration 8; Conversation 11; Education 13; Evasion 9; First Aid 10; Human Perception 11; Language (Streetslang) 10; Language (English) 12; Local Expert (Downtown) 14; Perception 13; Persuasion 10; Stealth 7; Brawling 8; Shoulder Arms 9; Basic Tech 15; Cybertech 14; Electronics & Security Tech 15; Weaponstech 13; Science 12; Business 12; Library Search 13; Streetwise 11; Trading 9; Resist Torture & Drugs 8"
   gear: "Light Armorjack, Shotgun, 20x Slugs, Agent, [Tech Bag](/cyberpunk/gear/#tech-bag), [Techscanner](/cyberpunk/gear/#techscanner)"
-  cyberware: "[Neural Link](/cyberpunk/cyberware/neuralware/#neural-link) (with [Interface Plugs](/cyberpunk/cyberware/neuralware/#interface-plugs)), [Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) (with [Tool Hand](/cyberpunk/cyberware/cyberarms/#tool-hand)), 2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [MicroOptics](/cyberpunk/cyberware/cyberoptics/#microoptics))"
+  cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport), [Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) (with [Tool Hand](/cyberpunk/cyberware/cyberarms/#tool-hand)), 2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [MicroOptics](/cyberpunk/cyberware/cyberoptics/#microoptics))"
   notes:
     - "He hears everything that’s said at the bar. If the players talk business there, he knows."
 
@@ -563,7 +570,7 @@
   body: { armor: "The Dirk Combat Jacket", sp: 11 }
   skills: "Athletics 12; Concentration 9; Conversation 8; Education 7; Evasion 14; First Aid 6; Human Perception 9; Language (Streetslang) 7; Language (English) 9; Local Expert (Little China) 10; Perception 11; Persuasion 8; Stealth 10; Brawling 13; Melee Weapon 14; Handgun 14; Shoulder Arms 16; Autofire 12; Tactics 11; Interrogation 10; Gamble 10; Streetwise 9; Drive Land Vehicle 12; Endurance 11; Resist Torture & Drugs 11"
   gear: "[The Dirk Combat Jacket](/cyberpunk/armor/#the-dirk-combat-jacket), [Midnight Arms Beast Shotgun](/cyberpunk/weapons/shoulder-arms/#midnight-arms-beast-shotgun), 40x Basic Ammo (Slug), [Pursuit Security Bouncer](/cyberpunk/weapons/melee/#pursuit-security-bouncer), [Radio Communicator](/cyberpunk/gear/#radio-communicator), deck of cards"
-  cyberware: "[Grafted Muscle and Bone Lace](/cyberpunk/cyberware/internal/#grafted-muscle-and-bone-lace), [Neural Link](/cyberpunk/cyberware/neuralware/#neural-link) (with [Kerenzikov](/cyberpunk/cyberware/neuralware/#kerenzikov)), [Reflex Co-Processor](/cyberpunk/cyberware/neuralware/#reflex-co-processor), 2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv))"
+  cyberware: "[Grafted Muscle and Bone Lace](/cyberpunk/cyberware/internal/#grafted-muscle-and-bone-lace), [Neuroport](/cyberpunk/cyberware/neuralware/#neuroport) (with [Kerenzikov](/cyberpunk/cyberware/neuralware/#kerenzikov)), [Reflex Co-Processor](/cyberpunk/cyberware/neuralware/#reflex-co-processor), 2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv))"
   notes:
     - "His BODY is 8 without the Grafted Muscle and Bone Lace. The Beast breaks your arm if you fire it with less than BODY 10."
     - "Everything he wears is for sale at the casino. Ask him about it off duty."
@@ -628,3 +635,356 @@
   notes:
     - "The Techscanner’s +2 is already in the skill bases."
     - "If somebody attacks her in one of The Complex’s workrooms, the two hidden turrets there are on her side."
+
+- name: John Doe
+  level: Lieutenant
+  role: "Tech (Field Specialty 4, Fabrication Specialty 4, Upgrade Specialty 2), Solo (Combat Awareness 2)"
+  hp: 40
+  stats: [8, 6, 7, 8, 4, 4, 6, 7, 5]
+  death: 7
+  attacks:
+    - { name: "Assault Rifle", skill: Shoulder Arms, base: 12, rof: 1, dmg: 5d6 }
+    - { name: "Heavy Pistol", skill: Handgun, base: 12, rof: 2, dmg: 3d6 }
+    - { name: "Unarmed", skill: Brawling, base: 12, rof: 2, dmg: 3d6 }
+  body: { armor: "Light Armorjack", sp: 11 }
+  skills: "Athletics 12; Autofire 12; Basic Tech 14; Brawling 12; Concentration 12; Conversation 9; Cybertech 12; Education 12; Electronics & Security Tech 14; Evasion 12; First Aid 12; Handgun 12; Human Perception 7; Language (English) 12; Language (Streetslang) 10; Local Expert (The Glen) 12; Perception 12; Personal Grooming 8; Persuasion 8; Pick Lock 12; Resist Torture & Drugs 10; Shoulder Arms 12; Stealth 14; Tactics 14; Wardrobe & Style 8; Weaponstech 12"
+  gear: "Light Armorjack, Assault Rifle, 50x Basic Ammo (Rifle), Heavy Pistol, 8x Basic Ammo (Heavy Pistol), Agent, Duct Tape, [Smart Glasses](/cyberpunk/armor/#smart-glasses) (with [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv)), Tech Bag, Techtool, Factory [Peeper](/cyberpunk/drones/catalogue/#peeper)"
+  cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport) (with [Sandevistan](/cyberpunk/cyberware/neuralware/#sandevistan)), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+  notes:
+    - "The Sandevistan’s +3 to Initiative lasts a minute, and then he has to wait an hour."
+    - "He flies the Peeper with his Agent, from up to 25 m/yds away. It has no weapons and no armor, and +4 to its Stealth rolls."
+    - "His armor only covers the body."
+    - "He’s a Quality Overwatch on Rent-A-Crew!, for 500eb a job."
+
+- name: Peaches
+  level: Lieutenant
+  role: "Tech (Field Specialty 4, Upgrade Specialty 4, Fabrication Specialty 2)"
+  hp: 45
+  stats: [6, 6, 6, 8, 6, 8, 6, 6, 5]
+  death: 6
+  attacks:
+    - { name: "Heavy SMG", skill: Handgun, base: 12, rof: 1, dmg: 3d6 }
+    - { name: "Big Knucks", skill: Melee Weapon, base: 11, rof: 2, dmg: 2d6 }
+  body: { armor: "Light Armorjack", sp: 11 }
+  skills: "Athletics 11; Basic Tech 16; Brawling 10; Concentration 12; Conversation 7; Cybertech 14; Demolitions 12; Drive Land Vehicle 8; Education 9; Electronics & Security Tech 17; Endurance 12; Evasion 11; First Aid 14; Handgun 12; Human Perception 7; Land Vehicle Tech 15; Language (English) 10; Language (Streetslang) 8; Local Expert (Night City) 10; Melee Weapon 11; Perception 10; Persuasion 8; Pick Lock 12; Resist Torture & Drugs 11; Stealth 8; Streetwise 8; Trading 8; Wardrobe & Style 8; Weaponstech 16"
+  gear: "Light Armorjack, Heavy SMG, 80x Basic Ammo (Heavy Pistol), 2x [GunMart Door Cracker](/cyberpunk/gear/#gunmart-door-cracker), Agent, Tech Bag"
+  cyberware: "[Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) in bare chrome (with [Tool Hand](/cyberpunk/cyberware/cyberarms/#tool-hand) and [Big Knucks](/cyberpunk/cyberware/cyberarms/#big-knucks)), [Neuroport](/cyberpunk/cyberware/neuralware/#neuroport), [Techhair](/cyberpunk/cyberware/fashionware/#techhair), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+  notes:
+    - "Her armor only covers the body."
+    - "She never leaves an objective on her own. Somebody in the crew has to order her to."
+    - "She’s a Quality Technician on Rent-A-Crew!, for 500eb a job."
+
+- name: Lupita Garza
+  level: Mini-Boss
+  role: "Medtech (Surgery 3, Pharmaceuticals 2, Cryosystem Operation 1)"
+  hp: 45
+  stats: [7, 6, 6, 8, 6, 7, 6, 6, 6]
+  death: 6
+  attacks:
+    - { name: "SMG", skill: Handgun, base: 11, rof: 1, dmg: 2d6 }
+    - { name: "Unarmed", skill: Brawling, base: 8, rof: 2, dmg: 2d6 }
+  head: { armor: "Light Armorjack", sp: 11 }
+  body: { armor: "Armored scrubs, as Light Armorjack", sp: 11 }
+  skills: "Athletics 10; Basic Tech 10; Brawling 8; Concentration 12; Conversation 8; Cybertech 12; Drive Land Vehicle 11; Education 11; Endurance 11; Evasion 12; First Aid 14; Handgun 11; Human Perception 10; Language (English) 11; Language (Spanish) 12; Language (Streetslang) 9; Local Expert (Badlands) 11; Paramedic 17; Perception 12; Persuasion 9; Resist Torture & Drugs 10; Science (Biology) 11; Science (Chemistry) 10; Stealth 9; Streetwise 8; Tactics 9; Wilderness Survival 9"
+  gear: "Light Armorjack, SMG, 60x Basic Ammo (Medium Pistol), [Medscanner](/cyberpunk/gear/#medscanner), [Medtech Bag](/cyberpunk/gear/#medtech-bag), [Airhypo](/cyberpunk/gear/#airhypo), 2x Stim, 2x Speedheal, 2x Smoke Grenade, nitrile gloves, Agent"
+  cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport), [Nasal Filters](/cyberpunk/cyberware/internal/#nasal-filters), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+  notes:
+    - "The Medscanner’s +2 is already in her First Aid and Paramedic."
+    - "She’s a Seasoned Medic on Rent-A-Crew!, for 1,000eb a job."
+
+- name: Kirin
+  level: Lieutenant
+  role: "Rockerboy (Charismatic Impact 5)"
+  hp: 35
+  stats: [5, 6, 7, 6, 8, 6, 6, 4, 7]
+  death: 4
+  attacks:
+    - { name: "Heavy Pistol", skill: Handgun, base: 11, rof: 2, dmg: 3d6 }
+    - { name: "Unarmed", skill: Brawling, base: 9, rof: 2, dmg: 1d6 }
+  body: { armor: "Light Armorjack", sp: 11 }
+  skills: "Athletics 11; Brawling 9; Composition 10; Conceal & Reveal 9; Concentration 8; Conversation 11; Dance 10; Education 8; Evasion 14; First Aid 8; Handgun 11; Human Perception 11; Language (English) 9; Language (Korean) 9; Language (Streetslang) 7; Local Expert (Charter Hill) 9; Melee Weapon 9; Perception 9; Personal Grooming 12; Persuasion 13; Play Instrument (Singing) 12; Resist Torture & Drugs 9; Stealth 12; Streetwise 11; Wardrobe & Style 13"
+  gear: "Light Armorjack under an antique tux, Heavy Pistol, 20x Basic Ammo (Heavy Pistol), Agent, [Pocket Amplifier](/cyberpunk/gear/#pocket-amplifier)"
+  cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport), [AudioVox](/cyberpunk/cyberware/internal/#audiovox), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+  notes:
+    - "When she sings, the AudioVox gives her +2 to Play Instrument, not included in the base."
+    - "Her armor only covers the body."
+    - "She’s a Quality Smuggler on Rent-A-Crew!, for 500eb a job."
+
+- name: 80/20
+  level: Lieutenant
+  role: "Fixer (Operator 5)"
+  hp: 50
+  stats: [6, 6, 6, 5, 7, 7, 5, 8, 3]
+  death: 8
+  attacks:
+    - { name: "Shotgun", skill: Shoulder Arms, base: 11, rof: 1, dmg: 5d6 }
+    - { name: "Meat cleaver, as a Medium Melee Weapon", skill: Melee Weapon, base: 12, rof: 2, dmg: 2d6 }
+    - { name: "Unarmed", skill: Brawling, base: 12, rof: 2, dmg: 3d6 }
+  head: { armor: "Subdermal Armor", sp: 11 }
+  body: { armor: "Subdermal Armor", sp: 11 }
+  skills: "Accounting 10; Athletics 9; Brawling 12; Bribery 10; Business 11; Conceal & Reveal 8; Concentration 9; Conversation 5; Drive Land Vehicle 8; Education 8; Endurance 11; Evasion 10; First Aid 7; Forgery 7; Handgun 9; Human Perception 9; Interrogation 15; Language (English) 10; Language (Streetslang) 8; Local Expert (Night City) 11; Melee Weapon 12; Perception 10; Persuasion 10; Resist Torture & Drugs 11; Shoulder Arms 11; Stealth 8; Streetwise 13; Trading 13"
+  gear: "Shotgun, 12x Basic Slug, meat cleaver, Agent, 2x [Disposable Cell Phone](/cyberpunk/gear/#disposable-cell-phone)"
+  cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport), [Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite) (with [Voice Stress Analyzer](/cyberpunk/cyberware/cyberaudio/#voice-stress-analyzer)), [Subdermal Armor](/cyberpunk/cyberware/external/#subdermal-armor), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+  notes:
+    - "His Human Perception and Interrogation already have the +2 from the Voice Stress Analyzer."
+    - "He’s a Quality Muscle on Rent-A-Crew!, for 500eb a job."
+
+- name: Sunshine
+  level: Lieutenant
+  role: "Netrunner (Interface 6)"
+  hp: 35
+  stats: [8, 7, 6, 6, 8, 5, 5, 4, 4]
+  death: 4
+  attacks:
+    - { name: "Medium Pistol", skill: Handgun, base: 11, rof: 2, dmg: 2d6 }
+    - { name: "Unarmed, with the Cyberarm", skill: Brawling, base: 8, rof: 2, dmg: 2d6 }
+  head: { armor: "Kevlar®", sp: 7 }
+  body: { armor: "Kevlar®", sp: 7 }
+  skills: "Acting 14; Athletics 8; Basic Tech 10; Brawling 8; Bureaucracy 12; Concentration 9; Conversation 9; Cryptography 13; Dance 9; Education 13; Electronics & Security Tech 12; Evasion 11; First Aid 8; Handgun 11; Human Perception 9; Language (English) 12; Language (Streetslang) 10; Library Search 14; Lip Reading 11; Local Expert (Night City) 12; Perception 13; Personal Grooming 13; Persuasion 12; Resist Torture & Drugs 8; Stealth 10; Wardrobe & Style 12"
+  gear: "Kevlar®, Medium Pistol, 24x Basic Ammo (Medium Pistol), Agent"
+  cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport), 2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye), blue like topazes (with [Virtuality](/cyberpunk/cyberware/cyberoptics/#virtuality)), right [Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) (with a [Cyberdeck](/cyberpunk/cyberware/cyberarms/#cyberdeck) of Standard Quality: Sword, Banhammer, Hellbolt, Armor, Shield, Eraser, See Ya and Worm), gold-plated skin, [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+  notes:
+    - "The Cyberdeck has 8 slots, one more than normal, because it’s built into the arm."
+    - "She only wears the Kevlar® on a job. At Anjelika’s she has no armor and no gun."
+    - "She’s a Quality Hacker on Rent-A-Crew!, for 500eb a job."
+
+- name: Murphy
+  level: Mini-Boss
+  role: "Nomad (Moto 7)"
+  hp: 40
+  stats: [7, 8, 6, 6, 7, 6, 5, 6, 5]
+  death: 6
+  attacks:
+    - { name: "Heavy SMG", skill: Handgun, base: 13, rof: 1, dmg: 3d6 }
+    - { name: "Unarmed", skill: Brawling, base: 8, rof: 2, dmg: 2d6 }
+  head: { armor: "Light Armorjack", sp: 11 }
+  body: { armor: "Light Armorjack", sp: 11 }
+  skills: "Air Vehicle Tech 17; Athletics 10; Basic Tech 9; Brawling 8; Conceal & Reveal 11; Concentration 11; Conversation 8; Drive Land Vehicle 17; Education 11; Electronics & Security Tech 9; Endurance 10; Evasion 11; First Aid 8; Handgun 13; Heavy Weapons 13; Human Perception 8; Language (English) 11; Language (Streetslang) 9; Local Expert (Badlands) 11; Perception 13; Persuasion 10; Pilot Air Vehicle 20; Resist Torture & Drugs 9; Stealth 8; Streetwise 11; Tactics 11; Trading 10; Wilderness Survival 10"
+  gear: "Light Armorjack, Heavy SMG, 80x Basic Ammo (Heavy Pistol), [Radio Communicator](/cyberpunk/gear/#radio-communicator) (with [Scrambler/Descrambler](/cyberpunk/gear/#scrambler-descrambler)), [Parachute](/cyberpunk/gear/#parachute), Agent, [AV-4 Multipurpose Aerodyne](/cyberpunk/vehicles/air/#av-4-multipurpose-aerodyne)"
+  cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport), 2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [Anti-Dazzle](/cyberpunk/cyberware/cyberoptics/#anti-dazzle)), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+  notes:
+    - "The skill bases already count his Moto."
+    - "The AV-4 has 100 SDP, 6 seats and MOVE 40. It needs Nomad Rank 7, which is what he has."
+    - "He plugs into it with the Neuroport’s Personal Link and flies with no hands."
+    - "He’s a Seasoned Driver on Rent-A-Crew!, for 1,000eb a job."
+
+- name: Candlemaker
+  level: Lieutenant
+  role: "Lawman (Backup 4)"
+  hp: 40
+  stats: [8, 6, 6, 5, 7, 5, 5, 6, 5]
+  death: 6
+  attacks:
+    - { name: "Very Heavy Pistol", skill: Handgun, base: 12, rof: 1, dmg: 4d6 }
+    - { name: "Unarmed", skill: Brawling, base: 11, rof: 2, dmg: 2d6 }
+  body: { armor: "Trenchcoat, as Light Armorjack", sp: 11 }
+  skills: "Accounting 13; Athletics 9; Brawling 11; Bureaucracy 13; Concentration 8; Conversation 9; Criminology 14; Deduction 14; Drive Land Vehicle 9; Education 12; Evasion 11; First Aid 7; Gamble 11; Handgun 12; Human Perception 11; Interrogation 12; Language (English) 12; Language (Streetslang) 10; Library Search 13; Local Expert (Night City) 13; Perception 14; Persuasion 11; Photography & Film 8; Resist Torture & Drugs 10; Stealth 11; Streetwise 11; Tracking 12"
+  gear: "Light Armorjack trenchcoat, Very Heavy Pistol, 24x Basic Ammo (Very Heavy Pistol), [Video Camera](/cyberpunk/gear/#video-camera), [Binoculars](/cyberpunk/gear/#binoculars), 2x [Homing Tracer](/cyberpunk/gear/#homing-tracer), Agent, pocket backgammon set"
+  cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport), [Toxin Binders](/cyberpunk/cyberware/internal/#toxin-binders), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+  notes:
+    - "The Toxin Binders’ +2 is already in his Resist Torture & Drugs."
+    - "His armor only covers the body."
+    - "He’s a Quality Intel on Rent-A-Crew!, for 500eb a job."
+
+- name: Finster
+  level: Mook
+  role: "Exec (Teamwork 2)"
+  hp: 30
+  stats: [7, 4, 4, 4, 4, 4, 5, 4, 6]
+  death: 4
+  attacks:
+    - { name: "Medium Pistol (PQ)", skill: Handgun, base: 6, rof: 2, dmg: 2d6 }
+    - { name: "Unarmed", skill: Brawling, base: 6, rof: 2, dmg: 1d6 }
+  skills: "Accounting 12; Athletics 6; Brawling 6; Bureaucracy 12; Business 12; Concentration 6; Conversation 10; Education 12; Evasion 6; First Aid 6; Handgun 6; Human Perception 9; Language (English) 11; Language (Streetslang) 9; Library Search 11; Local Expert (Corpo Plaza) 12; Perception 10; Personal Grooming 7; Persuasion 7; Stealth 6; Wardrobe & Style 7"
+  gear: "Medium Pistol (PQ), 12x Basic Ammo (Medium Pistol), Agent, his good suit, a cardboard box with everything that was on his desk"
+  cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+  notes:
+    - "His corp fired him, so he has no team to call."
+    - "He’s a Green Intel on Rent-A-Crew!, for 100eb a job. He’s more useful as a client: he’ll spend his savings on fixing what happened."
+
+- name: Red Ribbon
+  level: Mini-Boss
+  role: "Media (Credibility 6)"
+  hp: 35
+  stats: [8, 5, 6, 6, 8, 6, 5, 4, 6]
+  death: 4
+  attacks:
+    - { name: "Medium Pistol", skill: Handgun, base: 9, rof: 2, dmg: 2d6 }
+    - { name: "Unarmed", skill: Brawling, base: 8, rof: 2, dmg: 1d6 }
+  body: { armor: "Light Armorjack", sp: 11 }
+  skills: "Acting 14; Athletics 9; Brawling 8; Bribery 11; Composition 15; Conceal & Reveal 13; Concentration 8; Conversation 11; Cryptography 11; Deduction 13; Education 13; Electronics & Security Tech 8; Evasion 11; First Aid 8; Handgun 9; Human Perception 11; Language (Cantonese) 12; Language (English) 12; Language (Streetslang) 10; Library Search 14; Lip Reading 12; Local Expert (Night City) 14; Perception 14; Persuasion 13; Photography & Film 11; Pick Lock 9; Resist Torture & Drugs 9; Stealth 12; Streetwise 13; Wardrobe & Style 11"
+  gear: "Light Armorjack, Medium Pistol, 12x Basic Ammo (Medium Pistol), Agent, 2x [Disposable Cell Phone](/cyberpunk/gear/#disposable-cell-phone), 2x [Audio Bug](/cyberpunk/gear/#audio-bug), press pass from Night City Today"
+  cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport), [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [MicroVideo](/cyberpunk/cyberware/cyberoptics/#microvideo)), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+  notes:
+    - "Her armor only covers the body, and she leaves it at home when she’s reviewing food."
+    - "She’s a Seasoned Intel on Rent-A-Crew!, for 1,000eb a job."
+
+- name: Xiaolajiao
+  level: Mini-Boss
+  role: "Nomad (Moto 1), Courier (Runner 5: Parkour 5, Home Turf 3, Infiltrator 2)"
+  hp: 40
+  stats: [6, 6, 8, 5, 6, 6, 8, 5, 6]
+  death: 5
+  attacks:
+    - { name: "Baseball bat, as a Medium Melee Weapon", skill: Melee Weapon, base: 14, rof: 2, dmg: 2d6 }
+    - { name: "Medium Pistol", skill: Handgun, base: 9, rof: 2, dmg: 2d6 }
+    - { name: "Unarmed", skill: Brawling, base: 11, rof: 2, dmg: 2d6 }
+  body: { armor: "Kevlar®", sp: 7 }
+  skills: "Athletics 14; Basic Tech 8; Brawling 11; Conceal & Reveal 12; Concentration 9; Conversation 8; Education 8; Endurance 12; Evasion 14; First Aid 7; Handgun 9; Human Perception 9; Language (Mandarin) 10; Language (Streetslang) 10; Local Expert (Night City) 15; Melee Weapon 14; Perception 12; Persuasion 8; Pilot Sea Vehicle 9; Resist Torture & Drugs 8; Stealth 14; Streetwise 11; Trading 8"
+  gear: "Kevlar®, baseball bat, Medium Pistol, 12x Basic Ammo (Medium Pistol), Agent, [Carryall](/cyberpunk/gear/#carryall), [Bicycle](/cyberpunk/vehicles/land/#bicycle) (with a Folding Frame)"
+  cyberware: "[Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+  notes:
+    - "Running, jumping, climbing and riding the bicycle, she has Athletics 19 thanks to Parkour. She climbs and jumps with no movement penalty, and her MOVE already has the +1."
+    - "Home Turf’s +3 is in her Local Expert. In places she knows, Infiltrator gives her 2 more in Conceal & Reveal, Stealth and Streetwise."
+    - "She has no Neuroport, so nobody can Quickhack her."
+    - "Her armor only covers the body."
+    - "She’s a Seasoned Smuggler on Rent-A-Crew!, for 1,000eb a job."
+
+- name: Aunt Kevin
+  level: Lieutenant
+  role: "Fixer (Operator 7)"
+  hp: 35
+  stats: [7, 4, 4, 5, 8, 6, 4, 3, 8]
+  death: 3
+  attacks:
+    - { name: "Shotgun, under the bar", skill: Shoulder Arms, base: 8, rof: 1, dmg: 5d6 }
+    - { name: "Unarmed", skill: Brawling, base: 6, rof: 2, dmg: 1d6 }
+  skills: "Acting 12; Athletics 6; Brawling 6; Bribery 14; Business 11; Conceal & Reveal 10; Concentration 8; Conversation 14; Education 10; Evasion 6; First Aid 7; Forgery 7; Human Perception 15; Language (English) 11; Language (Spanish) 10; Language (Streetslang) 9; Local Expert (Night City) 14; Perception 12; Personal Grooming 15; Persuasion 14; Resist Torture & Drugs 9; Shoulder Arms 8; Stealth 6; Streetwise 14; Trading 14; Wardrobe & Style 14"
+  gear: "Shotgun, 8x Basic Slug, Agent, [Disposable Cell Phone](/cyberpunk/gear/#disposable-cell-phone)"
+  cyberware: "[Techhair](/cyberpunk/cyberware/fashionware/#techhair), [Chemskin](/cyberpunk/cyberware/fashionware/#chemskin), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+  notes:
+    - "The +2 for having Techhair and Chemskin is already in their Personal Grooming."
+    - "They’re a Seasoned Intel on Rent-A-Crew!, for 1,000eb a job."
+
+- name: Bobby Tables
+  level: Hardened Mook
+  role: "Netrunner (Interface 5)"
+  hp: 30
+  stats: [8, 6, 5, 7, 5, 4, 6, 4, 4]
+  death: 4
+  attacks:
+    - { name: "Heavy Pistol", skill: Handgun, base: 10, rof: 2, dmg: 3d6 }
+    - { name: "Unarmed", skill: Brawling, base: 7, rof: 2, dmg: 1d6 }
+  head: { armor: "Kevlar®", sp: 7 }
+  body: { armor: "Kevlar®", sp: 7 }
+  skills: "Athletics 7; Basic Tech 11; Brawling 7; Bureaucracy 10; Concentration 8; Conversation 6; Cryptography 14; Cybertech 9; Education 14; Electronics & Security Tech 13; Evasion 10; First Aid 9; Forgery 9; Gamble 12; Handgun 10; Human Perception 6; Language (English) 12; Language (Streetslang) 10; Library Search 13; Local Expert (Night City) 11; Perception 12; Persuasion 7; Stealth 9; Streetwise 7"
+  gear: "Kevlar®, Heavy Pistol, 16x Basic Ammo (Heavy Pistol), Agent, Cyberdeck (Sword, Hellbolt, Vrizzbolt, Armor, Eraser, See Ya and Worm)"
+  cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport) (with [Neuroport Cyberdeck Port](/cyberpunk/cyberware/neuralware/#neuroport-cyberdeck-port)), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+  notes:
+    - "His Cyberdeck goes in the port in his neck, so it can’t have Hardware."
+    - "He’s a Green Hacker on Rent-A-Crew!, for 100eb a job. He charges that little because he’s bored, and he only does jobs against corps."
+
+- name: Velvet Lux
+  level: Mini-Boss
+  role: "Rockerboy (Charismatic Impact 7)"
+  hp: 40
+  stats: [6, 5, 8, 5, 8, 7, 6, 4, 7]
+  death: 4
+  attacks:
+    - { name: "Medium Pistol", skill: Handgun, base: 8, rof: 2, dmg: 2d6 }
+    - { name: "Stiletto, as a Light Melee Weapon", skill: Melee Weapon, base: 12, rof: 2, dmg: 1d6 }
+    - { name: "Unarmed", skill: Brawling, base: 10, rof: 2, dmg: 1d6 }
+  body: { armor: "Light Armorjack", sp: 11 }
+  skills: "Acting 16; Athletics 13; Brawling 10; Composition 10; Conceal & Reveal 10; Concentration 10; Contortionist 12; Conversation 11; Dance 16; Education 10; Endurance 11; Evasion 14; First Aid 7; Handgun 8; Human Perception 12; Language (English) 10; Language (Streetslang) 8; Local Expert (Night City) 9; Melee Weapon 12; Perception 11; Personal Grooming 16; Persuasion 13; Play Instrument (Singing) 11; Resist Torture & Drugs 12; Stealth 13; Streetwise 11; Wardrobe & Style 14"
+  gear: "Light Armorjack cut like stagewear, Medium Pistol, 12x Basic Ammo (Medium Pistol), stiletto, Agent"
+  cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport), [AudioVox](/cyberpunk/cyberware/internal/#audiovox), [Techhair](/cyberpunk/cyberware/fashionware/#techhair), [Chemskin](/cyberpunk/cyberware/fashionware/#chemskin), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+  notes:
+    - "The AudioVox’s +2 is already in her Acting. When she sings it also gives her +2 to Play Instrument, not included in the base."
+    - "The +2 for having Techhair and Chemskin is already in her Personal Grooming."
+    - "Her armor only covers the body."
+    - "She’s a Green Smuggler on Rent-A-Crew!, for 100eb a job. She says she’s an impersonator, and she does it for fun."
+
+- name: Freya
+  level: Lieutenant
+  role: "Exec (Teamwork 5)"
+  hp: 40
+  stats: [8, 4, 5, 7, 5, 8, 5, 4, 5]
+  death: 4
+  attacks:
+    - { name: "Medium Pistol", skill: Handgun, base: 8, rof: 2, dmg: 2d6 }
+    - { name: "Unarmed", skill: Brawling, base: 7, rof: 2, dmg: 1d6 }
+  body: { armor: "Kevlar®", sp: 7 }
+  skills: "Athletics 7; Basic Tech 11; Brawling 7; Bureaucracy 11; Business 11; Composition 12; Conceal & Reveal 12; Concentration 14; Conversation 7; Deduction 13; Education 13; Electronics & Security Tech 13; Endurance 11; Evasion 9; First Aid 9; Handgun 8; Human Perception 11; Language (English) 12; Language (Sign Language) 13; Language (Streetslang) 10; Library Search 12; Lip Reading 13; Local Expert (Night City) 11; Perception 14; Persuasion 7; Photography & Film 14; Resist Torture & Drugs 13; Stealth 10"
+  gear: "Kevlar®, Medium Pistol, 12x Basic Ammo (Medium Pistol), Agent, Computer, [Braindance Viewer](/cyberpunk/gear/#braindance-viewer), 2x [Memory Chips](/cyberpunk/gear/#memory-chips)"
+  cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+  notes:
+    - "She hasn’t spoken in six years. She signs or types, and that’s how she uses Persuasion and Conversation."
+    - "She has no team anymore. The last one she had worked for the people who tried to kill her."
+    - "Her armor only covers the body."
+    - "She’s a Quality Intel on Rent-A-Crew!, for 500eb a job."
+
+- name: Keloid
+  level: Lieutenant
+  role: "Medtech (Surgery 3, Pharmaceuticals 1)"
+  hp: 40
+  stats: [6, 6, 6, 7, 5, 5, 5, 7, 4]
+  death: 7
+  attacks:
+    - { name: "Assault Rifle", skill: Shoulder Arms, base: 11, rof: 1, dmg: 5d6 }
+    - { name: "Unarmed", skill: Brawling, base: 10, rof: 2, dmg: 3d6 }
+  head: { armor: "Kevlar®", sp: 7 }
+  body: { armor: "Kevlar®", sp: 7 }
+  skills: "Athletics 10; Basic Tech 10; Brawling 10; Concentration 9; Conversation 6; Cybertech 9; Education 9; Endurance 10; Evasion 10; First Aid 13; Human Perception 7; Language (English) 10; Language (Streetslang) 8; Local Expert (Watson) 10; Paint, Draw & Sculpt 13; Paramedic 14; Perception 10; Persuasion 7; Resist Torture & Drugs 9; Science (Biology) 9; Shoulder Arms 11; Stealth 8; Streetwise 9; Tactics 10; Trading 8"
+  gear: "Kevlar®, Assault Rifle, 50x Basic Ammo (Rifle), [Medtech Bag](/cyberpunk/gear/#medtech-bag), 2x [Hemostatic Bandage](/cyberpunk/gear/#hemostatic-bandage), 2x [Hemostatic Tourniquet/Splint](/cyberpunk/gear/#hemostatic-tourniquet-splint), 1x Speedheal, tattoo machine, Agent"
+  cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+  notes:
+    - "His Cybertech is low because he isn’t as current on installing cyberware as he’d like to be."
+    - "He’s a Quality Medic on Rent-A-Crew!, for 500eb a job."
+
+- name: Maxime Raunche
+  level: Mini-Boss
+  role: "Lawman (Backup 6)"
+  hp: 50
+  stats: [5, 7, 7, 4, 8, 7, 6, 8, 6]
+  death: 8
+  attacks:
+    - { name: "Assault Rifle", skill: Shoulder Arms, base: 13, rof: 1, dmg: 5d6 }
+    - { name: "Kick with the heels, as a Light Melee Weapon", skill: Melee Weapon, base: 13, rof: 2, dmg: 1d6 }
+    - { name: "Unarmed", skill: Brawling, base: 13, rof: 2, dmg: 3d6 }
+  body: { armor: "Light Armorjack", sp: 11 }
+  skills: "Acting 12; Athletics 12; Brawling 13; Concentration 10; Conversation 10; Dance 12; Education 7; Endurance 11; Evasion 13; First Aid 6; Handgun 10; Human Perception 11; Interrogation 11; Language (English) 9; Language (Streetslang) 7; Local Expert (Night City) 10; Melee Weapon 13; Perception 10; Personal Grooming 15; Persuasion 14; Resist Torture & Drugs 11; Shoulder Arms 13; Stealth 9; Streetwise 13; Tactics 9; Wardrobe & Style 14"
+  gear: "Light Armorjack, Assault Rifle, 50x Basic Ammo (Rifle), Agent"
+  cyberware: "2x [Hello Cutie Runway Strut](/cyberpunk/cyberware/cyberlegs/#hello-cutie-runway-strut) with 8-inch heels, covered in sparkles, [Neuroport](/cyberpunk/cyberware/neuralware/#neuroport), [Techhair](/cyberpunk/cyberware/fashionware/#techhair), [Chemskin](/cyberpunk/cyberware/fashionware/#chemskin)"
+  notes:
+    - "Her Backup is the Street Queens."
+    - "When the heels click, she has +2 to Wardrobe & Style and -4 to Stealth, not included in the bases. The +2 for having Techhair and Chemskin is already in her Personal Grooming."
+    - "Her armor only covers the body."
+    - "She’s a Seasoned Muscle on Rent-A-Crew!, for 1,000eb a job."
+
+- name: Edelweiss Lee
+  level: Lieutenant
+  role: "Media (Credibility 3)"
+  hp: 35
+  stats: [6, 5, 6, 6, 7, 6, 6, 4, 6]
+  death: 4
+  attacks:
+    - { name: "Medium Pistol", skill: Handgun, base: 7, rof: 2, dmg: 2d6 }
+    - { name: "Unarmed", skill: Brawling, base: 8, rof: 2, dmg: 1d6 }
+  body: { armor: "Kevlar®", sp: 7 }
+  skills: "Acting 14; Athletics 10; Brawling 8; Composition 10; Concentration 9; Conversation 10; Deduction 9; Education 9; Electronics & Security Tech 9; Evasion 11; First Aid 8; Handgun 7; Human Perception 10; Language (English) 10; Language (Streetslang) 8; Library Search 9; Local Expert (Night City) 12; Perception 12; Personal Grooming 11; Persuasion 11; Photography & Film 11; Stealth 11; Streetwise 11; Wardrobe & Style 11"
+  gear: "Kevlar®, Medium Pistol, 12x Basic Ammo (Medium Pistol), [Binoculars](/cyberpunk/gear/#binoculars), 3x [Memory Chips](/cyberpunk/gear/#memory-chips), Agent"
+  cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport) (with [Braindance Recorder](/cyberpunk/cyberware/neuralware/#braindance-recorder)), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+  notes:
+    - "Everything she lives through on a job ends up recorded, the crew’s part too."
+    - "Her armor only covers the body."
+    - "She’s a Green Overwatch on Rent-A-Crew!, for 100eb a job."
+
+- name: Merlin
+  level: Mini-Boss
+  role: "Solo (Combat Awareness 6)"
+  hp: 40
+  stats: [7, 8, 8, 5, 7, 6, 6, 5, 3]
+  death: 5
+  attacks:
+    - { name: "Dartgun with Poison Arrows", skill: Handgun, base: 15, rof: 1, dmg: "2d6 straight to HP, DV13 resists" }
+    - { name: "Very Heavy Pistol", skill: Handgun, base: 15, rof: 1, dmg: 4d6 }
+    - { name: "Unarmed", skill: Brawling, base: 12, rof: 2, dmg: 2d6 }
+  body: { armor: "Madras check shirt, as Kevlar®", sp: 7 }
+  skills: "Acting 13; Athletics 13; Basic Tech 7; Brawling 12; Conceal & Reveal 12; Concentration 11; Conversation 6; Education 10; Electronics & Security Tech 8; Endurance 9; Evasion 14; First Aid 7; Handgun 15; Human Perception 7; Language (English) 11; Language (Streetslang) 9; Local Expert (Night City) 11; Perception 14; Persuasion 10; Pick Lock 10; Resist Torture & Drugs 11; Stealth 15; Streetwise 10; Tactics 11; Tracking 10"
+  gear: "Kevlar® shirt, [Dartgun](/cyberpunk/weapons/handguns/#dartgun), 8x Arrow (Poison), Very Heavy Pistol, 16x Basic Ammo (Very Heavy Pistol), [Smart Glasses](/cyberpunk/armor/#smart-glasses) (with [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv)), [Lock Picking Set](/cyberpunk/gear/#lock-picking-set), janitor’s uniform and cart, calling cards, Agent"
+  cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport) (with [Kerenzikov](/cyberpunk/cyberware/neuralware/#kerenzikov)), [Contraceptive Implant](/cyberpunk/cyberware/internal/#contraceptive-implant)"
+  notes:
+    - "The Kerenzikov gives him +2 to Initiative, always."
+    - "The Dartgun can’t be concealed on him. It goes in on the janitor’s cart."
+    - "His armor only covers the body."
+    - "He’s a Seasoned Shinobi on Rent-A-Crew!, for 1,000eb a job."

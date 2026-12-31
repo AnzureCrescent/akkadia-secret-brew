@@ -4,6 +4,42 @@
 #   system: dnd or cyberpunk
 #   link:   the page it points to, starting with /
 
+- date: 2026-12-31
+  system: cyberpunk
+  title: One place for every sheet
+  link: /cyberpunk/statblocks/
+  note: "Every Cyberpunk statblock is in one searchable table now, with 20 everyday people and their versions: Bartender, Bouncer, Taxi Driver… Tick Named people to bring in everybody with a name."
+
+- date: 2026-12-31
+  system: cyberpunk
+  title: Logged off
+  link: /cyberpunk/night-city/
+  note: "What the Elflines Online players don't tell anybody. Open Lapin, Kirk, Dallas or John Doe on the map."
+
+- date: 2026-12-31
+  system: cyberpunk
+  title: What's in the pocket
+  link: /cyberpunk/encounters/#subdermal-pocket
+  note: "20 things to find in a dead person's Subdermal Pocket, on the Encounters page. It has its own button."
+
+- date: 2026-12-31
+  system: cyberpunk
+  title: Encounters
+  link: /cyberpunk/encounters/
+  note: "Roll for who's on the train. There are 20 people on the subway to start with, and more places can go in later."
+
+- date: 2026-12-31
+  system: cyberpunk
+  title: What the bars don't say
+  link: /cyberpunk/night-city/
+  note: "Twenty bars went up on the players' map. Yewtree, Redline and Alan Lam have a secret on this one."
+
+- date: 2026-12-31
+  system: cyberpunk
+  title: Nineteen freelancers
+  link: /cyberpunk/night-city/
+  note: "Sheets for the new regulars on Rent-A-Crew!, from John Doe to Merlin, with what the players don't know about them. Jack Sawyer's page has her dad's story now."
+
 - date: 2026-12-28
   system: cyberpunk
   title: Da Boss, Mateo Isaac and Stephanie Myers

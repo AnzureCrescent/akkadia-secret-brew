@@ -1,0 +1,100 @@
+---
+/** The encounter roller of /cyberpunk/encounters/: a button per place, and every list below as rows that open. */
+import { getEncounters, slug } from '~/lib/encounters';
+import { withBase } from '~/lib/url';
+
+const lists = await getEncounters();
+const places = lists.filter((l) => l.place);
+const PLAYERS = 'https://anzurecrescent.github.io/akkadia-brew';
+const html = (s: string) =>
+	s
+		.replace(/&/g, '&amp;')
+		.replace(/</g, '&lt;')
+		.replace(/\[(.+?)\]\((\/[^)]+)\)/g, `<a href="${PLAYERS}$2">$1</a>`);
+// A list with one entry that only rolls on another has nothing to read.
+const bare = (l: (typeof lists)[number]) => l.entries.length === 1 && !l.entries[0].text;
+---
+
+<div class="ab-enc" data-enc>
+	<div class="ab-enc__bar">
+		{places.map((l) => <button type="button" data-roll-place={slug(l.name)}>{l.name}</button>)}
+		<button type="button" class="ab-enc__more" data-more hidden>One more</button>
+	</div>
+	<div class="ab-enc__out" data-out aria-live="polite"></div>
+
+	{lists.map((l) => (
+		<section hidden={bare(l)}>
+			<h2 id={slug(l.name)}>{l.name} <small>1d{l.entries.length}</small></h2>
+			{l.intro && <p set:html={html(l.intro)} />}
+			<div class="ab-enc__list" data-list={slug(l.name)}>
+				{l.entries.map((e, i) => (
+					<details class="ab-sb" data-to={e.roll && slug(e.roll)}>
+						<summary><span class="ab-enc__n">{i + 1}</span><span class="ab-sbrow__name" data-name>{e.name}</span></summary>
+						<div class="ab-sb__body" data-body>
+							{e.text?.split(/\n\s*\n/).map((p) => <p set:html={html(p)} />)}
+							{e.roll && <p data-next>Roll on <a href={`#${slug(e.roll)}`}>{e.roll}</a>.</p>}
+							{e.map && <p><a href={withBase(`cyberpunk/night-city/#${slug(e.map)}`)}>{e.map} on the map</a></p>}
+							{e.sheet && <p><a href={withBase(`cyberpunk/statblocks/#${slug(e.sheet)}`)}>{e.sheet}’s sheet</a></p>}
+						</div>
+					</details>
+				))}
+			</div>
+		</section>
+	))}
+</div>
+
+<script>
+	for (const root of document.querySelectorAll<HTMLElement>('[data-enc]')) {
+		const out = root.querySelector<HTMLElement>('[data-out]')!;
+		const more = root.querySelector<HTMLElement>('[data-more]')!;
+		const shown = new Set<Element>();
+		let place = '';
+
+		/** Every row a roll can still end on, so "One more" knows when there's nobody left. */
+		const left = (list: string): boolean => rows(list).some((r) => open(r));
+		const rows = (list: string) => [...root.querySelectorAll<HTMLElement>(`[data-list="${list}"] > details`)];
+		const open = (r: HTMLElement) => (r.dataset.to ? left(r.dataset.to) : !shown.has(r));
+
+		/** Rolls on a list, and on the next one if the result says so. What's already out doesn't come up again. */
+		const roll = (list: string) => {
+			const pool = rows(list).filter(open);
+			const row = pool[Math.floor(Math.random() * pool.length)];
+			if (!row) return;
+			if (!row.dataset.to) shown.add(row);
+			const body = row.querySelector('[data-body]')!.cloneNode(true) as HTMLElement;
+			body.querySelector('[data-next]')?.remove();
+			// An entry that only sends you to another list isn't shown: its result is.
+			if (body.childElementCount) {
+				const card = document.createElement('article');
+				card.className = 'ab-enc__card';
+				const head = document.createElement('p');
+				head.className = 'ab-enc__title';
+				const n = document.createElement('b');
+				n.textContent = row.querySelector('.ab-enc__n')!.textContent;
+				head.append(n, row.querySelector('[data-name]')!.textContent!);
+				card.append(head, ...body.childNodes);
+				out.append(card);
+			}
+			if (row.dataset.to) roll(row.dataset.to);
+		};
+		const after = () => (more.hidden = !left(place));
+
+		for (const button of root.querySelectorAll<HTMLElement>('[data-roll-place]'))
+			button.addEventListener('click', () => {
+				const last = [...shown];
+				place = button.dataset.rollPlace!;
+				shown.clear();
+				// Not the same result twice in a row, unless there's nothing else.
+				last.forEach((r) => shown.add(r));
+				if (!left(place)) shown.clear();
+				out.replaceChildren();
+				roll(place);
+				last.forEach((r) => shown.delete(r));
+				after();
+			});
+		more.addEventListener('click', () => {
+			roll(place);
+			after();
+		});
+	}
+</script>

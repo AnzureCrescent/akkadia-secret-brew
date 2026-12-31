@@ -92,6 +92,23 @@ const npcRace = z.strictObject({
 	actions: z.array(z.strictObject({ name: text, text })).default([]),
 });
 
+/** What every Cyberpunk sheet has (npcs.yaml and everyday-people.yaml). */
+const attack = { name: text, skill: text, rof: z.number().int(), dmg: text };
+const armor = z.strictObject({ armor: text, sp: z.number().int() }).optional();
+const npc = {
+	name: text,
+	level: text,
+	role: text.optional(),
+	hp: z.number().int().positive(),
+	stats: z.array(z.union([z.number().int(), text])).length(9),
+	head: armor,
+	body: armor,
+	skills: text,
+	gear: text.optional(),
+	cyberware: text.optional(),
+	notes: z.array(text).optional(),
+};
+
 export const collections = {
 	npcRaces: defineCollection({
 		loader: file('./src/content/dnd/npc-races.yaml', {
@@ -103,29 +120,35 @@ export const collections = {
 		loader: glob({ pattern: '*.yaml', base: './src/content/dnd/statblocks' }),
 		schema: z.strictObject({ source: text, srd: z.boolean().default(false), statblocks: z.array(statblock) }),
 	}),
-	/** src/content/cyberpunk/npcs.yaml (see its header): the sheets NpcSheet.astro shows. */
+	/** src/content/cyberpunk/npcs.yaml (see its header): the people of /cyberpunk/statblocks/. */
 	cpNpcs: defineCollection({
 		loader: file('./src/content/cyberpunk/npcs.yaml', {
 			parser: (raw) => (parse(raw) ?? []).map((npc: Record<string, unknown>) => ({ ...npc, id: String(npc.name) })),
 		}),
 		schema: z.strictObject({
+			...npc,
 			id: text,
-			name: text,
-			level: text,
-			role: text.optional(),
-			hp: z.number().int().positive(),
-			stats: z.array(z.union([z.number().int(), text])).length(9),
 			death: z.number().int().positive(),
-			attacks: z.array(z.strictObject({ name: text, skill: text, base: z.number().int(), rof: z.number().int(), dmg: text })).default([]),
-			head: z.strictObject({ armor: text, sp: z.number().int() }).optional(),
-			body: z.strictObject({ armor: text, sp: z.number().int() }).optional(),
-			skills: text,
-			gear: text.optional(),
-			cyberware: text.optional(),
-			notes: z.array(text).optional(),
+			attacks: z.array(z.strictObject({ ...attack, base: z.number().int() })).default([]),
+			named: z.boolean().default(true),
+			where: text.optional(),
 		}),
 	}),
-	/** src/content/cyberpunk/npc-drones.yaml (see its header): the sheets DroneSheet.astro shows. */
+	/** src/content/cyberpunk/everyday-people.yaml (see its header). cp-statblocks.ts puts the versions together. */
+	cpEveryday: defineCollection({
+		loader: file('./src/content/cyberpunk/everyday-people.yaml', {
+			parser: (raw) => (parse(raw) ?? []).map((person: Record<string, unknown>) => ({ ...person, id: String(person.name) })),
+		}),
+		schema: z.strictObject({
+			...npc,
+			id: text,
+			about: text.optional(),
+			combat: z.number().int(),
+			attacks: z.array(z.strictObject(attack)).min(1),
+			versions: z.array(z.strictObject({ ...npc, combat: z.number().int(), attacks: z.array(z.strictObject(attack)).min(1), without: text }).partial().required({ name: true })).default([]),
+		}),
+	}),
+	/** src/content/cyberpunk/npc-drones.yaml (see its header): the drones of /cyberpunk/statblocks/. */
 	cpNpcDrones: defineCollection({
 		loader: file('./src/content/cyberpunk/npc-drones.yaml', {
 			parser: (raw) => (parse(raw) ?? []).map((drone: Record<string, unknown>) => ({ ...drone, id: String(drone.name) })),
@@ -133,11 +156,23 @@ export const collections = {
 		schema: z.strictObject({
 			id: text,
 			name: text,
+			named: z.boolean().default(false),
+			where: text.optional(),
 			worth: z.number().int().positive().optional(),
 			note: text.optional(),
 			rows: z.array(z.record(z.string(), z.union([z.number(), text]))).min(1),
 			upgrades: z.array(z.strictObject({ name: text, text })).min(1),
 			weapons: z.array(z.strictObject({ name: text, skill: text, damage: text, rof: z.number().int(), ammo: z.union([z.number(), text]), quality: text })).min(1),
+		}),
+	}),
+	/** src/content/cyberpunk/encounters/ (see the header of subway.yaml): one YAML file per list. */
+	cpEncounters: defineCollection({
+		loader: glob({ pattern: '*.yaml', base: './src/content/cyberpunk/encounters' }),
+		schema: z.strictObject({
+			name: text,
+			place: z.boolean().default(false),
+			intro: text.optional(),
+			entries: z.array(z.strictObject({ name: text, text: text.optional(), roll: text.optional(), map: text.optional(), sheet: text.optional() })).min(1),
 		}),
 	}),
 	citySecrets: defineCollection({ loader: cityList('secrets'), schema: z.object({ about: text, secret: text }) }),

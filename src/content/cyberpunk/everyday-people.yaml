@@ -1,0 +1,540 @@
+# Everyday people for /cyberpunk/statblocks/, from the Everyday People DLC: anybody the players can run into.
+# The fields are the same as in npcs.yaml, plus:
+#   about:    a line over the sheet (optional)
+#   combat:   the Combat Number, which is the base of every attack (so an attack has no base: here)
+#   versions: the other kinds of this person, each with a button. A version only says what changes:
+#     name:    each name can be used once
+#     role, hp, stats, combat, attacks, head, body, gear, cyberware: used instead of the person's
+#     skills:  the ones that are new or have another number, "Evasion 8; Interrogation 8"
+#     without: the skills it loses, "Forgery; Wardrobe & Style"
+# The Death Save is the BODY. Put a text in "quotes" if it has a comma or a colon.
+
+- name: Bartender
+  about: "Remembers what you drink, who you came with and what you said about them."
+  level: Mook
+  hp: 30
+  stats: [3, 4, 3, 4, 3, 4, 5, 3, 4]
+  combat: 6
+  attacks:
+    - { name: "Medium Pistol (Poor)", skill: Handgun, rof: 2, dmg: 2d6 }
+    - { name: "Light Melee Weapon (Poor)", skill: Melee Weapon, rof: 2, dmg: 1d6 }
+  body: { armor: Leathers, sp: 4 }
+  skills: "Acting 8; Athletics 8; Basic Tech 10; Business 8; Concentration 7; Conversation 12; Evasion 6; Human Perception 12; Lip Reading 6; Local Expert 10; Perception 10; Personal Grooming 8; Persuasion 8; Resist Torture & Drugs 10; Streetwise 10; Wardrobe & Style 8"
+  gear: "Agent, Bartending Tools, Techtool, 50eb"
+  cyberware: "Cyberaudio with Level Damper"
+  versions:
+    - name: Dive Bar Bartender
+      combat: 8
+      attacks:
+        - { name: "Shotgun (Poor)", skill: Shoulder Arms, rof: 1, dmg: 5d6 }
+        - { name: "Light Melee Weapon (Poor)", skill: Melee Weapon, rof: 2, dmg: 1d6 }
+      skills: "Evasion 8; Interrogation 8"
+      without: "Wardrobe & Style"
+    - name: VIP Room Bartender
+      body: { armor: Kevlar, sp: 7 }
+      skills: "Athletics 6; First Aid 8; Local Expert 6; Personal Grooming 10; Wardrobe & Style 10"
+
+- name: Bouncer
+  about: "Decides who gets in. It’s the most power anyone gives them all week."
+  level: Mook
+  role: "Solo (Combat Awareness 2)"
+  hp: 35
+  stats: [3, 6, 3, 3, 2, 4, 4, 5, 3]
+  combat: 10
+  attacks:
+    - { name: "Unarmed", skill: Brawling, rof: 2, dmg: 2d6 }
+    - { name: "Stun Baton", skill: Melee Weapon, rof: 2, dmg: 2d6 }
+  body: { armor: Kevlar, sp: 7 }
+  skills: "Athletics 7; Concentration 7; Conversation 8; Deduction 8; Evasion 10; Forgery 8; Human Perception 10; Interrogation 8; Local Expert 8; Perception 10; Persuasion 6; Resist Torture & Drugs 8; Streetwise 8; Wardrobe & Style 8"
+  gear: "Poor Quality Agent, Leisurewear, Mirrorshades, 1x Synthcoke, 50eb"
+  cyberware: "Cyberaudio with Radio Communicator"
+  versions:
+    - name: Society Party Bouncer
+      attacks:
+        - { name: "Unarmed", skill: Brawling, rof: 2, dmg: 2d6 }
+        - { name: "Stun Gun", skill: Handgun, rof: 2, dmg: 3d6 }
+      skills: "Deduction 10"
+      gear: "Agent, Leisurewear, Mirrorshades, 1x Synthcoke, 50eb"
+    - name: Hired Muscle
+      attacks:
+        - { name: "Unarmed", skill: Brawling, rof: 2, dmg: 2d6 }
+        - { name: "Very Heavy Pistol", skill: Handgun, rof: 1, dmg: 4d6 }
+      head: { armor: Skinweave, sp: 7 }
+      body: { armor: Skinweave, sp: 7 }
+      skills: "Drive Land Vehicle 8; Stealth 8"
+      without: "Forgery; Wardrobe & Style"
+      cyberware: "Skinweave"
+
+- name: Busker
+  about: "Has a good corner and one song everybody asks for."
+  level: Mook
+  role: "Rockerboy (Charismatic Impact 2)"
+  hp: 30
+  stats: [3, 6, 3, 4, 3, 4, 4, 3, 3]
+  combat: 8
+  attacks:
+    - { name: "Heavy Pistol (Poor)", skill: Handgun, rof: 2, dmg: 3d6 }
+    - { name: "Light Melee Weapon (Poor)", skill: Melee Weapon, rof: 2, dmg: 1d6 }
+  body: { armor: Kevlar, sp: 7 }
+  skills: "Athletics 6; Business 6; Composition 10; Concentration 6; Conversation 8; Evasion 10; Human Perception 10; Local Expert 8; Perception 8; Personal Grooming 8; Persuasion 10; Play Instrument 10; Resist Torture & Drugs 8; Streetwise 8; Wardrobe & Style 8"
+  gear: "Poor Quality Agent, Julliard Guild Membership Card, Musical Instrument, Techtool, 20eb"
+  cyberware: "EMP Threading, Techhair"
+  versions:
+    - name: Mime
+      skills: "Acting 8; Athletics 8"
+      without: "Play Instrument"
+      gear: "Poor Quality Agent, Julliard Guild Membership Card, Makeup Kit, Techtool, 20eb"
+    - name: Street Magician
+      skills: "Conceal & Reveal 10"
+      without: "Play Instrument"
+      gear: "Poor Quality Agent, Julliard Guild Membership Card, Magic Props, Techtool, 20eb"
+    - name: Street Poet
+      skills: "Acting 10"
+      without: "Play Instrument"
+      gear: "Poor Quality Agent, Julliard Guild Membership Card, Memory Chip of Poetry, Techtool, 20eb"
+
+- name: Construction Worker
+  about: "Can point at half the skyline and tell you what’s wrong with it."
+  level: Mook
+  hp: 35
+  stats: [4, 3, 3, 3, 3, 4, 4, 6, 3]
+  combat: 8
+  attacks:
+    - { name: "Unarmed", skill: Brawling, rof: 2, dmg: 3d6 }
+    - { name: "Medium Melee Weapon (Poor)", skill: Melee Weapon, rof: 2, dmg: 2d6 }
+  head: { armor: Kevlar, sp: 7 }
+  body: { armor: Leathers, sp: 4 }
+  skills: "Athletics 8; Basic Tech 10; Concentration 6; Conversation 6; Drive Land Vehicle 10; Evasion 8; First Aid 6; Gamble 8; Human Perception 6; Land Vehicle Tech 8; Local Expert 8; Perception 8; Persuasion 6; Resist Torture & Drugs 8; Streetwise 6"
+  gear: "Poor Quality Agent, Techtool, 1x Smash, 50eb"
+  cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport)"
+  versions:
+    - name: Construction Drone Operator
+      role: "Netrunner (Interface 2)"
+      gear: "Poor Quality Agent, Techtool, 1x Smash, Poor Quality Cyberdeck (no programs), 50eb"
+    - name: Nomad Construction Worker
+      role: "Nomad (Moto 2)"
+      gear: "Poor Quality Agent, Techtool, 1x Smash, Roadbike with a Smuggling Upgrade, 50eb"
+    - name: Specialist Construction Worker
+      role: "Tech (Field Specialty 2, Fabrication Specialty 2)"
+      skills: "Electronics & Security Tech 8"
+      without: "Land Vehicle Tech"
+
+- name: Corporate Researcher
+  about: "Finds the number that decides the meeting, and isn’t invited to it."
+  level: Mook
+  role: "Netrunner (Interface 2)"
+  hp: 20
+  stats: [6, 3, 5, 3, 5, 2, 3, 2, 4]
+  combat: 6
+  attacks:
+    - { name: "Unarmed", skill: Brawling, rof: 2, dmg: 1d6 }
+    - { name: "Medium Pistol (Poor)", skill: Handgun, rof: 2, dmg: 2d6 }
+  body: { armor: Kevlar, sp: 7 }
+  skills: "Accounting 10; Athletics 6; Bureaucracy 10; Business 10; Composition 8; Concentration 10; Conversation 6; Cryptography 8; Education 10; Evasion 6; Human Perception 6; Library Search 12; Local Expert 8; Perception 8; Persuasion 6; Resist Torture & Drugs 6"
+  gear: "Agent, Cyberdeck (no programs), Corporate ID Badge, Corporate Service Pin, 50eb"
+  cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport)"
+  versions:
+    - name: Conspiracy Theorist
+      skills: "Criminology 10; Deduction 8"
+      without: "Accounting; Business"
+      gear: "Agent (Excellent Quality), Cyberdeck (no programs), 50eb"
+      cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport), 3x EMP Threading"
+    - name: Forensic Accountant
+      skills: "Accounting 12; Deduction 8"
+
+- name: Deal Maker
+  about: "Sells anything that fits in a coat, and it’s always the last one."
+  level: Mook
+  role: "Fixer (Operator 2)"
+  hp: 30
+  stats: [3, 5, 3, 3, 4, 4, 4, 3, 4]
+  combat: 8
+  attacks:
+    - { name: "Unarmed", skill: Brawling, rof: 2, dmg: 1d6 }
+    - { name: "Heavy Pistol (Poor)", skill: Handgun, rof: 2, dmg: 3d6 }
+  head: { armor: Kevlar, sp: 7 }
+  body: { armor: Kevlar, sp: 7 }
+  skills: "Athletics 6; Bribery 8; Conceal & Reveal 8; Concentration 6; Conversation 10; Evasion 10; First Aid 6; Gamble 8; Human Perception 8; Local Expert 8; Perception 8; Persuasion 8; Resist Torture & Drugs 8; Stealth 6; Streetwise 8; Trading 10"
+  gear: "2x Disposable Cellphone, a selection of cheap goods to sell, 50eb"
+  cyberware: "Cyberaudio Suite with Internal Agent, Cybereye with Chyron"
+  versions:
+    - name: Freelance Joytoy
+      skills: "Personal Grooming 8; Wardrobe & Style 8"
+      without: "Bribery; Gamble"
+      gear: "2x Disposable Cellphone, 50eb"
+    - name: Local Bookie
+      attacks:
+        - { name: "Unarmed", skill: Brawling, rof: 2, dmg: 1d6 }
+        - { name: "Very Heavy Pistol (Poor)", skill: Handgun, rof: 1, dmg: 4d6 }
+      skills: "Gamble 10; Trading 8"
+      gear: "2x Disposable Cellphone, 50eb"
+    - name: Snitch
+      skills: "Conversation 12; Human Perception 10; Perception 10; Streetwise 10"
+      without: "Conceal & Reveal"
+
+- name: Glitterkid
+  about: "Rich, bored and already late for the next party."
+  level: Mook
+  hp: 25
+  stats: [4, 4, 3, 2, 5, 2, 6, 4, 3]
+  combat: 6
+  attacks:
+    - { name: "Unarmed", skill: Brawling, rof: 2, dmg: 2d6 }
+    - { name: "Medium Melee Weapon", skill: Melee Weapon, rof: 2, dmg: 2d6 }
+  body: { armor: Kevlar, sp: 7 }
+  skills: "Athletics 6; Business 6; Concentration 6; Conversation 8; Dance 8; Education 8; Evasion 8; Human Perception 6; Local Expert 10; Perception 6; Personal Grooming 12; Persuasion 10; Resist Torture & Drugs 8; Wardrobe & Style 12"
+  gear: "Agent, 2x Blue Glass, Trauma Team Silver Membership, 100eb"
+  cyberware: "Biomonitor, 3x Light Tattoo, Techhair"
+  versions:
+    - name: Disinherited Scion
+      gear: "Agent, 100eb"
+    - name: Inquisitor Recruit
+      combat: 8
+      attacks:
+        - { name: "Unarmed", skill: Brawling, rof: 2, dmg: 2d6 }
+        - { name: "Heavy Melee Weapon", skill: Melee Weapon, rof: 2, dmg: 3d6 }
+      skills: "Evasion 10"
+      cyberware: "None"
+    - name: Rich College Student
+      skills: "Education 10; Personal Grooming 8; Science 6; Wardrobe & Style 8"
+
+- name: Graffiti Artist
+  about: "Sees a clean wall as somebody else’s mistake."
+  level: Mook
+  hp: 25
+  stats: [4, 4, 4, 4, 4, 2, 4, 4, 3]
+  combat: 8
+  attacks:
+    - { name: "Unarmed", skill: Brawling, rof: 2, dmg: 2d6 }
+    - { name: "Heavy Melee Weapon (Poor)", skill: Melee Weapon, rof: 2, dmg: 3d6 }
+  head: { armor: Leathers, sp: 4 }
+  body: { armor: Leathers, sp: 4 }
+  skills: "Athletics 8; Basic Tech 8; Concentration 6; Contortionist 8; Conversation 6; Education 6; Evasion 10; First Aid 6; Human Perception 6; Library Search 8; Local Expert 10; Paint, Draw & Sculpt 10; Perception 10; Persuasion 6; Resist Torture & Drugs 8; Stealth 10; Streetwise 10"
+  gear: "Poor Quality Agent, Carryall, Flashlight, 10x Glow Paint, Techtool, 20eb"
+  cyberware: "Cybereye with MicroOptics, Light Tattoo"
+  versions:
+    - name: Digital Graffiti Artist
+      role: "Tech (Field Specialty 2, Upgrade Specialty 2)"
+      skills: "Electronics & Security Tech 10"
+      without: "Paint, Draw & Sculpt"
+      gear: "Poor Quality Agent, Carryall, Flashlight, Computer, Techtool, 20eb"
+    - name: Urban Explorer
+      hp: 30
+      stats: [4, 4, 4, 4, 4, 3, 5, 4, 3]
+      skills: "Athletics 10; Pick Lock 8"
+      without: "Paint, Draw & Sculpt"
+      gear: "Poor Quality Agent, Carryall, Flashlight, Grapple Gun, Techtool, 20eb"
+
+- name: Guerrilla Gardener
+  about: "Grows real tomatoes, and will fight you over them."
+  level: Mook
+  hp: 25
+  stats: [4, 3, 4, 5, 3, 2, 4, 4, 4]
+  combat: 6
+  attacks:
+    - { name: "Unarmed", skill: Brawling, rof: 2, dmg: 2d6 }
+    - { name: "Medium Pistol (Poor)", skill: Handgun, rof: 2, dmg: 2d6 }
+  head: { armor: Leathers, sp: 4 }
+  body: { armor: Leathers, sp: 4 }
+  skills: "Athletics 6; Basic Tech 8; Business 8; Concentration 8; Conversation 8; Education 8; Evasion 8; First Aid 8; Human Perception 6; Library Search 8; Local Expert 8; Perception 6; Persuasion 6; Resist Torture & Drugs 8; Science (Botany) 8; Wilderness Survival 6"
+  gear: "Poor Quality Agent, Anti-Smog Breathing Mask, Gardening Tools, 20eb"
+  cyberware: "Biomonitor, 2x Cybereye with Anti-Dazzle, Skinwatch"
+  versions:
+    - name: Guerrilla Chicken Tender
+      skills: "Animal Handling 8"
+      without: "Science (Botany)"
+      gear: "Poor Quality Agent, Anti-Smog Breathing Mask, Gardening Tools, 3x Sleep Ammo, 20eb"
+      cyberware: "Biomonitor, Cybereye with Dartgun, Skinwatch"
+    - name: Outskirts Farmhand
+      attacks:
+        - { name: "Unarmed", skill: Brawling, rof: 2, dmg: 2d6 }
+        - { name: "Shotgun (Poor)", skill: Shoulder Arms, rof: 1, dmg: 5d6 }
+      skills: "Drive Land Vehicle 8"
+      without: "Library Search"
+      gear: "Poor Quality Agent, Anti-Smog Breathing Mask, Farming Tools, 20eb"
+
+- name: Laborer
+  about: "Gets up, works, goes home. Costs less to replace than the machine."
+  level: Mook
+  hp: 30
+  stats: [3, 4, 4, 3, 3, 2, 5, 6, 3]
+  combat: 8
+  attacks:
+    - { name: "Unarmed", skill: Brawling, rof: 2, dmg: 3d6 }
+    - { name: "Heavy Melee Weapon (Poor)", skill: Melee Weapon, rof: 2, dmg: 3d6 }
+  body: { armor: Leathers, sp: 4 }
+  skills: "Athletics 8; Basic Tech 8; Concentration 6; Conversation 6; Drive Land Vehicle 8; Endurance 8; Evasion 8; First Aid 6; Gamble 6; Human Perception 6; Local Expert 8; Perception 8; Persuasion 6; Resist Torture & Drugs 8; Streetwise 6"
+  gear: "Poor Quality Agent, Duct Tape, Techtool, 2x Smash, 20eb"
+  cyberware: "Nasal Filters, Toxin Binders"
+  versions:
+    - name: Deckhand
+      skills: "Pilot Sea Vehicle 8"
+      without: "Drive Land Vehicle"
+    - name: Forklift Driver
+      role: "Netrunner (Interface 2)"
+      skills: "Basic Tech 6; Drive Land Vehicle 10; Land Vehicle Tech 6"
+      without: "Gamble"
+      gear: "Poor Quality Agent, Duct Tape, Techtool, 2x Smash, Cyberdeck (no programs), 20eb"
+      cyberware: "Nasal Filters, Toxin Binders, [Neuroport](/cyberpunk/cyberware/neuralware/#neuroport)"
+
+- name: Line Cook
+  about: "Makes Kibble taste like something. Don’t ask what."
+  level: Mook
+  hp: 25
+  stats: [3, 6, 3, 3, 3, 2, 6, 4, 3]
+  combat: 6
+  attacks:
+    - { name: "Unarmed", skill: Brawling, rof: 2, dmg: 3d6 }
+    - { name: "Heavy Melee Weapon", skill: Melee Weapon, rof: 2, dmg: 3d6 }
+  body: { armor: Leathers, sp: 4 }
+  skills: "Athletics 8; Basic Tech 8; Business 8; Concentration 8; Conversation 8; Drive Land Vehicle 8; Evasion 8; Human Perception 8; Local Expert 8; Perception 8; Persuasion 6; Resist Torture & Drugs 10; Science (Culinary) 10; Streetwise 8"
+  gear: "Poor Quality Agent, Cooking Tools, 20eb"
+  cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport)"
+  versions:
+    - name: Data Pool Performer/Chef
+      role: "Rockerboy (Charismatic Impact 2)"
+      skills: "Personal Grooming 8; Wardrobe & Style 8"
+      without: "Drive Land Vehicle; Streetwise"
+      gear: "Poor Quality Agent, Cooking Tools, Video Camera, 20eb"
+    - name: Food Truck Owner
+      role: "Nomad (Moto 2)"
+      skills: "Evasion 6; Land Vehicle Tech 6"
+      gear: "Poor Quality Agent, Cooking Tools, Compact Groundcar with a Heavy Chassis, 20eb"
+
+- name: Neighborhood Tech
+  about: "Fixes the whole block’s junk with parts from the rest of the block’s junk."
+  level: Mook
+  role: "Tech (Field Specialty 2, Fabrication Specialty 2)"
+  hp: 25
+  stats: [4, 3, 4, 5, 4, 2, 4, 4, 3]
+  combat: 6
+  attacks:
+    - { name: "Unarmed", skill: Brawling, rof: 2, dmg: 2d6 }
+    - { name: "Heavy Melee Weapon (Poor)", skill: Melee Weapon, rof: 2, dmg: 3d6 }
+  body: { armor: Leathers, sp: 4 }
+  skills: "Athletics 6; Basic Tech 12; Business 8; Concentration 6; Conversation 6; Education 6; Electronics & Security Tech 10; Evasion 8; First Aid 6; Human Perception 6; Land Vehicle Tech 8; Local Expert 8; Perception 6; Persuasion 6; Resist Torture & Drugs 6; Weaponstech 10"
+  gear: "Agent, Tech Bag, Techtool, 50eb"
+  cyberware: "Cyberarm with Tool Hand, Cybereye with MicroOptics"
+  versions:
+    - name: Neighborhood Mechanic
+      skills: "Basic Tech 8; Land Vehicle Tech 12"
+    - name: Reclaimer Tech
+      hp: 30
+      stats: [4, 3, 4, 5, 4, 3, 4, 4, 3]
+      attacks:
+        - { name: "Unarmed", skill: Brawling, rof: 2, dmg: 2d6 }
+        - { name: "Heavy Melee Weapon (Poor)", skill: Melee Weapon, rof: 2, dmg: 3d6 }
+        - { name: "Heavy Pistol (Poor)", skill: Handgun, rof: 2, dmg: 3d6 }
+      skills: "Streetwise 8; Wilderness Survival 10"
+      without: "Land Vehicle Tech; Weaponstech"
+      gear: "Agent, Tech Bag, Techtool, Tent & Camping Equipment, 50eb"
+
+- name: Paramedic
+  about: "Twelve hours in the back of an old ambulance, and somebody always tries to rob it."
+  level: Mook
+  role: "Medtech (Surgery 1, Cryosystem Operation 1)"
+  hp: 30
+  stats: [4, 5, 3, 4, 3, 4, 4, 3, 3]
+  combat: 6
+  attacks:
+    - { name: "Light Melee Weapon (Poor)", skill: Melee Weapon, rof: 2, dmg: 1d6 }
+    - { name: "Heavy Pistol (Poor)", skill: Handgun, rof: 2, dmg: 3d6 }
+  head: { armor: Kevlar, sp: 7 }
+  body: { armor: Kevlar, sp: 7 }
+  skills: "Athletics 6; Concentration 10; Conversation 6; Cybertech 10; Drive Land Vehicle 10; Education 8; Evasion 8; First Aid 12; Human Perception 6; Local Expert 8; Medical Tech 7; Paramedic 12; Perception 8; Persuasion 6; Resist Torture & Drugs 10; Surgery 8"
+  gear: "Agent, Anti-Smog Breathing Mask, Medical Bag, 20eb"
+  cyberware: "Cyberarm with Tool Hand, Cybereye with MicroOptics"
+  versions:
+    - name: Assistant Pharmacist
+      role: "Medtech (Pharmaceuticals 2)"
+      skills: "Bribery 8; Business 8; Conversation 10; Human Perception 10; Medical Tech 8; Paramedic 8"
+      without: "Drive Land Vehicle; Surgery"
+    - name: Fashionware Artist
+      role: "Medtech (Surgery 2)"
+      skills: "Personal Grooming 10; Surgery 10; Wardrobe & Style 12"
+      without: "Drive Land Vehicle; Paramedic"
+
+- name: Scavver
+  about: "Lives off what the city throws away, and knows where it lands."
+  level: Mook
+  hp: 30
+  stats: [4, 4, 4, 3, 3, 3, 4, 5, 3]
+  combat: 8
+  attacks:
+    - { name: "Unarmed", skill: Brawling, rof: 2, dmg: 2d6 }
+    - { name: "Heavy Melee Weapon (Poor)", skill: Melee Weapon, rof: 2, dmg: 3d6 }
+  head: { armor: Leathers, sp: 4 }
+  body: { armor: Leathers, sp: 4 }
+  skills: "Athletics 10; Basic Tech 10; Concentration 6; Conversation 6; Cybertech 6; Evasion 10; First Aid 6; Human Perception 6; Local Expert 10; Perception 8; Persuasion 6; Resist Torture & Drugs 6; Stealth 10; Streetwise 6; Wilderness Survival 8"
+  gear: "Disposable Cellphone, Techtool, Random Junk, 10eb"
+  versions:
+    - name: Scavver Muscle
+      combat: 10
+      attacks:
+        - { name: "Unarmed", skill: Brawling, rof: 2, dmg: 2d6 }
+        - { name: "Assault Rifle (Poor)", skill: Shoulder Arms, rof: 1, dmg: 5d6 }
+      head: { armor: Kevlar, sp: 7 }
+      body: { armor: Kevlar, sp: 7 }
+    - name: Solitary Scavver
+      skills: "Basic Tech 8; Stealth 12"
+    - name: Tunnel Rat
+      skills: "Contortionist 10"
+      without: "Cybertech"
+      gear: "Disposable Cellphone, Techtool, Random Junk, Flashlight, 10eb"
+
+- name: Screamsheet Writer
+  about: "Owes three articles by midnight. You could be one of them."
+  level: Mook
+  role: "Media (Credibility 2)"
+  hp: 25
+  stats: [4, 5, 3, 4, 3, 2, 4, 4, 4]
+  combat: 8
+  attacks:
+    - { name: "Unarmed", skill: Brawling, rof: 2, dmg: 2d6 }
+    - { name: "Medium Pistol (Poor)", skill: Handgun, rof: 2, dmg: 2d6 }
+  body: { armor: Kevlar, sp: 7 }
+  skills: "Athletics 6; Bribery 6; Bureaucracy 6; Composition 10; Concentration 8; Conversation 10; Education 8; Evasion 8; Human Perception 10; Local Expert 10; Perception 10; Persuasion 8; Photography & Film 8; Resist Torture & Drugs 8; Streetwise 8"
+  gear: "Agent, Binoculars, Computer, 5x Memory Chip, Radio Scanner/Music Player, 20eb"
+  cyberware: "Cyberaudio with Audio Recorder"
+  versions:
+    - name: Data Pool Livecaster
+      skills: "Acting 6; Composition 8; Conversation 8; Persuasion 10; Photography & Film 10"
+      without: "Bribery"
+      cyberware: "Cyberarm with Shoulder Cam"
+    - name: Nomad Presents Radio Reporter
+      skills: "Drive Land Vehicle 8"
+      without: "Photography & Film"
+      gear: "Agent, Binoculars, Computer, 5x Memory Chip, Radio Scanner/Music Player, Compact Groundcar, 20eb"
+
+- name: Security Guard
+  about: "Doesn’t know what’s behind the door, and is proud of guarding it."
+  level: Mook
+  role: "Lawman (Backup 2)"
+  hp: 35
+  stats: [4, 4, 3, 3, 3, 4, 4, 5, 3]
+  combat: 10
+  attacks:
+    - { name: "Heavy Pistol (Poor)", skill: Handgun, rof: 2, dmg: 3d6 }
+    - { name: "Heavy Melee Weapon (Poor)", skill: Melee Weapon, rof: 2, dmg: 3d6 }
+  head: { armor: Kevlar, sp: 7 }
+  body: { armor: Kevlar, sp: 7 }
+  skills: "Athletics 8; Concentration 6; Conversation 6; Drive Land Vehicle 6; Evasion 10; First Aid 6; Human Perception 8; Interrogation 6; Local Expert 6; Perception 10; Persuasion 6; Resist Torture & Drugs 8; Stealth 6"
+  gear: "Poor Quality Agent, Badge, Flashlight, Handcuffs, Radio Communicator, 20eb"
+  cyberware: "Biomonitor, Grafted Muscle and Bone Lace"
+  versions:
+    - name: Camera Watcher
+      role: "Netrunner (Interface 2)"
+      hp: 30
+      stats: [4, 4, 3, 3, 3, 4, 4, 3, 3]
+      skills: "Electronics & Security Tech 6"
+      without: "Drive Land Vehicle"
+      cyberware: "Biomonitor, [Neuroport](/cyberpunk/cyberware/neuralware/#neuroport)"
+    - name: Moonlighting Beat Cop
+      stats: [4, 6, 3, 3, 3, 4, 5, 5, 3]
+      attacks:
+        - { name: "Heavy Pistol", skill: Handgun, rof: 2, dmg: 3d6 }
+        - { name: "Heavy Melee Weapon", skill: Melee Weapon, rof: 2, dmg: 3d6 }
+      skills: "Criminology 6"
+
+- name: Store Clerk
+  about: "It’s in aisle five. If it isn’t, they don’t have it."
+  level: Mook
+  hp: 25
+  stats: [4, 4, 4, 4, 3, 4, 4, 2, 4]
+  combat: 6
+  attacks:
+    - { name: "Unarmed", skill: Brawling, rof: 2, dmg: 1d6 }
+    - { name: "Light Melee Weapon (Poor)", skill: Melee Weapon, rof: 2, dmg: 1d6 }
+  body: { armor: Leathers, sp: 4 }
+  skills: "Accounting 6; Athletics 6; Concentration 6; Conversation 8; Dance 6; Evasion 6; Forgery 6; Human Perception 6; Local Expert 6; Perception 6; Personal Grooming 6; Persuasion 6; Resist Torture & Drugs 6; Wardrobe & Style 6"
+  gear: "Poor Quality Agent, Anti-Smog Breathing Mask, Back Room Key, Vape Pen, 20eb"
+  cyberware: "EMP Threading"
+  versions:
+    - name: Garage Attendant
+      skills: "Drive Land Vehicle 6"
+      without: "Forgery"
+    - name: Small Bodega Clerk
+      combat: 8
+      attacks:
+        - { name: "Unarmed", skill: Brawling, rof: 2, dmg: 1d6 }
+        - { name: "Shotgun (Poor)", skill: Shoulder Arms, rof: 1, dmg: 5d6 }
+    - name: Specialty Store Clerk
+      skills: "Business 6; Education 6"
+      without: "Forgery; Wardrobe & Style"
+
+- name: Streetrat
+  about: "Heard you talking about somebody, and has something to sell you about them."
+  level: Mook
+  hp: 20
+  stats: [4, 6, 4, 3, 3, 2, 6, 2, 3]
+  combat: 6
+  attacks:
+    - { name: "Unarmed", skill: Brawling, rof: 2, dmg: 2d6 }
+    - { name: "Medium Melee Weapon (Poor)", skill: Melee Weapon, rof: 2, dmg: 2d6 }
+  body: { armor: Leathers, sp: 4 }
+  skills: "Athletics 8; Basic Tech 6; Concentration 6; Conversation 6; Evasion 8; First Aid 8; Human Perception 8; Local Expert 10; Perception 8; Persuasion 6; Pick Lock 8; Pick Pocket 8; Resist Torture & Drugs 6; Stealth 8; Streetwise 8; Wilderness Survival 6"
+  gear: "Disposable Cellphone, 1x Blue Glass, Lock Picking Set, Techtool"
+  versions:
+    - name: Failed Edgerunner
+      combat: 8
+      cyberware: "Medical Grade Cybereye, Medical Grade Cyberlimb"
+    - name: Opportunistic Burglar
+      skills: "Electronics & Security Tech 6; Pick Lock 10"
+      without: "First Aid; Wilderness Survival"
+    - name: Wannabe Fixer
+      role: "Fixer (Operator 1)"
+      attacks:
+        - { name: "Unarmed", skill: Brawling, rof: 2, dmg: 2d6 }
+        - { name: "Medium Pistol (Poor)", skill: Handgun, rof: 2, dmg: 2d6 }
+      skills: "Trading 6"
+      without: "Wilderness Survival"
+
+- name: Taxi Driver
+  about: "Knows every shortcut, and tells you a story in each one."
+  level: Mook
+  role: "Nomad (Moto 2)"
+  hp: 30
+  stats: [4, 6, 2, 3, 3, 3, 4, 5, 3]
+  combat: 8
+  attacks:
+    - { name: "Unarmed", skill: Brawling, rof: 2, dmg: 2d6 }
+    - { name: "Very Heavy Pistol (Poor)", skill: Handgun, rof: 1, dmg: 4d6 }
+  head: { armor: Kevlar, sp: 7 }
+  body: { armor: Kevlar, sp: 7 }
+  skills: "Athletics 6; Bribery 6; Concentration 8; Conversation 8; Drive Land Vehicle 12; Evasion 8; Human Perception 8; Land Vehicle Tech 8; Local Expert (first) 12; Local Expert (second) 10; Perception 10; Persuasion 6; Resist Torture & Drugs 8; Streetwise 10"
+  gear: "Compact Groundcar with Communications Center, 20eb"
+  cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport)"
+  versions:
+    - name: Pedicab Driver
+      skills: "Athletics 12; Drive Land Vehicle 10"
+      without: "Bribery"
+      gear: "Bicycle with Electric Pedal Assist, Enclosure, Extended Seat and Trailer, 20eb"
+
+- name: Wage Slave
+  about: "Hasn’t slept, can’t explain the job, and has a report due."
+  level: Mook
+  role: "Exec (Teamwork 2)"
+  hp: 25
+  stats: [5, 4, 3, 2, 4, 4, 4, 2, 5]
+  combat: 6
+  attacks:
+    - { name: "Unarmed", skill: Brawling, rof: 2, dmg: 1d6 }
+    - { name: "Medium Pistol (Poor)", skill: Handgun, rof: 2, dmg: 2d6 }
+  body: { armor: Kevlar, sp: 7 }
+  skills: "Accounting 8; Athletics 6; Bureaucracy 10; Business 8; Composition 6; Concentration 10; Conversation 8; Evasion 6; Human Perception 8; Library Search 8; Local Expert 6; Perception 8; Personal Grooming 6; Persuasion 8; Resist Torture & Drugs 6; Wardrobe & Style 6"
+  gear: "Agent, 2x Boost, Corporate ID Badge, Corporate Service Pin, 50eb"
+  cyberware: "Biomonitor, EMP Threading, 2x Cybereye with Virtuality"
+  versions:
+    - name: Tiny Business Owner
+      role: "Exec (Teamwork 2), Fixer (Operator 2)"
+      skills: "Trading 8"
+      without: "Library Search"
+      gear: "Agent, 2x Boost, 50eb"
+    - name: Weekend Warrior
+      stats: [5, 6, 3, 2, 4, 4, 4, 2, 5]
+      combat: 8
+      attacks:
+        - { name: "Unarmed", skill: Brawling, rof: 2, dmg: 1d6 }
+        - { name: "Assault Rifle (Poor)", skill: Shoulder Arms, rof: 1, dmg: 5d6 }
+      head: { armor: Kevlar, sp: 7 }
+      skills: "Bureaucracy 6; Evasion 10"

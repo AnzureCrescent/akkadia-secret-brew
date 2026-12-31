@@ -1,16 +1,15 @@
 ---
 /**
- * An NPC's drone: <DroneSheet name="Cog drone" />. Everything on it comes from src/content/cyberpunk/npc-drones.yaml.
+ * An NPC's drone, for StatblockList.astro. Everything on it comes from src/content/cyberpunk/npc-drones.yaml.
+ * To send somebody to one, link to /cyberpunk/statblocks/#cog-drone.
  * The look is the drone sheet on Akkadia Brew (theme.css section 9 here).
  */
-import { getEntry } from 'astro:content';
+import type { Drone } from '~/lib/cp-statblocks';
 
 interface Props {
-	name: string;
+	drone: Drone;
 }
-const entry = await getEntry('cpNpcDrones', Astro.props.name);
-if (!entry) throw new Error(`DroneSheet: there's no "${Astro.props.name}" in src/content/cyberpunk/npc-drones.yaml.`);
-const d = entry.data;
+const { drone: d } = Astro.props;
 const PLAYERS = 'https://anzurecrescent.github.io/akkadia-brew';
 /** Escapes the text, then does links. A link that starts with / goes to Akkadia Brew. */
 const inline = (s: string) =>

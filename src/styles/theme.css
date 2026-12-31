@@ -1379,3 +1379,173 @@ details[open] > summary .ab-sbrow__name::before {
 		font-size: 0.8125rem;
 	}
 }
+
+/* 10. Encounters ------------------------------------------------------------- */
+
+/* The rows are the statblock list's (section 7). */
+.sl-markdown-content .ab-enc :is([hidden]) {
+	display: none;
+}
+.sl-markdown-content .ab-enc__bar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
+}
+.sl-markdown-content .ab-enc__bar button {
+	margin: 0;
+	padding: 0.55rem 1.4rem;
+	border: 1px solid var(--ab-acc);
+	background: var(--ab-acc);
+	color: var(--ab-on-acc);
+	font: 600 1.0625rem/1.3 var(--sl-font);
+	cursor: pointer;
+}
+.sl-markdown-content .ab-enc__bar .ab-enc__more {
+	border-color: var(--ab-line);
+	background: var(--ab-panel);
+	color: var(--ab-ink);
+}
+.sl-markdown-content .ab-enc__bar button:hover {
+	filter: brightness(1.15);
+}
+.sl-markdown-content .ab-enc__bar button:focus-visible {
+	outline: 2px solid var(--ab-link);
+	outline-offset: 2px;
+}
+.sl-markdown-content .ab-enc__card {
+	margin: 1rem 0 0;
+	padding: 1rem 1.2rem 1.1rem;
+	border: 1px solid var(--ab-line);
+	border-inline-start: 4px solid var(--ab-acc);
+	background: var(--ab-panel);
+	font-size: 1.125rem;
+	line-height: 1.6;
+}
+.sl-markdown-content .ab-enc__title {
+	margin: 0;
+	color: var(--ab-ink);
+	font-weight: 700;
+}
+.sl-markdown-content .ab-enc__title b {
+	margin-inline-end: 0.6rem;
+	color: var(--ab-acc);
+}
+.sl-markdown-content .ab-enc__card > * + * {
+	margin-top: 0.5rem;
+}
+.sl-markdown-content .ab-enc h2 small {
+	color: var(--ab-muted);
+	font-size: 0.65em;
+	text-transform: none;
+}
+.sl-markdown-content .ab-enc__list {
+	margin-top: 0.8rem;
+	border-bottom: 1px solid var(--ab-line);
+}
+.sl-markdown-content .ab-enc__list > details.ab-sb {
+	margin: 0;
+}
+.sl-markdown-content .ab-enc__list summary {
+	display: flex;
+	gap: 0.6rem;
+	margin: 0;
+	padding: 0.5rem 0.75rem;
+}
+.sl-markdown-content .ab-enc__list summary > * {
+	margin: 0;
+}
+.ab-enc__n {
+	min-width: 1.6rem;
+	color: var(--ab-muted);
+	font-variant-numeric: tabular-nums;
+	text-align: end;
+}
+.sl-markdown-content .ab-enc__list .ab-sb__body {
+	padding-inline-start: 4.1rem;
+}
+
+/* 11. Cyberpunk statblocks ---------------------------------------------------- */
+
+/* The table is the D&D statblock list's (section 7), with other columns. */
+.sl-markdown-content .ab-cpsb [hidden] {
+	display: none;
+}
+.ab-cpsb .ab-finder__tools .ab-input {
+	flex: 1 1 18rem;
+	width: auto;
+}
+.ab-cpsb__check {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.55rem;
+	min-height: 2.75rem;
+	font-weight: 600;
+	cursor: pointer;
+}
+.ab-cpsb__check input {
+	width: 1.2rem;
+	height: 1.2rem;
+	margin: 0;
+	accent-color: var(--ab-acc);
+}
+.sl-markdown-content .ab-cpsb .ab-sbrow,
+.sl-markdown-content .ab-cpsb details.ab-sb > summary.ab-sbrow {
+	grid-template-columns: minmax(11rem, 1.7fr) minmax(0, 1fr) minmax(0, 1.2fr) 4.5rem;
+}
+.sl-markdown-content .ab-cpsb .ab-sbrow--head span:nth-child(2) {
+	text-align: start;
+}
+.sl-markdown-content .ab-cpsb .ab-sbrow__name small {
+	display: block;
+	margin: 0;
+	color: var(--ab-muted);
+	font-size: 0.875rem;
+	font-weight: 400;
+}
+.sl-markdown-content .ab-cpsb details.ab-sb {
+	scroll-margin-top: 5rem;
+}
+.sl-markdown-content .ab-cpsb .ab-sb__body {
+	padding-inline: 0.75rem;
+}
+.sl-markdown-content .ab-cpsb__versions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+.sl-markdown-content .ab-cpsb__versions button {
+	min-height: 2.5rem;
+	margin: 0;
+	padding: 0.3rem 0.9rem;
+	border: 1px solid var(--ab-line);
+	background: var(--ab-panel);
+	color: var(--ab-ink);
+	font: inherit;
+	cursor: pointer;
+}
+.sl-markdown-content .ab-cpsb__versions button:hover {
+	border-color: #ffd23f;
+}
+.sl-markdown-content .ab-cpsb__versions button[aria-pressed='true'] {
+	border-color: #ffd23f;
+	background: #ffd23f;
+	color: var(--ab-on-acc);
+	font-weight: 600;
+}
+.sl-markdown-content .ab-cpsb .ab-sb__body :is(.ab-sheet, .ab-dsheet, [data-sheet]) {
+	margin-top: 0;
+}
+.sl-markdown-content .ab-cpsb .ab-cpsb__versions ~ [data-sheet] {
+	margin-top: 0.75rem;
+}
+@media (max-width: 40rem) {
+	.ab-cpsb .ab-sbrow > [data-where] {
+		order: 1;
+	}
+	.ab-cpsb .ab-sbrow__n::before {
+		content: 'HP ';
+	}
+	.ab-cpsb .ab-sbrow__n[data-sdp]::before {
+		content: none;
+	}
+}

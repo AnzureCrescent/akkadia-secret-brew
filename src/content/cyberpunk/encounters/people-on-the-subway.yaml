@@ -1,0 +1,66 @@
+# Who's on the train. The fields are explained in subway.yaml.
+
+name: People on the subway
+entries:
+  - name: Sleepy resident
+    text: |-
+      A spindly looking dude with a shock of messy hair, wearing scrubs and a cargo jacket, with a name tag belonging to a local hospital. He's nodding off in his seat and twitching awake every time his head drops too far. He's a resident and is on the way home from a double shift. Leave him alone, all. He's exhausted.
+  - name: Drag queen
+    map: The Street Queens
+    text: |-
+      A fierce looking drag queen in 8-inch heels and a glittery sheath dress, her makeup is on fleek. Her hair and eyelashes are a luminous teal, and a crown made of tinsel and zip ties sparkles atop her head. She seems guarded, but also friendly, and may wink and nod appreciatively at a PC whose fashion sense she admires. She sports a tattoo indicating her membership in a gang that protects homeless LGBTQIA youth.
+  - name: Bag lady
+    text: |-
+      A bag lady muttering to herself as she sorts through the contents of the five packed trash and grocery bags that hold all she possesses. She appears to be looking for something, and she goes over the bags again and again, becoming more agitated as she searches. Maybe she lost what she's searching for.
+  - name: Two boostergangers
+    text: |-
+      A pair of boostergangers on their way somewhere. They aren't violent for now because they're both staring at an Agent's screen. GM discretion as to what's got their attention. Could be a video of a gang fight they're reliving, or a cooking video on how to turn kibble into a tasty casserole. They pass a flask between each other and mutter excitedly about what they're watching.
+  - name: Party kid
+    text: |-
+      A party-kid of neutral gender; it's not immediately obvious under the neo-rave gear, the glowing bracelets, the fluorescent cape. They are doped out of their skull and listening to some very loud Hacienda-EDM music on a pair of headphones. Anyone nearby is able to make out the lyrics, the band, everything, through how high they have their music cranked to. They shuffle on the spot and do a little dance every time the train is stable enough that they can let go of the hold bar.
+  - name: Little girl doing homework
+    text: |-
+      A little girl, her hair in adorable little afro puffs. She's working through the exercises on a school-issue tablet. She's doing New Neo Math, which will take an Education base of 12 to understand. She's stuck on a long division problem. She gnaws at the end of her stylus as she thinks and murmurs the questions out loud to herself.
+  - name: Temp worker with a tiny dog
+    text: |-
+      A woman in cheap office gear, a temp worker of some sort, with a tiny, tiny dog in a large purse. It's probably a Simlife™ synthpet. She fusses over it quietly. Her makeup is smeared, as though she has been crying at work.
+  - name: Old veteran
+    text: |-
+      A worn-out old geezer reading a screamsheet. He's wearing a much-mended, worn jungle camo jacket, and his left arm and both his legs are old military-issue cyberware. Almost the stereotypical veteran of the SouthAm wars, and there aren't many of those left. He's also wearing a MAKE AMERICA UNITED AGAIN cap and has a KRESS 4 PREZ campaign badge on his jacket, decades late.
+  - name: Woman knitting
+    text: |-
+      An unremarkable looking woman. She's knitting a pair of socks with sharp, pointed steel knitting needles, though. Click-click-click, the needles go, quietly, unobtrusively, as her hands repeat the motions of making a stitch one after another. The sock she's knitting is red.
+  - name: Two Moe posergangers
+    map: The Princesses of Justice
+    text: |-
+      A pair of Moe-Aesthetic posergangers, who have had themselves elaborately biosculpted to resemble characters out of circa-2000 dating simulation games. One of them has blue pigtails and is wearing an antique Japanese school uniform with an exaggeratedly short plaid skirt. The other one has her white hair in ringlets and is wearing a painstaking copy of a Victorian girl's dress. The one in the school-girl outfit is carrying a spiked mace. The other one, in the Victorian dress, is carrying a rifle case. They chat excitedly about the "tea party" they're about to attend. Make a Local Expert or Cryptography Check DV15 to realize they're discussing a raid on the rival Princess posergang, in code.
+  - name: Rockerboy with a guitar
+    text: |-
+      A Rockerboy in a 1960s revival getup saunters through, wielding his acoustic guitar like a weapon. His synth-leather pants and cowboy boots give him a rakish air. If the GM wishes so, he will pick out a PC and serenade them all the way to his (or their) destination, and leave them his calling card as they part, asking them to call him. He's good-looking, and smooth, but not as smooth as he thinks he is.
+  - name: Woman in a hospital gown
+    text: |-
+      A young woman wearing a pair of blood-spotted jeans and a hospital gown. Her bloodied t-shirt rests in a clear plastic bag in her grip. She's got a black eye, bruised knuckles, and a white bandage around her head, with a large gauze pad over her left ear. She glares at anyone who would even dare to pity her, retorting with, "You should see how fucked up the other guy is."
+  - name: Young father
+    text: |-
+      A harried young father with two bags of groceries on one hand and an unhappy infant strapped across his chest in a baby carrier. "Shhhhhh," he says to his child, looking apologetically around at everyone else, who is stuck with his crying infant's complaints in the confines of a train car. His Agent pings him several minutes in, and he answers, "Honey? Yeah?"
+  - name: Street food seller
+    text: |-
+      An unlicensed street food seller proffering home-made wares to anyone who will buy them. 10eb (Cheap) for a Night City Sno Ball. What's a Night City Sno Ball? Simple. It's a confection made by grinding a dessert kibble into crumbs, and then reconstituting the crumbs into a creamy ball using synthetic shortening and sugar to make a basic "crème." Kids love 'em.
+  - name: Nervous man in a nice suit
+    text: |-
+      A nervous young man in a suit that's way too nice for the subway. He's holding what looks like the contents of a desk in a cardboard box across his knees. He looks profoundly unhappy, and he's biting his lower lip hard enough to draw blood.
+  - name: Neo-Goth with wilted roses
+    text: |-
+      A neo-Goth in a spiked leather collar, a poet shirt, drainpipe pants, and enormous buckled boots, holding a bouquet of wilted synth roses. Black lipstick, black eyeliner, ivory Vampyres jutting out under their upper lip. This gives them an unfortunate lisp as they talk to someone else on their Agent, heedless of anyone else's disapproval.
+  - name: Student cramming
+    text: |-
+      A young student in a Night City U hoodie with a battered schoolbag across their lap. They're scowling at a set of notes on their Agent as they cram for an exam. In typical college student fashion, they are also eating a meal bar for breakfast, drinking street caffeine from a refillable travel cup... and wearing pajama pants and slippers with their hoodie, as though they decided not to change into street clothes when they woke up today.
+  - name: Man with a traffic cone
+    text: |-
+      A man who is wearing a traffic cone on the top of his head like a party hat. He seems otherwise unremarkable. The traffic cone clonks hollowly on the bars overhead when he stands, at which point he doffs the cone, nods stiffly and politely to all, and exits. You see him putting the cone back on as the train pulls away. Surely, a man of dignity.
+  - name: Neo-Evangelist
+    text: |-
+      A neo-Evangelist who starts handing out cheap paperfax tracts, asking all and sundry if they have accepted Jesus into their heart as their Lord and Savior and been cleansed by the Blood of the Lamb. He is terrifyingly sincere and serene. Imagine Nick Cave in his "oh yeah I did a lot of heroin" days, wearing a black suit, with a padre's collar around his neck. Now make him creepier. Yeah.
+  - name: Gimp
+    text: |-
+      A gimp. They are wearing a full-body synth-latex suit with a full face-concealing zipper mask, with the eye zippers open so that they can see. They don't appear to be doing anything lewder than just riding the train, and if they are seated, they will vacate the seat for the young, pregnant, or elderly. How polite! At the GM's discretion, they may attempt to ask the PCs for directions, but the first attempt will fail because they have forgotten to unzip their mouth zipper. They try again, after unzipping. They seem earnest and truly unfamiliar with the place they're going to. Even gimps gotta go places, y'know?

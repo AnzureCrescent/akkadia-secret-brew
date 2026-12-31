@@ -1,6 +1,8 @@
-# The drones NPCs use. A page shows one with <DroneSheet name="Cog drone" />.
+# The drones NPCs use, for /cyberpunk/statblocks/. A page links to one with [Cog drone](/cyberpunk/statblocks/#cog-drone).
 # Drones players can buy are on Akkadia Brew, in its drone catalogue.
 #   name:      each name can be used once
+#   named:     true if there's only one of it, so it shows with the named people (optional)
+#   where:     its owner's gang or place (optional)
 #   worth:     what its parts add up to, in eurobucks, with no weapon (leave it out if it can't be priced)
 #   note:      a line over the numbers (optional)
 #   rows:      the numbers, in lines of label: value
@@ -8,6 +10,7 @@
 #   weapons:   name, skill, damage, rof, ammo, quality
 
 - name: Cog drone
+  where: The Gears
   worth: 2000
   rows:
     - { Drone Core: Agent Drone, MOVE: 4, Movement: Ground, Size: Small, Battery: 8 hours, Counter DV: DV9 }
@@ -19,6 +22,7 @@
     - { name: Heavy Pistol, skill: Handgun, damage: 3d6, rof: 2, ammo: 8, quality: Poor }
 
 - name: Clockwork drone
+  where: The Gears
   worth: 6000
   rows:
     - { Drone Core: NET Drone II, MOVE: 6, Movement: Air, Size: Small, Battery: 8 hours, Counter DV: DV17 }
@@ -32,6 +36,8 @@
     - { name: SMG, skill: Handgun, damage: 2d6, rof: 1, ammo: 30, quality: Standard }
 
 - name: Bax’s Shroud
+  named: true
+  where: The Gears
   worth: 23500
   note: Hardwire wears it as a cape.
   rows:
@@ -49,6 +55,8 @@
     - { name: Very Heavy Melee Weapon, skill: Melee Weapon, damage: 4d6, rof: 1, ammo: None, quality: Standard }
 
 - name: Chrome Millenium
+  named: true
+  where: The Gears
   note: One of a kind, the size of a small car.
   rows:
     - { MOVE: 2, Movement: "Ground, Air", Size: Heavy Duty, DV to start it: DV29 }

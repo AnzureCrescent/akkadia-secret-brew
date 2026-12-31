@@ -1,16 +1,15 @@
 ---
 /**
- * A Cyberpunk NPC's sheet: <NpcSheet name="Eagle" />. Everything on it comes from src/content/cyberpunk/npcs.yaml.
+ * A Cyberpunk NPC's sheet, for StatblockList.astro. What's on it comes from npcs.yaml and everyday-people.yaml, in
+ * src/content/cyberpunk/. To send somebody to one, link to /cyberpunk/statblocks/#eagle.
  * The look is the cyberpets' sheet on Akkadia Brew (theme.css section 8 here).
  */
-import { getEntry } from 'astro:content';
+import type { Npc } from '~/lib/cp-statblocks';
 
 interface Props {
-	name: string;
+	npc: Npc;
 }
-const entry = await getEntry('cpNpcs', Astro.props.name);
-if (!entry) throw new Error(`NpcSheet: there's no "${Astro.props.name}" in src/content/cyberpunk/npcs.yaml.`);
-const npc = entry.data;
+const { npc } = Astro.props;
 const STATS = ['INT', 'REF', 'DEX', 'TECH', 'COOL', 'WILL', 'MOVE', 'BODY', 'EMP'];
 const PLAYERS = 'https://anzurecrescent.github.io/akkadia-brew';
 /** Escapes the text, then does links. A link that starts with / goes to Akkadia Brew. */

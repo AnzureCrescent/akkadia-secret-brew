@@ -1,0 +1,67 @@
+# What a dead person had in their Subdermal Pocket. The fields are explained in subway.yaml.
+
+name: Subdermal pocket
+place: true
+intro: |-
+  [Subdermal Pockets](/cyberpunk/cyberware/external/#subdermal-pocket). 2"x4" pocket, hidden in the skin, flesh zipper. OK. But what do people really put in their pockets? Here's a not-entirely-serious list of 20 things you could find in a dead person's subdermal pocket, in case your Players ask what's in their pockets after they waste a poor fuck in the Combat Zones.
+entries:
+  - name: Lottery ticket
+    text: |-
+      A winning Body Lottery ticket. Or what would have been a winning Body Lottery ticket if you hadn't shot them and added them to the city death toll. Oops.
+  - name: Family pictures
+    text: |-
+      Family pictures. But not their family pictures. No, pictures of several families. Some bloodstained. Looks like they're a collector. Who, and why?
+  - name: Condoms and lube
+    text: |-
+      Non-latex condoms or dental dams and a couple packets of lube. Play safe, choombas, wrap it before you tap it. Flavor of lube is entirely up to the GM.
+  - name: Bees
+    text: |-
+      Bees. The fuck, you say. Well, a single genegineered queen bee, kept in a cryostasis box the size of a matchbox. Labeled "Biotechnica". Is that buzzing you hear in the background?
+  - name: Synthcoke
+    text: |-
+      A small plastic vial of [synthcoke](/cyberpunk/drugs/#synthcoke). Sniffle snort.
+  - name: A bug
+    text: |-
+      A bug. No, not the insect. A small listening device. It's still recording. Quick, get the data before it overwrites its available storage space!
+  - name: Gold ring
+    text: |-
+      A scratched gold ring engraved on the inside with a date and two sets of initials.
+  - name: Shark tooth
+    text: |-
+      A small, fossilized shark tooth. A souvenir from the beach, maybe.
+  - name: Breath mints
+    text: |-
+      Breath mints. Slightly melty from body heat, each of them stuck to their wrapper. Spearmint-flavored.
+  - name: Pebble
+    text: |-
+      A completely unremarkable pebble, until you get it appraised at a jeweler's. Then you find out it's a rough gemstone. Valuation entirely up to GM.
+  - name: Lipstick
+    text: |-
+      A half-used stick of Rouge Noire lipstick, 50eb (Costly) at retail.
+  - name: Micro survival kit
+    text: |-
+      A micro survival kit in a tin that used to hold candy. Matches. Mylar blanket. Fishing wire and fish hooks. Tiny scalpel blades. Thread. Needles. Button compass.
+  - name: Piano wire
+    text: |-
+      A length of rusty piano wire, the ends looped over rough pieces of disposable chopsticks. Wait. That's not rust.
+  - name: False identity documents
+    text: |-
+      False identity documents for the decedent, covering several nearby areas. Passports, driver's ID, and so forth.
+  - name: Old letter
+    text: |-
+      A paper letter, handwritten, folded and refolded many times. Age has reduced the paperfax to the consistency of tissue paper. GM's discretion as to author and contents.
+  - name: Solid perfume
+    text: |-
+      A small aluminum tin of solid perfume that smells spicy, floral, and lush. 20eb (Everyday) at retail.
+  - name: Single earring
+    text: |-
+      A single plastic earring. Maybe they misplaced its twin?
+  - name: Cyanide vial
+    text: |-
+      An unmarked cyanide vial. Rubber over glass. Bite to break, ingest, and die. Looks like you beat them to it, though.
+  - name: Porcelain box
+    text: |-
+      A small porcelain box the color of heartache, with a wax replica of a human finger in it.
+  - name: Pawnshop receipt
+    text: |-
+      A pawnshop receipt for a small item less than 50eb.

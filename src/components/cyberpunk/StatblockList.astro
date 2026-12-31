@@ -1,0 +1,121 @@
+---
+/**
+ * /cyberpunk/statblocks/: every Cyberpunk sheet in one table (src/lib/cp-statblocks.ts). The list starts with the generic
+ * ones, and "Named people" puts the named ones on top. A search looks through everybody, whatever the box says.
+ * Rows stay open until closed, to keep an encounter in view. #hornet and #dive-bar-bartender open their sheet.
+ * What a named person does and where they are come live from Akkadia Brew's city.json, like the map.
+ */
+import DroneSheet from './DroneSheet.astro';
+import NpcSheet from './NpcSheet.astro';
+import { getStatblocks } from '~/lib/cp-statblocks';
+import { slug } from '~/lib/slug';
+
+const rows = await getStatblocks();
+const CITY = 'https://anzurecrescent.github.io/akkadia-brew/cyberpunk/night-city/city.json';
+---
+
+<div class="ab-finder ab-cpsb" data-cpsb data-src={CITY} data-pagefind-ignore>
+	<div class="ab-finder__tools">
+		<input class="ab-input" type="search" data-q placeholder="Search, e.g. Bouncer, Hornet, Fixer or Forgery" aria-label="Search statblocks" />
+		<label class="ab-cpsb__check"><input type="checkbox" data-named autocomplete="off" /> Named people</label>
+		<button type="button" class="ab-sbfinder__close" data-close hidden></button>
+		<span class="ab-count" data-count aria-live="polite"></span>
+	</div>
+	<div class="ab-sbtable">
+		<div class="ab-sbrow ab-sbrow--head" aria-hidden="true"><span>Name</span><span>Role</span><span>Where</span><span>HP</span></div>
+		{rows.map((r) => (
+			<details class="ab-sb" id={r.id} data-name={r.name} data-is-named={r.named ? '' : undefined} data-text={r.words}>
+				<summary class="ab-sbrow">
+					<span class="ab-sbrow__name">{r.name}{r.kind && <small>{r.kind}</small>}</span>
+					<span>{r.role}</span>
+					<span data-where>{r.where ?? '—'}</span>
+					<span class="ab-sbrow__n" data-sdp={r.drone ? "" : undefined}>{r.hp}</span>
+				</summary>
+				<div class="ab-sb__body">
+					{r.people && r.people.length > 1 && (
+						<div class="ab-cpsb__versions" role="group" aria-label={`Versions of the ${r.name}`}>
+							{r.people.map((p, i) => <button type="button" data-version={slug(p.name)} aria-pressed={String(i === 0)}>{p.name}</button>)}
+						</div>
+					)}
+					{r.people?.map((p, i) => <div data-sheet={slug(p.name)} hidden={i > 0}><NpcSheet npc={p} /></div>)}
+					{r.drone && <DroneSheet drone={r.drone} />}
+				</div>
+			</details>
+		))}
+		<p class="ab-sbtable__empty" data-empty hidden>Nobody fits that.</p>
+	</div>
+</div>
+
+<script>
+	const plain = (s: string) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'").toLowerCase();
+	const root = document.querySelector<HTMLElement>('[data-cpsb]');
+	if (root) {
+		const get = <T extends HTMLElement>(name: string) => root.querySelector<T>(`[data-${name}]`)!;
+		const rows = [...root.querySelectorAll<HTMLDetailsElement>('details.ab-sb')];
+		const q = get<HTMLInputElement>('q');
+		const named = get<HTMLInputElement>('named');
+		const close = get<HTMLButtonElement>('close');
+
+		const draw = () => {
+			const words = plain(q.value).split(/\s+/).filter(Boolean);
+			let shown = 0;
+			let open = 0;
+			for (const row of rows) {
+				const ok = words.length ? words.every((w) => row.dataset.text!.includes(w)) : named.checked || row.dataset.isNamed === undefined;
+				row.hidden = !ok && !row.open;
+				if (ok) shown++;
+				if (row.open) open++;
+			}
+			get('empty').hidden = shown > 0 || open > 0;
+			get('count').textContent = `${shown} statblock${shown === 1 ? '' : 's'}`;
+			close.hidden = !open;
+			close.textContent = open === 1 ? 'Close the open one' : `Close all ${open}`;
+		};
+		const pick = (row: HTMLElement, version: string) => {
+			for (const b of row.querySelectorAll<HTMLElement>('[data-version]')) b.setAttribute('aria-pressed', String(b.dataset.version === version));
+			for (const s of row.querySelectorAll<HTMLElement>('[data-sheet]')) s.hidden = s.dataset.sheet !== version;
+		};
+		for (const row of rows) {
+			row.addEventListener('toggle', draw);
+			for (const b of row.querySelectorAll<HTMLElement>('[data-version]')) b.addEventListener('click', () => pick(row, b.dataset.version!));
+		}
+		q.addEventListener('input', draw);
+		named.addEventListener('change', draw);
+		close.addEventListener('click', () => {
+			for (const row of rows) row.open = false;
+			draw();
+		});
+
+		const go = () => {
+			const id = decodeURIComponent(location.hash.slice(1));
+			const row = rows.find((r) => r.id === id || [...r.querySelectorAll<HTMLElement>('[data-version]')].some((b) => b.dataset.version === id));
+			if (!row) return;
+			if (row.id !== id) pick(row, id);
+			row.hidden = false;
+			row.open = true;
+			draw();
+			row.scrollIntoView();
+		};
+		addEventListener('hashchange', go);
+		draw();
+		go();
+
+		// If Akkadia Brew is down, the sheets still work: only the jobs and places are missing.
+		fetch(root.dataset.src!)
+			.then((r) => (r.ok ? r.json() : Promise.reject()))
+			.then((city: { people: { name: string; kind?: string; place?: string; gang?: string }[] }) => {
+				const byName = new Map(city.people.map((p) => [p.name, p]));
+				for (const row of rows) {
+					const p = byName.get(row.dataset.name!);
+					if (!p) continue;
+					const name = row.querySelector('.ab-sbrow__name')!;
+					if (p.kind && !name.querySelector('small')) name.append(Object.assign(document.createElement('small'), { textContent: p.kind }));
+					const where = p.place ?? p.gang;
+					if (where) row.querySelector('[data-where]')!.textContent = where;
+					row.dataset.text += ` ${plain([p.kind, p.place, p.gang].filter(Boolean).join(' '))}`;
+				}
+				draw();
+			})
+			.catch(() => {});
+	}
+</script>
