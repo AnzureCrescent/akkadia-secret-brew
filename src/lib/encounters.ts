@@ -12,7 +12,9 @@ export async function getEncounters() {
 	};
 	const byName = new Map(lists.map((l) => [l.name, l]));
 	if (new Set(lists.map((l) => slug(l.name))).size !== lists.length) stop('two lists have the same name.');
-	const sheets = new Set((await getStatblocks()).flatMap((r) => [r.name, ...(r.people?.map((p) => p.name) ?? [])]));
+	const statblocks = await getStatblocks();
+	const sheets = new Set(statblocks.flatMap((r) => [r.name, ...(r.people?.map((p) => p.name) ?? [])]));
+	for (const p of statblocks.flatMap((r) => r.people ?? [])) if (p.roll && !byName.has(p.roll)) stop(`the sheet "${p.name}" rolls on "${p.roll}", and there's no list with that name.`);
 	for (const list of lists)
 		for (const e of list.entries) {
 			const at = `"${e.name}" in "${list.name}"`;

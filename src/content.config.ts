@@ -148,6 +148,22 @@ export const collections = {
 			versions: z.array(z.strictObject({ ...npc, combat: z.number().int(), attacks: z.array(z.strictObject(attack)).min(1), without: text }).partial().required({ name: true })).default([]),
 		}),
 	}),
+	/** src/content/cyberpunk/enemies.yaml (see its header): the book's enemies, each with all its sheets. */
+	cpEnemies: defineCollection({
+		loader: file('./src/content/cyberpunk/enemies.yaml', {
+			parser: (raw) => (parse(raw) ?? []).map((enemy: Record<string, unknown>) => ({ ...enemy, id: String(enemy.name) })),
+		}),
+		schema: z.strictObject({
+			id: text,
+			name: text,
+			sheets: z.array(z.strictObject({
+				...npc,
+				death: z.number().int().positive(),
+				attacks: z.array(z.strictObject({ ...attack, base: z.number().int() })).min(1),
+				roll: text.optional(),
+			})).min(1),
+		}),
+	}),
 	/** src/content/cyberpunk/npc-drones.yaml (see its header): the drones of /cyberpunk/statblocks/. */
 	cpNpcDrones: defineCollection({
 		loader: file('./src/content/cyberpunk/npc-drones.yaml', {

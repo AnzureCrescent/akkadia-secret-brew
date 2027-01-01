@@ -1,10 +1,12 @@
 ---
 /**
- * A Cyberpunk NPC's sheet, for StatblockList.astro. What's on it comes from npcs.yaml and everyday-people.yaml, in
+ * A Cyberpunk NPC's sheet, for StatblockList.astro. What's on it comes from npcs.yaml, everyday-people.yaml and enemies.yaml, in
  * src/content/cyberpunk/. To send somebody to one, link to /cyberpunk/statblocks/#eagle.
  * The look is the cyberpets' sheet on Akkadia Brew (theme.css section 8 here).
  */
 import type { Npc } from '~/lib/cp-statblocks';
+import { slug } from '~/lib/slug';
+import { withBase } from '~/lib/url';
 
 interface Props {
 	npc: Npc;
@@ -67,4 +69,5 @@ const armor = [
 	{npc.gear && <><p class="ab-sheet__bar">Gear</p><p class="ab-sheet__text" set:html={inline(npc.gear)} /></>}
 	{npc.cyberware && <><p class="ab-sheet__bar">Cyberware</p><p class="ab-sheet__text" set:html={inline(npc.cyberware)} /></>}
 	{npc.notes?.map((n) => <p class="ab-sheet__note" set:html={inline(n)} />)}
+	{npc.roll && <p class="ab-sheet__note">Roll for <a href={withBase(`cyberpunk/encounters/#${slug(npc.roll)}`)}>{npc.roll}</a>.</p>}
 </div>

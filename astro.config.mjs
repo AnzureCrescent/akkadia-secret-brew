@@ -88,6 +88,7 @@ export default defineConfig({
 						{ label: 'Night Markets', slug: 'cyberpunk/night-markets' },
 						{ label: 'Apps', slug: 'cyberpunk/apps' },
 						{ label: 'Tech Upgrades', slug: 'cyberpunk/tech-upgrades' },
+						{ label: 'Weapons', slug: 'cyberpunk/weapons' },
 						soon('NPCs', '/cyberpunk/'),
 						{ label: 'Statblocks', slug: 'cyberpunk/statblocks' },
 					],

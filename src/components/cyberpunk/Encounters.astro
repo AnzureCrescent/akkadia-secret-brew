@@ -25,7 +25,7 @@ const bare = (l: (typeof lists)[number]) => l.entries.length === 1 && !l.entries
 	{lists.map((l) => (
 		<section hidden={bare(l)}>
 			<h2 id={slug(l.name)}>{l.name} <small>1d{l.entries.length}</small></h2>
-			{l.intro && <p set:html={html(l.intro)} />}
+			{l.intro?.split(/\n\s*\n/).map((p) => <p set:html={html(p)} />)}
 			<div class="ab-enc__list" data-list={slug(l.name)}>
 				{l.entries.map((e, i) => (
 					<details class="ab-sb" data-to={e.roll && slug(e.roll)}>

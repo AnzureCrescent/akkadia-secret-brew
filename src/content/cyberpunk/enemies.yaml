@@ -1,0 +1,471 @@
+# The book's enemies for /cyberpunk/statblocks/: Mooks, Lieutenants, Mini-Bosses and Bosses, with their hardened versions.
+# One entry per enemy, with every sheet it has under sheets:. Each sheet gets a button, and the first one opens first, so
+# the core book's goes on top and the hardened ones under it. Every sheet is written whole.
+#   name:   the enemy, as the row says it; each name can be used once
+#   sheets: the fields of npcs.yaml (name, level, role, hp, stats, death, attacks, head, body, skills, gear, cyberware,
+#           notes), plus:
+#     roll: a list of the Encounters page to roll on for this one, like its tactics (optional)
+# The stats are INT, REF, DEX, TECH, COOL, WILL, MOVE, BODY, EMP. Put a text in "quotes" if it has a comma or a colon.
+
+- name: Arasaka Assassin
+  sheets:
+    - name: Hardened Arasaka Assassin
+      level: Hardened Mini-Boss
+      role: "Solo (Combat Awareness 6)"
+      hp: 50
+      stats: [6, 8, 8, 6, 5, 8, 8, 8, 5]
+      death: 8
+      attacks:
+        - { name: "Heavy Melee Weapon (EQ)", skill: Melee Weapon, base: 17, rof: 2, dmg: 3d6 }
+        - { name: "Karate", skill: Martial Arts (Karate), base: 16, rof: 2, dmg: 3d6 }
+      head: { armor: "Light Armorjack", sp: 11 }
+      body: { armor: "Light Armorjack", sp: 11 }
+      skills: "Athletics 10; Brawling 16; Concentration 10; Conversation 7; Education 8; Evasion 16; First Aid 8; Human Perception 7; Interrogation 13; Language (Native) 10; Language (Streetslang) 8; Local Expert (Your Home) 8; Martial Arts (Karate) 16; Melee Weapon 16; Perception 8; Persuasion 7; Resist Torture & Drugs 16; Stealth 16; Tactics 14"
+      gear: "Light Armorjack, Heavy Melee Weapon (EQ), 1x Smoke Grenade"
+      cyberware: "2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv)), [Neuroport](/cyberpunk/cyberware/neuralware/#neuroport) (with [Sandevistan](/cyberpunk/cyberware/neuralware/#sandevistan))"
+      notes:
+        - "Keep it for when the players do something you didn’t expect. It’s a hard fight that slows everything down while you think."
+        - "Balanced for a hardened crew, one for every 3 edgerunners. A crew that isn’t hardened can die here, and so can one that gets several in the same job."
+      roll: Hardened Mini-Boss promotions
+
+- name: Bodyguard
+  sheets:
+    - name: Bodyguard
+      level: Mook
+      hp: 35
+      stats: [3, 6, 5, 2, 4, 4, 4, 6, 3]
+      death: 6
+      attacks:
+        - { name: "Shotgun (Poor)", skill: Shoulder Arms, base: 10, rof: 1, dmg: 5d6 }
+        - { name: "Very Heavy Pistol", skill: Handgun, base: 10, rof: 1, dmg: 4d6 }
+      head: { armor: "Kevlar®", sp: 7 }
+      body: { armor: "Kevlar®", sp: 7 }
+      skills: "Athletics 9; Brawling 11; Concentration 6; Conversation 5; Drive Land Vehicle 10; Education 5; Endurance 9; Evasion 7; First Aid 4; Handgun 10; Human Perception 5; Interrogation 6; Language (Native) 5; Language (Streetslang) 5; Local Expert (Your Home) 5; Perception 9; Persuasion 6; Resist Torture & Drugs 8; Shoulder Arms 10; Stealth 7"
+      gear: "Kevlar®, Shotgun (Poor), 25x Basic Slug, Very Heavy Pistol, 25x Basic Ammo (Very Heavy Pistol), [Radio Communicator](/cyberpunk/gear/#radio-communicator)"
+      notes:
+        - "An edgerunner can take one of these. Send as many as there are in the crew, and the crew probably wins."
+      roll: Mook Encounter Complications
+    - name: Hardened Bodyguard
+      level: Hardened Mook
+      hp: 40
+      stats: [4, 6, 6, 2, 4, 4, 5, 7, 3]
+      death: 7
+      attacks:
+        - { name: "Shotgun (Poor)", skill: Shoulder Arms, base: 10, rof: 1, dmg: 5d6 }
+        - { name: "Unarmed", skill: Brawling, base: 13, rof: 2, dmg: 3d6 }
+      head: { armor: "Light Armorjack", sp: 11 }
+      body: { armor: "Light Armorjack", sp: 11 }
+      skills: "Athletics 9; Brawling 13; Concentration 6; Conversation 5; Drive Land Vehicle 10; Education 6; Endurance 9; Evasion 8; First Aid 4; Human Perception 5; Interrogation 6; Language (Native) 8; Language (Streetslang) 6; Local Expert (Your Home) 6; Perception 10; Persuasion 6; Resist Torture & Drugs 8; Shoulder Arms 10; Stealth 8"
+      gear: "Light Armorjack, Shotgun (Poor), 25x Basic Slug, [Radio Communicator](/cyberpunk/gear/#radio-communicator)"
+      roll: Mook Encounter Complications
+
+- name: Boosterganger
+  sheets:
+    - name: Boosterganger
+      level: Mook
+      hp: 20
+      stats: [2, 6, 5, 2, 4, 2, 4, 2, 3]
+      death: 2
+      attacks:
+        - { name: "Very Heavy Pistol (Poor)", skill: Handgun, base: 12, rof: 1, dmg: 4d6 }
+        - { name: "Rippers", skill: Melee Weapon, base: 11, rof: 2, dmg: 2d6 }
+      head: { armor: "Leathers", sp: 4 }
+      body: { armor: "Leathers", sp: 4 }
+      skills: "Athletics 9; Brawling 9; Conceal & Reveal 4; Concentration 4; Conversation 5; Drive Land Vehicle 10; Education 4; Endurance 6; Evasion 7; First Aid 4; Handgun 12; Human Perception 5; Interrogation 6; Language (Native) 4; Language (Streetslang) 4; Local Expert (Your Home) 4; Melee Weapon 11; Perception 6; Persuasion 6; Resist Torture & Drugs 4; Stealth 7"
+      gear: "Leathers, Very Heavy Pistol (Poor), 30x Basic Ammo (Very Heavy Pistol), [Disposable Cell Phone](/cyberpunk/gear/#disposable-cell-phone)"
+      cyberware: "[Rippers](/cyberpunk/cyberware/cyberarms/#rippers), [Techhair](/cyberpunk/cyberware/fashionware/#techhair)"
+      notes:
+        - "An edgerunner can take one of these. Send as many as there are in the crew, and the crew probably wins."
+      roll: Mook Encounter Complications
+    - name: Hardened Boosterganger
+      level: Hardened Mook
+      hp: 30
+      stats: [4, 6, 5, 2, 4, 4, 6, 4, 3]
+      death: 4
+      attacks:
+        - { name: "Very Heavy Pistol (Poor)", skill: Handgun, base: 12, rof: 1, dmg: 4d6 }
+        - { name: "Wolvers", skill: Melee Weapon, base: 12, rof: 2, dmg: 3d6 }
+      head: { armor: "Leathers", sp: 4 }
+      body: { armor: "Leathers", sp: 4 }
+      skills: "Athletics 9; Brawling 9; Conceal & Reveal 6; Concentration 8; Conversation 5; Drive Land Vehicle 10; Education 6; Endurance 6; Evasion 7; First Aid 4; Handgun 12; Human Perception 5; Interrogation 6; Language (Native) 8; Language (Streetslang) 6; Local Expert (Your Home) 6; Melee Weapon 12; Perception 8; Persuasion 6; Resist Torture & Drugs 8; Stealth 7"
+      gear: "Leathers, Very Heavy Pistol (Poor), 30x Basic Ammo (Very Heavy Pistol), [Disposable Cell Phone](/cyberpunk/gear/#disposable-cell-phone), 1x [Black Lace](/cyberpunk/drugs/#black-lace)"
+      cyberware: "[Wolvers](/cyberpunk/cyberware/cyberarms/#wolvers), [Techhair](/cyberpunk/cyberware/fashionware/#techhair)"
+      roll: Mook Encounter Complications
+
+- name: Cyberpsycho
+  sheets:
+    - name: Cyberpsycho
+      level: Boss
+      hp: 55
+      stats: [5, 8, 8, 5, 4, 7, 8, 10, 0]
+      death: 10
+      attacks:
+        - { name: "Popup Grenade Launcher", skill: Heavy Weapons, base: 14, rof: 1, dmg: 6d6 }
+        - { name: "Popup Heavy SMG", skill: Handgun, base: 12, rof: 1, dmg: 3d6 }
+        - { name: "Cybersnake", skill: Melee Weapon, base: 17, rof: 1, dmg: 4d6 }
+        - { name: "Wolvers", skill: Melee Weapon, base: 17, rof: 2, dmg: 3d6 }
+      head: { armor: "Subdermal Armor", sp: 11 }
+      body: { armor: "Subdermal Armor", sp: 11 }
+      skills: "Athletics 16; Autofire 14; Basic Tech 11; Brawling 15; Concentration 6; Conversation 2; Drive Land Vehicle 10; Education 7; Endurance 10; Evasion 13; First Aid 6; Handgun 12; Heavy Weapons 14; Human Perception 2; Interrogation 13; Language (Native) 7; Language (Streetslang) 7; Local Expert (Your Home) 7; Melee Weapon 17; Perception 9; Persuasion 6; Resist Torture & Drugs 15; Stealth 10; Tracking 10"
+      gear: "2x Armor-Piercing Grenade, 100x Basic Ammo (Heavy Pistol)"
+      cyberware: "2x [Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) (with 2x [Popup Grenade Launcher](/cyberpunk/cyberware/cyberarms/#popup-grenade-launcher), [Popup Ranged Weapon](/cyberpunk/cyberware/cyberarms/#popup-ranged-weapon) holding the Heavy SMG, and [Wolvers](/cyberpunk/cyberware/cyberarms/#wolvers)), 2x [Cyberleg](/cyberpunk/cyberware/cyberlegs/#cyberleg) (each with [Jump Booster](/cyberpunk/cyberware/cyberlegs/#jump-booster)), [Cybersnake](/cyberpunk/cyberware/internal/#cybersnake), [Grafted Muscle and Bone Lace](/cyberpunk/cyberware/internal/#grafted-muscle-and-bone-lace), [Neuroport](/cyberpunk/cyberware/neuralware/#neuroport) (with [Pain Editor](/cyberpunk/cyberware/neuralware/#pain-editor)), [Subdermal Armor](/cyberpunk/cyberware/external/#subdermal-armor)"
+      notes:
+        - "A whole boss fight alone. Only send it when you’re sure the crew can take it."
+        - "With the Pain Editor, being Seriously Wounded does nothing to them."
+
+- name: Executive Protection
+  sheets:
+    - name: Hardened Executive Protection
+      level: Hardened Mini-Boss
+      role: "Solo (Combat Awareness 6)"
+      hp: 60
+      stats: [7, 8, 8, 8, 7, 8, 5, 12, 4]
+      death: 12
+      attacks:
+        - { name: "Judo", skill: Martial Arts (Judo), base: 16, rof: 2, dmg: 4d6 }
+      head: { armor: "Light Armorjack", sp: 11 }
+      body: { armor: "Light Armorjack", sp: 11 }
+      skills: "Athletics 10; Brawling 16; Concentration 12; Conversation 10; Education 9; Electronics & Security Tech 16; Evasion 14; First Aid 10; Human Perception 10; Language (Native) 11; Language (Streetslang) 9; Local Expert (Your Home) 9; Martial Arts (Judo) 16; Paramedic 16; Perception 9; Personal Grooming 14; Persuasion 9; Stealth 10"
+      gear: "Light Armorjack, Agent, [Radio Communicator](/cyberpunk/gear/#radio-communicator)"
+      cyberware: "[Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [MicroVideo](/cyberpunk/cyberware/cyberoptics/#microvideo)), [Grafted Muscle and Bone Lace](/cyberpunk/cyberware/internal/#grafted-muscle-and-bone-lace), implanted [Linear Frame Σ (Sigma)](/cyberpunk/cyberware/linear-frames/#linear-frame-sigma)"
+      notes:
+        - "Keep it for when the players do something you didn’t expect. It’s a wall in their way for a while, and the story keeps moving."
+        - "Balanced for a hardened crew, one for every 3 edgerunners. A crew that isn’t hardened can die here, and so can one that gets several in the same job."
+      roll: Hardened Mini-Boss promotions
+
+- name: Militech Veteran
+  sheets:
+    - name: Hardened Militech Veteran
+      level: Hardened Mini-Boss
+      role: "Solo (Combat Awareness 6)"
+      hp: 55
+      stats: [6, 8, 8, 6, 5, 8, 7, 10, 4]
+      death: 10
+      attacks:
+        - { name: "Assault Rifle", skill: Shoulder Arms, base: 16, rof: 1, dmg: 5d6 }
+        - { name: "Shotgun Underbarrel", skill: Shoulder Arms, base: 16, rof: 1, dmg: 5d6 }
+        - { name: "Heavy Pistol", skill: Handgun, base: 16, rof: 2, dmg: 3d6 }
+      head: { armor: "Light Armorjack", sp: 11 }
+      body: { armor: "Light Armorjack", sp: 11 }
+      skills: "Athletics 16; Brawling 16; Concentration 10; Conversation 6; Education 8; Evasion 16; First Aid 8; Handgun 16; Human Perception 6; Interrogation 13; Language (Native) 10; Language (Streetslang) 8; Local Expert (Your Home) 8; Paramedic 10; Perception 8; Persuasion 7; Resist Torture & Drugs 16; Shoulder Arms 16; Stealth 10; Tactics 14"
+      gear: "Light Armorjack, Assault Rifle with a [Shotgun Underbarrel](/cyberpunk/weapons/attachments/#shotgun-underbarrel), 10x Armor-Piercing Ammo (Rifle), 10x Armor-Piercing Slug, Heavy Pistol, 10x Armor-Piercing Ammo (Heavy Pistol), 4x [Black Lace](/cyberpunk/drugs/#black-lace), [Radio Communicator](/cyberpunk/gear/#radio-communicator)"
+      cyberware: "[Grafted Muscle and Bone Lace](/cyberpunk/cyberware/internal/#grafted-muscle-and-bone-lace)"
+      notes:
+        - "Balanced for a hardened crew, one for every 3 edgerunners. A crew that isn’t hardened can die here, and so can one that gets several in the same job."
+      roll: Hardened Mini-Boss promotions
+
+- name: Netrunner
+  sheets:
+    - name: Netrunner
+      level: Lieutenant
+      role: "Netrunner (Interface 4)"
+      hp: 30
+      stats: [7, 5, 4, 7, 4, 5, 5, 3, 4]
+      death: 3
+      attacks:
+        - { name: "Very Heavy Pistol", skill: Handgun, base: 10, rof: 1, dmg: 4d6 }
+      head: { armor: "Bodyweight Suit", sp: 11 }
+      body: { armor: "Bodyweight Suit", sp: 11 }
+      skills: "Athletics 9; Basic Tech 13; Brawling 6; Conceal & Reveal 11; Concentration 9; Conversation 6; Cryptography 11; Deduction 11; Education 11; Electronics & Security Tech 11; Evasion 6; First Aid 9; Forgery 13; Handgun 10; Human Perception 6; Language (Native) 9; Language (Streetslang) 9; Library Search 9; Local Expert (Your Home) 13; Perception 11; Persuasion 6; Pick Lock 11; Resist Torture & Drugs 7; Stealth 8"
+      gear: "[Bodyweight Suit](/cyberpunk/armor/#bodyweight-suit), Very Heavy Pistol, 50x Basic Ammo (Very Heavy Pistol), Flashlight, [Virtuality Goggles](/cyberpunk/gear/#virtuality-goggles), Cyberdeck ([Banhammer](/cyberpunk/netrunning/cyberdecks/#banhammer), [DeckKRASH](/cyberpunk/netrunning/cyberdecks/#deckkrash), [Eraser](/cyberpunk/netrunning/cyberdecks/#eraser), [Hellbolt](/cyberpunk/netrunning/cyberdecks/#hellbolt), [Shield](/cyberpunk/netrunning/cyberdecks/#shield), [Sword](/cyberpunk/netrunning/cyberdecks/#sword) and [Worm](/cyberpunk/netrunning/cyberdecks/#worm))"
+      cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport)"
+      notes:
+        - "Send one for every 2 edgerunners in the crew."
+    - name: Hardened Netrunner (Anti-Personnel)
+      level: Hardened Lieutenant
+      role: "Netrunner (Interface 4)"
+      hp: 40
+      stats: [7, 5, 4, 7, 4, 7, 5, 4, 4]
+      death: 4
+      attacks:
+        - { name: "Very Heavy Pistol", skill: Handgun, base: 12, rof: 1, dmg: 4d6 }
+      head: { armor: "Light Armorjack", sp: 11 }
+      body: { armor: "Light Armorjack", sp: 11 }
+      skills: &netrunner "Athletics 9; Basic Tech 13; Brawling 6; Conceal & Reveal 11; Concentration 11; Conversation 6; Cryptography 11; Deduction 11; Education 12; Electronics & Security Tech 11; Evasion 10; First Aid 9; Forgery 13; Handgun 12; Human Perception 6; Language (Native) 11; Language (Streetslang) 9; Library Search 13; Local Expert (GM’s Choice) 13; Local Expert (Your Home) 9; Perception 11; Persuasion 6; Pick Lock 11; Resist Torture & Drugs 9; Stealth 12; Tactics 12"
+      gear: "Light Armorjack, Very Heavy Pistol, 50x Basic Ammo (Very Heavy Pistol), Flashlight, [Virtuality Goggles](/cyberpunk/gear/#virtuality-goggles), Cyberdeck (2x [Armor](/cyberpunk/netrunning/cyberdecks/#armor), [Banhammer](/cyberpunk/netrunning/cyberdecks/#banhammer), [DeckKRASH](/cyberpunk/netrunning/cyberdecks/#deckkrash), 2x [Hellbolt](/cyberpunk/netrunning/cyberdecks/#hellbolt) and [Shield](/cyberpunk/netrunning/cyberdecks/#shield))"
+      cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport)"
+      roll: Hardened Lieutenant tactics
+    - name: Hardened Netrunner (Anti-Program)
+      level: Hardened Lieutenant
+      role: "Netrunner (Interface 4)"
+      hp: 40
+      stats: [7, 5, 4, 7, 4, 7, 5, 4, 4]
+      death: 4
+      attacks:
+        - { name: "Very Heavy Pistol", skill: Handgun, base: 12, rof: 1, dmg: 4d6 }
+      head: { armor: "Light Armorjack", sp: 11 }
+      body: { armor: "Light Armorjack", sp: 11 }
+      skills: *netrunner
+      gear: "Light Armorjack, Very Heavy Pistol, 50x Basic Ammo (Very Heavy Pistol), Flashlight, [Virtuality Goggles](/cyberpunk/gear/#virtuality-goggles), Cyberdeck ([Armor](/cyberpunk/netrunning/cyberdecks/#armor), [Killer](/cyberpunk/netrunning/cyberdecks/#killer), 2x [Speedy Gonzalvez](/cyberpunk/netrunning/cyberdecks/#speedy-gonzalvez) and 2x [Sword](/cyberpunk/netrunning/cyberdecks/#sword))"
+      cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport)"
+      roll: Hardened Lieutenant tactics
+
+- name: Outrider
+  sheets:
+    - name: Outrider
+      level: Mini-Boss
+      role: "Nomad (Moto 4)"
+      hp: 40
+      stats: [6, 8, 8, 3, 5, 6, 6, 6, 6]
+      death: 6
+      attacks:
+        - { name: "Assault Rifle", skill: Shoulder Arms, base: 14, rof: 1, dmg: 5d6 }
+        - { name: "Very Heavy Pistol", skill: Handgun, base: 14, rof: 1, dmg: 4d6 }
+        - { name: "Light Melee Weapon", skill: Melee Weapon, base: 12, rof: 2, dmg: 1d6 }
+      head: { armor: "Light Armorjack", sp: 11 }
+      body: { armor: "Light Armorjack", sp: 11 }
+      skills: "Animal Handling 8; Athletics 14; Autofire 12; Basic Tech 5; Brawling 14; Concentration 10; Conversation 6; Criminology 10; Drive Land Vehicle 14; Education 8; Endurance 10; Evasion 14; First Aid 5; Handgun 14; Human Perception 8; Land Vehicle Tech 7; Language (Native) 8; Language (Streetslang) 8; Local Expert (Badlands) 10; Local Expert (Your Home) 8; Melee Weapon 12; Perception 14; Persuasion 7; Resist Torture & Drugs 12; Shoulder Arms 14; Stealth 12; Streetwise 9; Tracking 10"
+      gear: "Light Armorjack, Assault Rifle, 60x Basic Ammo (Rifle), Very Heavy Pistol, 40x Basic Ammo (Very Heavy Pistol), Light Melee Weapon, 2x Handcuffs, [Homing Tracers](/cyberpunk/gear/#homing-tracer), [Radio Communicator](/cyberpunk/gear/#radio-communicator)"
+      cyberware: "[Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite) (with [Amplified Hearing](/cyberpunk/cyberware/cyberaudio/#amplified-hearing)), [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [Targeting Scope](/cyberpunk/cyberware/cyberoptics/#targeting-scope) and [TeleOptics](/cyberpunk/cyberware/cyberoptics/#teleoptics)), [Neuroport](/cyberpunk/cyberware/neuralware/#neuroport)"
+      notes:
+        - "Send one for every 3 edgerunners in the crew."
+    - name: Hardened Outrider
+      level: Hardened Mini-Boss
+      role: "Nomad (Moto 6)"
+      hp: 50
+      stats: [6, 8, 8, 5, 7, 8, 6, 8, 6]
+      death: 8
+      attacks:
+        - { name: "Heavy Melee Weapon (EQ)", skill: Melee Weapon, base: 17, rof: 2, dmg: 3d6 }
+        - { name: "Assault Rifle", skill: Shoulder Arms, base: 16, rof: 1, dmg: 5d6 }
+      head: { armor: "Light Armorjack", sp: 11 }
+      body: { armor: "Light Armorjack", sp: 11 }
+      skills: "Air Vehicle Tech 11; Athletics 10; Autofire 16; Brawling 16; Concentration 10; Conversation 8; Drive Land Vehicle 20; Education 8; Evasion 16; First Aid 7; Human Perception 8; Land Vehicle Tech 11; Language (Native) 10; Language (Streetslang) 8; Local Expert (Badlands) 14; Local Expert (Your Home) 8; Melee Weapon 16; Perception 8; Persuasion 9; Pilot Air Vehicle 14; Pilot Sea Vehicle 20; Resist Torture & Drugs 16; Sea Vehicle Tech 11; Shoulder Arms 16; Stealth 14; Wilderness Survival 14"
+      gear: "Light Armorjack, Heavy Melee Weapon (EQ), Assault Rifle with a [Drum Magazine](/cyberpunk/weapons/attachments/#drum-magazine), 100x Basic Ammo (Rifle), [Homing Tracers](/cyberpunk/gear/#homing-tracer), [Radio Communicator](/cyberpunk/gear/#radio-communicator), [Roadbike](/cyberpunk/vehicles/land/#roadbike) with [Armored Chassis](/cyberpunk/vehicles/#armored-chassis), [Bulletproof Glass](/cyberpunk/vehicles/#bulletproof-glass) and [NOS](/cyberpunk/vehicles/#nos), Jet Ski with [Bulletproof Glass](/cyberpunk/vehicles/#bulletproof-glass) (kept with the family)"
+      cyberware: "[Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite) (with [Amplified Hearing](/cyberpunk/cyberware/cyberaudio/#amplified-hearing)), [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [Targeting Scope](/cyberpunk/cyberware/cyberoptics/#targeting-scope) and [TeleOptics](/cyberpunk/cyberware/cyberoptics/#teleoptics)), [Neuroport](/cyberpunk/cyberware/neuralware/#neuroport)"
+      notes:
+        - "The Skill bases already have the bonus from Moto."
+        - "Balanced for a hardened crew, one for every 3 edgerunners. A crew that isn’t hardened can die here, and so can one that gets several in the same job."
+      roll: Hardened Mini-Boss promotions
+
+- name: Pyro
+  sheets:
+    - name: Pyro
+      level: Mini-Boss
+      role: "Solo (Combat Awareness 4)"
+      hp: 35
+      stats: [5, 8, 6, 7, 4, 4, 6, 5, 3]
+      death: 5
+      attacks:
+        - { name: "Flamethrower", skill: Heavy Weapons, base: 14, rof: 1, dmg: 3d6 }
+        - { name: "Heavy Pistol", skill: Handgun, base: 14, rof: 2, dmg: 3d6 }
+        - { name: "Heavy Melee Weapon", skill: Melee Weapon, base: 13, rof: 2, dmg: 3d6 }
+      head: { armor: "Light Armorjack", sp: 11 }
+      body: { armor: "Light Armorjack", sp: 11 }
+      skills: "Athletics 11; Basic Tech 12; Brawling 10; Concentration 8; Conversation 5; Demolitions 13; Drive Land Vehicle 10; Education 7; Evasion 13; First Aid 9; Handgun 14; Heavy Weapons 14; Human Perception 5; Interrogation 10; Language (Native) 7; Language (Streetslang) 7; Local Expert (Your Home) 7; Melee Weapon 13; Perception 12; Persuasion 6; Resist Torture & Drugs 14; Science (Chemistry) 10; Stealth 10; Streetwise 8; Tactics 8"
+      gear: "Light Armorjack, [Flamethrower](/cyberpunk/weapons/shoulder-arms/#flamethrower), 8x Incendiary Shotgun Shell, Heavy Pistol, 50x Basic Ammo (Heavy Pistol), Heavy Melee Weapon, 1x Incendiary Grenade, 1x Flashbang Grenade"
+      cyberware: "[Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite) (with [Level Damper](/cyberpunk/cyberware/cyberaudio/#level-damper)), 2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [Anti-Dazzle](/cyberpunk/cyberware/cyberoptics/#anti-dazzle)), [Nasal Filters](/cyberpunk/cyberware/internal/#nasal-filters)"
+      notes:
+        - "Send one for every 3 edgerunners in the crew."
+    - name: Hardened Pyro
+      level: Hardened Mini-Boss
+      role: "Solo (Combat Awareness 4), Tech (Upgrade Specialty 2, Fabrication Specialty 1, Invention Specialty 1)"
+      hp: 50
+      stats: [8, 8, 8, 8, 5, 8, 6, 8, 2]
+      death: 8
+      attacks:
+        - { name: "Flamethrower (EQ)", skill: Heavy Weapons, base: 17, rof: 1, dmg: 3d6 }
+        - { name: "Rocket Launcher (Poor)", skill: Heavy Weapons, base: 16, rof: 1, dmg: 8d6 }
+      head: { armor: "Light Armorjack", sp: 11 }
+      body: { armor: "Light Armorjack", sp: 11 }
+      skills: "Athletics 10; Brawling 16; Concentration 10; Conversation 4; Demolitions 16; Education 12; Evasion 16; First Aid 10; Heavy Weapons 16; Human Perception 4; Language (Native) 12; Language (Streetslang) 10; Local Expert (Your Home) 10; Perception 10; Persuasion 7; Resist Torture & Drugs 16; Science (Chemistry) 16; Stealth 10; Weaponstech 16"
+      gear: "Light Armorjack, [Flamethrower](/cyberpunk/weapons/shoulder-arms/#flamethrower) (EQ), 16x Incendiary Shotgun Shell, Rocket Launcher (Poor), 1x Incendiary Rocket, 1x Flashbang Grenade, 4x [Synthcoke](/cyberpunk/drugs/#synthcoke)"
+      cyberware: "[Cyberaudio Suite](/cyberpunk/cyberware/cyberaudio/#cyberaudio-suite) (with [Level Damper](/cyberpunk/cyberware/cyberaudio/#level-damper)), 2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [Anti-Dazzle](/cyberpunk/cyberware/cyberoptics/#anti-dazzle)), [Artificial Shoulder Mount](/cyberpunk/cyberware/cyberarms/#artificial-shoulder-mount), 2x [Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm)"
+      notes:
+        - "Hits hard from the start and from far away, so it can get out and come back another day."
+        - "Balanced for a hardened crew, one for every 3 edgerunners. A crew that isn’t hardened can die here, and so can one that gets several in the same job."
+      roll: Hardened Mini-Boss promotions
+
+- name: Reclaimer Chief
+  sheets:
+    - name: Reclaimer Chief
+      level: Lieutenant
+      hp: 40
+      stats: [3, 6, 6, 5, 4, 5, 4, 6, 4]
+      death: 6
+      attacks:
+        - { name: "Shotgun", skill: Shoulder Arms, base: 10, rof: 1, dmg: 5d6 }
+        - { name: "Heavy Pistol", skill: Handgun, base: 10, rof: 2, dmg: 3d6 }
+        - { name: "Heavy Melee Weapon", skill: Melee Weapon, base: 10, rof: 2, dmg: 3d6 }
+        - { name: "Light Melee Weapon", skill: Melee Weapon, base: 10, rof: 2, dmg: 1d6 }
+      head: { armor: "Light Armorjack", sp: 11 }
+      body: { armor: "Light Armorjack", sp: 11 }
+      skills: "Athletics 12; Basic Tech 9; Brawling 8; Concentration 7; Conversation 6; Deduction 7; Drive Land Vehicle 10; Education 5; Electronics & Security Tech 9; Endurance 11; Evasion 8; First Aid 7; Handgun 10; Human Perception 6; Land Vehicle Tech 7; Language (Native) 5; Language (Streetslang) 5; Local Expert (Your Home) 5; Melee Weapon 10; Paramedic 7; Perception 8; Persuasion 6; Pick Lock 7; Resist Torture & Drugs 10; Shoulder Arms 10; Stealth 10; Weaponstech 9; Wilderness Survival 7"
+      gear: "Light Armorjack, Shotgun, 25x Basic Slug, Heavy Pistol, 25x Basic Ammo (Heavy Pistol), Heavy Melee Weapon, Light Melee Weapon, Agent, [Grapple Gun](/cyberpunk/gear/#grapple-gun), [Radio Communicator](/cyberpunk/gear/#radio-communicator), [Tent & Camping Equipment](/cyberpunk/gear/#tent-camping-equipment)"
+      cyberware: "[Nasal Filters](/cyberpunk/cyberware/internal/#nasal-filters), [Neuroport](/cyberpunk/cyberware/neuralware/#neuroport) (with [Tactile Boost](/cyberpunk/cyberware/neuralware/#tactile-boost))"
+      notes:
+        - "Send one for every 2 edgerunners in the crew."
+    - name: Hardened Reclaimer Chief (Lightning)
+      level: Hardened Lieutenant
+      hp: 40
+      stats: [3, 8, 6, 5, 4, 5, 6, 6, 4]
+      death: 6
+      attacks:
+        - { name: "Heavy Melee Weapon", skill: Melee Weapon, base: 14, rof: 2, dmg: 3d6 }
+        - { name: "Shotgun", skill: Shoulder Arms, base: 14, rof: 1, dmg: 5d6 }
+      head: { armor: "Light Armorjack", sp: 11 }
+      body: { armor: "Light Armorjack", sp: 11 }
+      skills: "Athletics 12; Basic Tech 9; Brawling 8; Conceal & Reveal 5; Concentration 7; Conversation 6; Deduction 7; Demolitions 7; Drive Land Vehicle 12; Education 5; Electronics & Security Tech 9; Endurance 11; Evasion 12; First Aid 7; Human Perception 6; Land Vehicle Tech 7; Language (Native) 7; Language (Streetslang) 5; Local Expert (Your Home) 5; Melee Weapon 14; Paramedic 7; Perception 8; Persuasion 6; Pick Lock 7; Resist Torture & Drugs 10; Shoulder Arms 14; Stealth 10; Tactics 10; Weaponstech 9; Wilderness Survival 7"
+      gear: "Light Armorjack, Heavy Melee Weapon, Shotgun, 25x Basic Slug, Agent, [Radio Communicator](/cyberpunk/gear/#radio-communicator), [Tent & Camping Equipment](/cyberpunk/gear/#tent-camping-equipment)"
+      cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport) (with [Kerenzikov](/cyberpunk/cyberware/neuralware/#kerenzikov))"
+      notes:
+        - "Commands Hardened Mooks from the front."
+        - "The Kerenzikov gives +2 to Initiative, always."
+      roll: Hardened Lieutenant tactics
+    - name: Hardened Reclaimer Chief (Thunder)
+      level: Hardened Lieutenant
+      hp: 40
+      stats: [3, 6, 6, 5, 4, 5, 4, 6, 4]
+      death: 6
+      attacks:
+        - { name: "Heavy Melee Weapon", skill: Melee Weapon, base: 14, rof: 2, dmg: 3d6 }
+        - { name: "Very Heavy Pistol", skill: Handgun, base: 14, rof: 1, dmg: 4d6 }
+        - { name: "Popup Grenade Launcher", skill: Heavy Weapons, base: 12, rof: 1, dmg: 6d6 }
+      head: { armor: "Light Armorjack", sp: 11 }
+      body: { armor: "Light Armorjack", sp: 11 }
+      skills: "Athletics 12; Basic Tech 9; Brawling 8; Conceal & Reveal 5; Concentration 7; Conversation 6; Deduction 7; Demolitions 12; Drive Land Vehicle 10; Education 5; Electronics & Security Tech 9; Endurance 11; Evasion 12; First Aid 7; Handgun 14; Heavy Weapons 12; Human Perception 6; Land Vehicle Tech 7; Language (Native) 7; Language (Streetslang) 5; Local Expert (Your Home) 5; Melee Weapon 14; Paramedic 7; Perception 8; Persuasion 6; Pick Lock 7; Resist Torture & Drugs 10; Stealth 10; Tactics 10; Weaponstech 9; Wilderness Survival 7"
+      gear: "Light Armorjack, Heavy Melee Weapon, Very Heavy Pistol, 25x Basic Ammo (Very Heavy Pistol), 1x Armor-Piercing Grenade, 1x Smoke Grenade, Agent, [Radio Communicator](/cyberpunk/gear/#radio-communicator), [Tent & Camping Equipment](/cyberpunk/gear/#tent-camping-equipment)"
+      cyberware: "[Cyberarm](/cyberpunk/cyberware/cyberarms/#cyberarm) (with [Popup Grenade Launcher](/cyberpunk/cyberware/cyberarms/#popup-grenade-launcher), holding both grenades)"
+      notes:
+        - "Commands Hardened Mooks from the back, covering them."
+      roll: Hardened Lieutenant tactics
+
+- name: Road Ganger
+  sheets:
+    - name: Road Ganger
+      level: Mook
+      hp: 25
+      stats: [4, 6, 4, 4, 3, 3, 3, 3, 3]
+      death: 3
+      attacks:
+        - { name: "Very Heavy Pistol", skill: Handgun, base: 10, rof: 1, dmg: 4d6 }
+        - { name: "Crossbow", skill: Archery, base: 10, rof: 1, dmg: 4d6 }
+        - { name: "Light Melee Weapon", skill: Melee Weapon, base: 8, rof: 2, dmg: 1d6 }
+      head: { armor: "Leathers", sp: 4 }
+      body: { armor: "Leathers", sp: 4 }
+      skills: "Archery 10; Athletics 10; Brawling 6; Concentration 5; Conversation 6; Drive Land Vehicle 12; Education 6; Endurance 5; Evasion 6; First Aid 6; Handgun 10; Human Perception 5; Land Vehicle Tech 10; Language (Native) 6; Language (Streetslang) 6; Local Expert (Your Home) 6; Melee Weapon 8; Perception 6; Persuasion 5; Stealth 8; Tracking 8; Wilderness Survival 8"
+      gear: "Leathers, Very Heavy Pistol, 20x Basic Ammo (Very Heavy Pistol), Crossbow, 20x Basic Arrow, Light Melee Weapon, Rope, Flashlight"
+      cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport)"
+      notes:
+        - "An edgerunner can take one of these. Send as many as there are in the crew, and the crew probably wins."
+      roll: Mook Encounter Complications
+    - name: Hardened Road Ganger
+      level: Hardened Mook
+      hp: 25
+      stats: [6, 6, 6, 4, 3, 3, 5, 3, 3]
+      death: 3
+      attacks:
+        - { name: "Very Heavy Pistol (Poor)", skill: Handgun, base: 10, rof: 1, dmg: 4d6 }
+        - { name: "Very Heavy Melee Weapon (Poor)", skill: Melee Weapon, base: 12, rof: 1, dmg: 4d6 }
+      head: { armor: "Kevlar®", sp: 7 }
+      body: { armor: "Kevlar®", sp: 7 }
+      skills: "Athletics 8; Brawling 8; Concentration 5; Conversation 6; Drive Land Vehicle 12; Education 8; Endurance 5; Evasion 11; First Aid 6; Handgun 10; Human Perception 5; Land Vehicle Tech 10; Language (Native) 10; Language (Streetslang) 8; Local Expert (Your Home) 8; Melee Weapon 12; Perception 10; Persuasion 5; Stealth 8; Tracking 10; Wilderness Survival 8"
+      gear: "Kevlar®, Very Heavy Pistol (Poor), 20x Basic Ammo (Very Heavy Pistol), Very Heavy Melee Weapon (Poor), Rope, Flashlight"
+      cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport)"
+      roll: Mook Encounter Complications
+
+- name: Security Officer
+  sheets:
+    - name: Security Officer
+      level: Lieutenant
+      hp: 40
+      stats: [4, 6, 4, 4, 6, 5, 4, 7, 4]
+      death: 7
+      attacks:
+        - { name: "Assault Rifle", skill: Shoulder Arms, base: 8, rof: 1, dmg: 5d6 }
+        - { name: "Very Heavy Pistol", skill: Handgun, base: 8, rof: 1, dmg: 4d6 }
+        - { name: "Medium Melee Weapon", skill: Melee Weapon, base: 8, rof: 2, dmg: 2d6 }
+      head: { armor: "Medium Armorjack", sp: 12 }
+      body: { armor: "Medium Armorjack", sp: 12 }
+      skills: "Athletics 8; Autofire 10; Brawling 8; Concentration 7; Conversation 6; Deduction 6; Drive Land Vehicle 10; Education 6; Evasion 8; First Aid 6; Handgun 8; Human Perception 6; Interrogation 8; Language (Native) 6; Language (Streetslang) 6; Local Expert (Your Home) 6; Melee Weapon 8; Perception 6; Persuasion 8; Resist Torture & Drugs 10; Shoulder Arms 8; Stealth 6; Tactics 6"
+      gear: "Medium Armorjack, [Bulletproof Shield](/cyberpunk/armor/#bulletproof-shield), Assault Rifle, 50x Basic Ammo (Rifle), Very Heavy Pistol, 30x Basic Ammo (Very Heavy Pistol), Medium Melee Weapon, [Binoculars](/cyberpunk/gear/#binoculars), [Disposable Cell Phone](/cyberpunk/gear/#disposable-cell-phone), Flashlight, 2x Handcuffs, [Radio Communicator](/cyberpunk/gear/#radio-communicator), [Radio Scanner/Music Player](/cyberpunk/gear/#radio-scanner-music-player)"
+      cyberware: "[Neuroport](/cyberpunk/cyberware/neuralware/#neuroport) (with [Kerenzikov](/cyberpunk/cyberware/neuralware/#kerenzikov))"
+      notes:
+        - "The Medium Armorjack’s −2 is already taken off. Without it, REF is 8, DEX 6 and MOVE 6, and Athletics, Autofire, Brawling, Drive Land Vehicle, Evasion, Handgun, Melee Weapon, Shoulder Arms and Stealth go up by 2."
+        - "The Kerenzikov gives +2 to Initiative, always."
+        - "Send one for every 2 edgerunners in the crew."
+    - name: Hardened Security Officer (Raid)
+      level: Hardened Lieutenant
+      hp: 40
+      stats: [5, 8, 6, 4, 6, 5, 6, 7, 5]
+      death: 7
+      attacks:
+        - { name: "Assault Rifle", skill: Shoulder Arms, base: 12, rof: 1, dmg: 5d6 }
+        - { name: "Underbarrel Shotgun", skill: Shoulder Arms, base: 12, rof: 1, dmg: 5d6 }
+      head: { armor: "Light Armorjack", sp: 11 }
+      body: { armor: "Light Armorjack", sp: 11 }
+      skills: "Athletics 12; Autofire 12; Brawling 12; Concentration 7; Conversation 6; Deduction 7; Drive Land Vehicle 12; Education 7; Evasion 10; First Aid 6; Handgun 12; Human Perception 6; Interrogation 8; Language (Native) 9; Language (Streetslang) 7; Local Expert (Your Home) 7; Perception 7; Persuasion 8; Resist Torture & Drugs 10; Shoulder Arms 12; Stealth 8; Tactics 12"
+      gear: "Light Armorjack, Assault Rifle with a [Shotgun Underbarrel](/cyberpunk/weapons/attachments/#shotgun-underbarrel), 50x Basic Ammo (Rifle), 2x Expansive Slug, 1x Flashbang Grenade, Agent, Flashlight, [Grapple Gun](/cyberpunk/gear/#grapple-gun), [Radio Communicator](/cyberpunk/gear/#radio-communicator)"
+      cyberware: "2x [Cyberleg](/cyberpunk/cyberware/cyberlegs/#cyberleg)"
+      notes:
+        - "Best indoors, fighting over a spot, with a lot of cover and terrain to use. Bonus points for a fountain or a skylight."
+      roll: Hardened Lieutenant tactics
+    - name: Hardened Security Officer (Siege)
+      level: Hardened Lieutenant
+      hp: 40
+      stats: [5, 6, 4, 4, 6, 5, 4, 7, 4]
+      death: 7
+      attacks:
+        - { name: "Heavy SMG", skill: Handgun, base: 10, rof: 1, dmg: 3d6 }
+      head: { armor: "Heavy Armorjack", sp: 13 }
+      body: { armor: "Heavy Armorjack", sp: 13 }
+      skills: "Athletics 10; Autofire 12; Brawling 10; Concentration 7; Conversation 6; Deduction 7; Drive Land Vehicle 10; Education 7; Evasion 8; First Aid 6; Handgun 10; Human Perception 6; Interrogation 8; Language (Native) 9; Language (Streetslang) 7; Local Expert (Your Home) 7; Perception 7; Persuasion 8; Resist Torture & Drugs 10; Stealth 6; Tactics 12"
+      gear: "Heavy Armorjack, [Bulletproof Shield](/cyberpunk/armor/#bulletproof-shield), Heavy SMG, 80x Basic Ammo (Heavy Pistol), 2x Teargas Grenade, Agent, Flashlight, [Grapple Gun](/cyberpunk/gear/#grapple-gun), 2x Handcuffs, [Radio Communicator](/cyberpunk/gear/#radio-communicator)"
+      cyberware: "2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye), [Nasal Filters](/cyberpunk/cyberware/internal/#nasal-filters)"
+      notes:
+        - "The Heavy Armorjack’s −2 is already taken off. Without it, REF is 8, DEX 6 and MOVE 6, and Athletics, Autofire, Brawling, Drive Land Vehicle, Evasion, Handgun and Stealth go up by 2."
+        - "Best indoors, fighting over a spot, with a lot of cover and terrain to use. Bonus points for a fountain or a skylight."
+      roll: Hardened Lieutenant tactics
+
+- name: Security Operative
+  sheets:
+    - name: Security Operative
+      level: Mook
+      hp: 30
+      stats: [3, 7, 4, 2, 2, 3, 3, 5, 3]
+      death: 5
+      attacks:
+        - { name: "Assault Rifle (Poor)", skill: Shoulder Arms, base: 10, rof: 1, dmg: 5d6 }
+        - { name: "Very Heavy Pistol", skill: Handgun, base: 10, rof: 1, dmg: 4d6 }
+        - { name: "Medium Melee Weapon", skill: Melee Weapon, base: 6, rof: 2, dmg: 2d6 }
+      head: { armor: "Kevlar®", sp: 7 }
+      body: { armor: "Kevlar®", sp: 7 }
+      skills: "Athletics 8; Autofire 10; Brawling 6; Concentration 7; Conversation 5; Education 5; Evasion 6; First Aid 4; Handgun 10; Human Perception 5; Interrogation 6; Language (Native) 5; Language (Streetslang) 5; Local Expert (Your Home) 5; Melee Weapon 6; Perception 5; Persuasion 4; Resist Torture & Drugs 5; Shoulder Arms 10; Stealth 6"
+      gear: "Kevlar®, Assault Rifle (Poor), 40x Basic Ammo (Rifle), Very Heavy Pistol, 20x Basic Ammo (Very Heavy Pistol), Medium Melee Weapon, [Radio Communicator](/cyberpunk/gear/#radio-communicator)"
+      notes:
+        - "An edgerunner can take one of these. Send as many as there are in the crew, and the crew probably wins."
+      roll: Mook Encounter Complications
+    - name: Hardened Security Operative
+      level: Hardened Mook
+      hp: 30
+      stats: [5, 7, 4, 2, 2, 3, 4, 5, 3]
+      death: 5
+      attacks:
+        - { name: "Assault Rifle (Poor)", skill: Shoulder Arms, base: 12, rof: 1, dmg: 5d6 }
+        - { name: "Very Heavy Pistol (Poor)", skill: Handgun, base: 12, rof: 1, dmg: 4d6 }
+      head: { armor: "Light Armorjack", sp: 11 }
+      body: { armor: "Light Armorjack", sp: 11 }
+      skills: "Athletics 8; Autofire 14; Brawling 8; Concentration 7; Conversation 5; Education 7; Evasion 6; First Aid 4; Handgun 12; Human Perception 5; Interrogation 6; Language (Native) 9; Language (Streetslang) 7; Local Expert (Your Home) 7; Melee Weapon 6; Perception 8; Persuasion 4; Resist Torture & Drugs 8; Shoulder Arms 12; Stealth 6"
+      gear: "Light Armorjack, Assault Rifle (Poor), 40x Basic Ammo (Rifle), Very Heavy Pistol (Poor), 20x Basic Ammo (Very Heavy Pistol), [Radio Communicator](/cyberpunk/gear/#radio-communicator)"
+      roll: Mook Encounter Complications
+
+- name: Sniper
+  sheets:
+    - name: Hardened Sniper
+      level: Hardened Mini-Boss
+      role: "Solo (Combat Awareness 6)"
+      hp: 45
+      stats: [7, 8, 8, 4, 7, 8, 6, 6, 4]
+      death: 6
+      attacks:
+        - { name: "Sniper Rifle (EQ)", skill: Shoulder Arms, base: 17, rof: 1, dmg: 5d6 }
+      head: { armor: "Light Armorjack", sp: 11 }
+      body: { armor: "Light Armorjack", sp: 11 }
+      skills: "Acting 15; Athletics 10; Brawling 10; Bribery 15; Conceal & Reveal 15; Concentration 10; Conversation 6; Education 9; Endurance 16; Evasion 16; First Aid 6; Human Perception 6; Language (Native) 11; Language (Streetslang) 9; Local Expert (Your Home) 9; Perception 15; Persuasion 9; Shoulder Arms 16; Stealth 16; Wilderness Survival 15"
+      gear: "Light Armorjack, Sniper Rifle (EQ) with a [Sniping Scope](/cyberpunk/weapons/attachments/#sniping-scope), 16x Armor-Piercing Ammo (Rifle), [Disposable Cell Phone](/cyberpunk/gear/#disposable-cell-phone)"
+      cyberware: "2x [Cybereye](/cyberpunk/cyberware/cyberoptics/#cybereye) (with [Low Light/Infrared/UV](/cyberpunk/cyberware/cyberoptics/#low-light-infrared-uv) and [Targeting Scope](/cyberpunk/cyberware/cyberoptics/#targeting-scope))"
+      notes:
+        - "The bonuses of the two scopes aren’t counted in the base."
+        - "Hits hard from the start and from far away, so it can get out and come back another day."
+        - "Balanced for a hardened crew, one for every 3 edgerunners. A crew that isn’t hardened can die here, and so can one that gets several in the same job."
+      roll: Hardened Mini-Boss promotions

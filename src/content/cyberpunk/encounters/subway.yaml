@@ -3,7 +3,7 @@
 #   place:   true for somewhere the players can be (Subway, a bar, the Badlands), or something they can search
 #            (Subdermal pocket): it gets its own button to roll.
 #            Without it, the list is only rolled from another list, like the people on the subway.
-#   intro:   a paragraph over the list (optional); links work like in a text
+#   intro:   what goes over the list (optional); blank lines and links work like in a text
 #   entries: the die is as big as the list. Add new ones at the end, so the numbers of the others don't move.
 #     name:  a few words, for the list
 #     text:  what you read or tell; a blank line starts a new paragraph, and a [link](/cyberpunk/...) goes to Akkadia Brew

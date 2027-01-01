@@ -1,11 +1,12 @@
 /**
  * Everything on /cyberpunk/statblocks/: the NPCs (npcs.yaml), the everyday people and their versions
- * (everyday-people.yaml) and the NPCs' drones (npc-drones.yaml), all in src/content/cyberpunk/.
+ * (everyday-people.yaml), the book's enemies (enemies.yaml) and the NPCs' drones (npc-drones.yaml), all in src/content/cyberpunk/.
  */
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { slug } from './slug';
 
-export type Npc = Omit<CollectionEntry<'cpNpcs'>['data'], 'id'>;
+/** roll: a list of the Encounters page, for an enemy's tactics. */
+export type Npc = Omit<CollectionEntry<'cpNpcs'>['data'], 'id'> & { roll?: string };
 export type Drone = CollectionEntry<'cpNpcDrones'>['data'];
 export interface Row {
 	name: string;
@@ -67,12 +68,18 @@ export async function getStatblocks(): Promise<Row[]> {
 		})];
 		rows.push({ name: data.name, id: slug(data.name), named: false, kind: about, role: roles(person), hp: String(data.hp), people, words: line(people, []) });
 	}
+	for (const { data } of await getCollection('cpEnemies')) {
+		const people = data.sheets.map((s): Npc => ({ ...s, named: false }));
+		const all = (list: string[]) => [...new Set(list)].join(', ');
+		rows.push({ name: data.name, id: slug(data.name), named: false, kind: all(people.map((p) => p.level)), role: all(people.flatMap((p) => roles(p).split(', '))), hp: all(people.map((p) => String(p.hp))), people, words: line(people, [data.name]) });
+	}
 	for (const { data } of await getCollection('cpNpcDrones')) {
 		const sdp = data.rows.map((r) => r.SDP).find((v) => v !== undefined) ?? stop(`${data.name} has no SDP.`);
 		rows.push({ name: data.name, id: slug(data.name), named: data.named, role: 'Drone', where: data.where, hp: `${sdp} SDP`, drone: data, words: plain([data.name, 'drone', data.where, ...data.weapons.map((w) => w.name)].filter(Boolean).join(' ')) });
 	}
 	const seen = new Set<string>();
-	for (const id of rows.flatMap((r) => [r.id, ...(r.people?.slice(1).map((p) => slug(p.name)) ?? [])])) {
+	// A row's own name can be one of its sheets' too, so each row counts it once.
+	for (const id of rows.flatMap((r) => [...new Set([r.id, ...(r.people?.map((p) => slug(p.name)) ?? [])])])) {
 		if (seen.has(id)) stop(`two of them are called "${id}".`);
 		seen.add(id);
 	}

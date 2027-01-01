@@ -6,6 +6,12 @@
 
 - date: 2026-12-31
   system: cyberpunk
+  title: Somebody to shoot at
+  link: /cyberpunk/statblocks/
+  note: "The ten enemies of the core rulebook are on Statblocks, from the Bodyguard to the Cyberpsycho. All but the Cyberpsycho have hardened versions too, there are four more hardened mini-bosses, and the Encounters page has a table to roll for each kind."
+
+- date: 2026-12-31
+  system: cyberpunk
   title: One place for every sheet
   link: /cyberpunk/statblocks/
   note: "Every Cyberpunk statblock is in one searchable table now, with 20 everyday people and their versions: Bartender, Bouncer, Taxi Driver… Tick Named people to bring in everybody with a name."

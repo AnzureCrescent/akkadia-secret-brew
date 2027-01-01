@@ -88,7 +88,7 @@ const CITY = 'https://anzurecrescent.github.io/akkadia-brew/cyberpunk/night-city
 
 		const go = () => {
 			const id = decodeURIComponent(location.hash.slice(1));
-			const row = rows.find((r) => r.id === id || [...r.querySelectorAll<HTMLElement>('[data-version]')].some((b) => b.dataset.version === id));
+			const row = rows.find((r) => r.id === id || [...r.querySelectorAll<HTMLElement>('[data-sheet]')].some((s) => s.dataset.sheet === id));
 			if (!row) return;
 			if (row.id !== id) pick(row, id);
 			row.hidden = false;

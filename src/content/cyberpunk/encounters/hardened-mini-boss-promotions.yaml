@@ -1,0 +1,42 @@
+# Something extra for a hardened mini-boss. The fields are explained in subway.yaml.
+# The hardened mini-bosses' sheets (enemies.yaml) send you here with roll:.
+
+name: Hardened Mini-Boss promotions
+place: true
+intro: |-
+  Any encounter involving a Hardened Mini Boss is balanced to be deadlier. Stringing multiple such encounters together in a single job or fielding them against non-Hardened Crews is a recipe for a Character funeral.
+
+  Hardened Mini Bosses are balanced when used as replacements for the Mini Bosses in the Cyberpunk RED core rulebook, at a rate of 1 per 3 Edgerunners.
+
+  If these Mini Bosses are just too Mini for your table, roll below to give them a Mini Promotion!
+entries:
+  - name: Better at one thing
+    text: |-
+      Increase one of their Skill Bases that is above 10 to 17.
+  - name: More HP
+    text: |-
+      Increase their HP by 10.
+  - name: A team
+    text: |-
+      Give them Teamwork 3 and give them a Team Member of your choice.
+  - name: Better armor
+    text: |-
+      Give them Medium Armorjack that’s been Tech upgraded, removing the Armor Penalty.
+  - name: More chrome
+    text: |-
+      Give them an additional 600eb of Cyberware.
+  - name: A name people know
+    text: |-
+      Give them a Reputation of 5.
+  - name: EMP Grenade
+    text: |-
+      Give them an EMP Grenade and an Athletics Skill Base of 16.
+  - name: High before the fight
+    text: |-
+      Give them either a dose of [Black Lace](/cyberpunk/drugs/#black-lace) or [Synthcoke](/cyberpunk/drugs/#synthcoke) before combat starts.
+  - name: Faster
+    text: |-
+      Increase their MOVE to 8 or increase their Evasion Skill Base to 18.
+  - name: Half fish
+    text: |-
+      Give them [Gills](/cyberpunk/cyberware/internal/#gills) and a round of [Exotic Bodysculpting](/cyberpunk/cyberware/bioexotics/#exotic-bodysculpting). Shark? Arowana? You decide.
